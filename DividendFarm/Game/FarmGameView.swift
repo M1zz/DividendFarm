@@ -7,9 +7,7 @@ struct FarmGameView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @Query(sort: \Holding.sortIndex) private var holdings: [Holding]
-    @AppStorage(AppKeys.farmName) private var farmName = AppKeys.defaultFarmName
     @AppStorage(AppKeys.usdkrw) private var usdkrw = AppKeys.defaultRate
-    @AppStorage(AppKeys.didWalk) private var didWalk = false
     @AppStorage(AppKeys.herdUnit) private var herdUnit = AppKeys.defaultHerdUnit
 
     @State private var scene = FarmScene.make()
@@ -21,20 +19,13 @@ struct FarmGameView: View {
 
     var body: some View {
         ZStack {
-            SpriteView(scene: scene, preferredFramesPerSecond: 60, options: [.ignoresSiblingOrder])
-                .ignoresSafeArea()
-                .gesture(
-                    MagnifyGesture()
-                        .onChanged { scene.pinch($0.magnification) }
-                        .onEnded { _ in scene.endPinch() }
-                )
+            FarmStage(scene: scene)
 
             VStack(spacing: 12) {
                 topBar
-                IslandSwitch().frame(maxWidth: .infinity, alignment: .leading)
                 if holdings.isEmpty { emptyCard }
-                if !didWalk && !holdings.isEmpty { hint }
                 Spacer()
+                WalkHint()
                 controls
             }
             .padding(.horizontal, 16)
@@ -43,7 +34,6 @@ struct FarmGameView: View {
         .onAppear {
             scene.onTargetChange = { target = $0 }
             scene.onAction = { actionTick += 1 }
-            scene.onWalk = { if !didWalk { didWalk = true } }
             #if DEBUG
             // Screenshot helper: `-realSheet <settings|ledger|insights|detail|editor|lay|hatch|sell>`.
             let args = ProcessInfo.processInfo.arguments
@@ -176,14 +166,7 @@ struct FarmGameView: View {
 
     private var topBar: some View {
         HStack(alignment: .top, spacing: 8) {
-            Text(farmName)
-                .font(.px(17, bold: true))
-                .foregroundStyle(Palette.cream)
-                .lineLimit(1)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(Palette.wood)
-                .pixelBorder()
+            IslandSwitch()
             Spacer(minLength: 8)
             HStack(spacing: 6) {
                 SpriteIcon(sprite: Sprites.egg, pixel: 3)
@@ -195,7 +178,8 @@ struct FarmGameView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .background(Palette.cream)
-            .pixelBorder()
+            .pixelBorder(3, shadow: 3)
+            .layoutPriority(1)
             .accessibilityElement(children: .combine)
             .accessibilityLabel("알 바구니 \(Fmt.krw(holdings.reduce(0) { $0 + $1.eggPool * $1.fx(usdkrw) }))")
         }
@@ -205,7 +189,7 @@ struct FarmGameView: View {
         VStack(spacing: 12) {
             Text("아직 목장이 비어 있어요")
                 .font(.pxHeadline)
-            Text("조이스틱으로 걸어가 + 팻말이 있는 빈 밭에서 첫 자산을 들여 보세요.")
+            Text("화면을 누른 채 끌어 걸어가, + 팻말이 있는 빈 밭에서 첫 자산을 들여 보세요.")
                 .font(.px())
                 .multilineTextAlignment(.center)
             Button("샘플 목장 구경하기") {
@@ -222,20 +206,8 @@ struct FarmGameView: View {
         .pixelBorder()
     }
 
-    private var hint: some View {
-        Text("왼쪽 조이스틱으로 걸어서 우리, 헛간, 집에 다가가 보세요. 두 손가락으로 확대·축소할 수 있어요.")
-            .font(.px(17, bold: true))
-            .foregroundStyle(Palette.outline)
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .background(Palette.cream)
-            .pixelBorder()
-    }
-
     private var controls: some View {
         HStack(alignment: .bottom) {
-            Joystick { scene.moveInput = $0 }
             Spacer(minLength: 12)
             if let acts = actions(for: target) {
                 VStack(alignment: .trailing, spacing: 8) {
@@ -256,6 +228,7 @@ struct FarmGameView: View {
                     Button(acts.primary.title) { open(acts.primary.sheet) }
                         .buttonStyle(PixelButtonStyle(color: Palette.yellow))
                 }
+                .fixedSize(horizontal: true, vertical: false)
                 .transition(.move(edge: .trailing).combined(with: .opacity))
             }
         }
@@ -317,45 +290,75 @@ enum GameSheet: Identifiable {
     }
 }
 
-/// Fixed virtual thumbstick. Reports a vector in -1...1 (y up) while touched.
-struct Joystick: View {
-    var onChange: (CGVector) -> Void
-    @State private var knob: CGSize = .zero
+/// The farm itself, edge to edge. Drag anywhere to walk (a thumbstick appears under the finger and
+/// disappears on release, so nothing sits on top of the farm), pinch to zoom.
+struct FarmStage: View {
+    let scene: FarmScene
+    @AppStorage(AppKeys.didWalk) private var didWalk = false
+    @GestureState private var drag: DragGesture.Value?
+    @GestureState private var pinching = false
 
-    private let size: CGFloat = 150
     private let reach: CGFloat = 52
+
+    /// Knob offset from where the finger went down, capped at `reach`.
+    private var push: CGSize {
+        guard let t = drag?.translation, !pinching else { return .zero }
+        let length = hypot(t.width, t.height)
+        let k = length > reach ? reach / length : 1
+        return CGSize(width: t.width * k, height: t.height * k)
+    }
 
     var body: some View {
         ZStack {
-            Circle()
-                .fill(Palette.outline.opacity(0.22))
-                .overlay(Circle().strokeBorder(Palette.outline.opacity(0.6), lineWidth: 3))
-            Circle()
-                .fill(Palette.cream)
-                .overlay(Circle().strokeBorder(Palette.outline, lineWidth: 3))
-                .frame(width: 66, height: 66)
-                .offset(knob)
+            SpriteView(scene: scene, preferredFramesPerSecond: 60, options: [.ignoresSiblingOrder])
+            if let start = drag?.startLocation, !pinching {
+                stick.position(start)
+            }
         }
-        .frame(width: size, height: size)
-        .contentShape(Circle())
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { value in
-                    var dx = value.location.x - size / 2
-                    var dy = value.location.y - size / 2
-                    let length = hypot(dx, dy)
-                    if length > reach {
-                        dx = dx / length * reach
-                        dy = dy / length * reach
-                    }
-                    knob = CGSize(width: dx, height: dy)
-                    onChange(CGVector(dx: dx / reach, dy: -dy / reach))
-                }
-                .onEnded { _ in
-                    withAnimation(.spring(duration: 0.2)) { knob = .zero }
-                    onChange(.zero)
-                }
+        .gesture(DragGesture(minimumDistance: 0).updating($drag) { value, state, _ in state = value })
+        .simultaneousGesture(
+            MagnifyGesture()
+                .updating($pinching) { _, state, _ in state = true }
+                .onChanged { scene.pinch($0.magnification) }
         )
-        .accessibilityLabel("이동 조이스틱")
+        .ignoresSafeArea()
+        .onChange(of: push) { _, p in
+            scene.moveInput = CGVector(dx: p.width / reach, dy: -p.height / reach)
+        }
+        .onChange(of: pinching) { _, on in if !on { scene.endPinch() } }
+        .onAppear { scene.onWalk = { if !didWalk { didWalk = true } } }
+    }
+
+    private var stick: some View {
+        ZStack {
+            Circle()
+                .fill(Palette.outline.opacity(0.18))
+                .overlay(Circle().strokeBorder(Palette.outline.opacity(0.5), lineWidth: 3))
+                .frame(width: reach * 2 + 56, height: reach * 2 + 56)
+            Circle()
+                .fill(Palette.cream.opacity(0.9))
+                .overlay(Circle().strokeBorder(Palette.outline, lineWidth: 3))
+                .frame(width: 56, height: 56)
+                .offset(push)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// One-line tip that goes away for good after the first steps.
+struct WalkHint: View {
+    @AppStorage(AppKeys.didWalk) private var didWalk = false
+
+    var body: some View {
+        if !didWalk {
+            Text("화면을 누른 채 끌면 걸어요")
+                .font(.px(17, bold: true))
+                .foregroundStyle(Palette.outline)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(Palette.cream)
+                .pixelBorder(3, shadow: 3)
+        }
     }
 }

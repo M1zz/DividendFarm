@@ -6,33 +6,37 @@ import Combine
 /// Switches between the real farm (mirror of the user's account) and the practice farm (virtual game).
 struct IslandSwitch: View {
     @AppStorage(AppKeys.island) private var island = Island.real.rawValue
+    @AppStorage(AppKeys.farmName) private var farmName = AppKeys.defaultFarmName
 
     var body: some View {
         HStack(spacing: 0) {
-            segment(.real, "🏡 내 목장")
+            segment(.real, "🏡", farmName)
             Rectangle().fill(Palette.outline).frame(width: 2)
-            segment(.practice, "🏝️ 연습 목장")
+            segment(.practice, "🏝️", "연습 목장")
         }
-        .fixedSize()
+        .fixedSize(horizontal: false, vertical: true)
         .background(Palette.cream)
         .pixelBorder(3, shadow: 3)
     }
 
-    private func segment(_ value: Island, _ title: String) -> some View {
+    /// Only the island you are on spells out its name; the other one is just its icon.
+    private func segment(_ value: Island, _ icon: String, _ name: String) -> some View {
         let on = island == value.rawValue
         return Button {
             guard !on else { return }
             island = value.rawValue
             FarmAudio.shared.play(.coin)
         } label: {
-            Text(title)
+            Text(on ? "\(icon) \(name)" : icon)
                 .font(.px(17, bold: on))
                 .foregroundStyle(on ? Palette.cream : Palette.outline)
+                .lineLimit(1)
                 .padding(.horizontal, 12)
-                .padding(.vertical, 6)
+                .padding(.vertical, 8)
                 .background(on ? Palette.wood : Color.clear)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(name)
         .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
@@ -67,20 +71,14 @@ struct PracticeGameView: View {
 
     var body: some View {
         ZStack {
-            SpriteView(scene: scene, preferredFramesPerSecond: 60, options: [.ignoresSiblingOrder])
-                .ignoresSafeArea()
-                .gesture(
-                    MagnifyGesture()
-                        .onChanged { scene.pinch($0.magnification) }
-                        .onEnded { _ in scene.endPinch() }
-                )
+            FarmStage(scene: scene)
 
             VStack(spacing: 10) {
                 topBar
-                HStack { IslandSwitch(); Spacer() }
                 timeBar
                 if !banner.isEmpty { bannerView }
                 Spacer()
+                WalkHint()
                 controls
             }
             .padding(.horizontal, 16)
@@ -222,7 +220,7 @@ struct PracticeGameView: View {
     private func targetName(_ target: FarmTarget?) -> String? {
         switch target {
         case .plot(let id):
-            if id == "cash" { return "우물 · 현금 \(Fmt.krw(store.state.cash))" }
+            if id == "cash" { return "우물 · 현금 \(Fmt.krw(store.state.cash))\n알 바구니 \(Fmt.krw(store.eggTotal))" }
             guard let a = store.asset(id) else { return nil }
             let p = store.position(id)
             let r = p.avgCost > 0 ? a.price / p.avgCost - 1 : 0
@@ -244,48 +242,47 @@ struct PracticeGameView: View {
 
     // MARK: HUD
 
+    /// Row 1: where you are + the clock controls.
     private var topBar: some View {
-        HStack(alignment: .top, spacing: 8) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("총 \(Fmt.krw(store.totalValue))").font(.pxMono())
-                Text("수익 \(MarketColor.signed(store.profitRate))")
-                    .font(.px(17, bold: true))
-                    .foregroundStyle(store.profitRate >= 0 ? Color(hex: 0xFFB4A8) : Color(hex: 0xA8C8FF))
-            }
-            .foregroundStyle(Palette.cream)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(Palette.wood)
-            .pixelBorder(3, shadow: 3)
-            Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 2) {
-                Text("🪣 \(Fmt.krwShort(store.state.cash))")
-                Text("🥚 \(Fmt.krwShort(store.eggTotal))")
-            }
-            .font(.pxMono())
-            .foregroundStyle(Palette.outline)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(Palette.cream)
-            .pixelBorder(3, shadow: 3)
+        HStack(spacing: 8) {
+            IslandSwitch()
+            Spacer(minLength: 4)
+            timeButton(autoPlay ? "⏸" : "▶︎", label: autoPlay ? "멈춤" : "자동 진행", fill: Palette.cream) { autoPlay.toggle() }
+            timeButton("1주", label: "1주 넘기기", fill: Palette.cream) { step(days: 5) }
+            timeButton("1달", label: "1달 넘기기", fill: Palette.yellow) { step(days: PracticeState.daysPerMonth) }
         }
     }
 
+    /// Row 2: the date and how the farm is doing. Cash and eggs live at the well.
     private var timeBar: some View {
         HStack(spacing: 8) {
             Text((store.isStorm ? "🌩️ " : "") + store.state.dateLabel)
                 .font(.px(17, bold: true))
                 .foregroundStyle(Palette.cream)
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 6)
                 .background(store.isStorm ? Palette.outline : Palette.wood)
                 .pixelBorder(3, shadow: 3)
+                .layoutPriority(1)
             Spacer(minLength: 4)
-            timeButton(autoPlay ? "⏸" : "▶︎", label: autoPlay ? "멈춤" : "자동 진행", fill: Palette.cream) { autoPlay.toggle() }
-            timeButton("1주", label: "1주 넘기기", fill: Palette.cream) { step(days: 5) }
-            timeButton("1달", label: "1달 넘기기", fill: Palette.yellow) { step(days: PracticeState.daysPerMonth) }
+            HStack(spacing: 8) {
+                Text(Fmt.krwShort(store.totalValue))
+                    .font(.pxMono())
+                    .foregroundStyle(Palette.cream)
+                    .minimumScaleFactor(0.8)
+                Text(MarketColor.signed(store.profitRate))
+                    .font(.px(17, bold: true))
+                    .foregroundStyle(store.profitRate >= 0 ? Color(hex: 0xFFB4A8) : Color(hex: 0xA8C8FF))
+                    .layoutPriority(1)
+            }
+            .lineLimit(1)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(Palette.wood)
+            .pixelBorder(3, shadow: 3)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("총 \(Fmt.krw(store.totalValue)), 수익 \(MarketColor.signed(store.profitRate))")
         }
     }
 
@@ -319,7 +316,6 @@ struct PracticeGameView: View {
 
     private var controls: some View {
         HStack(alignment: .bottom) {
-            Joystick { scene.moveInput = $0 }
             Spacer(minLength: 12)
             if let acts = actions(for: target) {
                 VStack(alignment: .trailing, spacing: 8) {
@@ -340,6 +336,7 @@ struct PracticeGameView: View {
                     Button(acts.primary.title, action: acts.primary.run)
                         .buttonStyle(PixelButtonStyle(color: Palette.yellow))
                 }
+                .fixedSize(horizontal: true, vertical: false)
                 .transition(.move(edge: .trailing).combined(with: .opacity))
             }
         }

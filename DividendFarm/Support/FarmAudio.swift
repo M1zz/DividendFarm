@@ -37,7 +37,11 @@ final class FarmAudio {
     // MARK: Settings
 
     var musicEnabled: Bool {
-        UserDefaults.standard.object(forKey: AppKeys.musicOn) as? Bool ?? true
+        #if DEBUG
+        // Development builds stay quiet; launch with `-music` to hear the soundtrack.
+        guard ProcessInfo.processInfo.arguments.contains("-music") else { return false }
+        #endif
+        return UserDefaults.standard.object(forKey: AppKeys.musicOn) as? Bool ?? true
     }
 
     var effectsEnabled: Bool {
