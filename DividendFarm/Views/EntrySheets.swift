@@ -25,7 +25,7 @@ struct LayEggSheet: View {
             }
             PixelSection(title: "실제로 받은 금액",
                          footer: "미리 채워진 값은 1회 예상 배당에서 세금 \(Fmt.percent(taxRate))를 뺀 추정치예요. 계좌에 실제로 들어온 금액으로 고쳐 주세요.") {
-                PixelNumberField(label: "금액", value: $amount, suffix: holding.currency.rawValue)
+                PixelNumberField(label: "금액", value: $amount, suffix: holding.currency.symbol)
                 PixelDateField(label: "받은 날", date: $date)
             }
             PixelSection {
@@ -67,7 +67,7 @@ struct HatchSheet: View {
     private var newMoney: Double { max(0, cost - eggsUsed) }
 
     var body: some View {
-        PixelScreen(title: isWell ? "우물 채우기" : (holding.kind.laysEggs ? "부화시키기" : "더 심기"),
+        PixelScreen(title: String(holding.kind.addTitle.drop { !$0.isLetter && !$0.isNumber }),
                     leading: PixelBarButton(title: "취소") { dismiss() },
                     trailing: PixelBarButton(title: "기록", enabled: shares > 0 && (isWell || price > 0)) { save() }) {
             HStack(spacing: 12) {
@@ -76,12 +76,12 @@ struct HatchSheet: View {
             }
             if isWell {
                 PixelSection(title: "추가할 현금") {
-                    PixelNumberField(label: "금액", value: $shares, suffix: holding.currency.rawValue)
+                    PixelNumberField(label: "금액", value: $shares, suffix: holding.currency.symbol)
                 }
             } else {
                 PixelSection(title: "매수 내역") {
                     PixelNumberField(label: "수량 (소수점 가능)", value: $shares, suffix: "주")
-                    PixelNumberField(label: "1주 가격", value: $price, suffix: holding.currency.rawValue)
+                    PixelNumberField(label: "1주 가격", value: $price, suffix: holding.currency.symbol)
                     PixelRow(label: "총액", value: Fmt.money(cost, holding.currency))
                 }
             }
@@ -102,11 +102,7 @@ struct HatchSheet: View {
     }
 
     private var headline: String {
-        switch holding.kind {
-        case .duck, .chicken: return "모인 알로 새 \(holding.kind.animalName)를 부화시켜요"
-        case .tree: return "나무를 더 심어요"
-        case .well: return "우물에 물을 채워요"
-        }
+        holding.kind.addNote
     }
 
     private func prefill() {
@@ -165,7 +161,7 @@ struct SellSheet: View {
                 PixelNumberField(label: isWell ? "금액" : "수량 (최대 \(Fmt.units(holding.shares)))", value: $shares,
                                  suffix: isWell ? holding.currency.rawValue : "주")
                 if !isWell {
-                    PixelNumberField(label: matured ? "돌려받은 1주 금액" : "1주 가격", value: $price, suffix: holding.currency.rawValue)
+                    PixelNumberField(label: matured ? "돌려받은 1주 금액" : "1주 가격", value: $price, suffix: holding.currency.symbol)
                     PixelRow(label: "받는 돈", value: Fmt.money(proceeds, holding.currency))
                     PixelRow(label: gain >= 0 ? "평균 매수가 대비 이익" : "평균 매수가 대비 손실",
                              value: Fmt.money(abs(gain), holding.currency), valueColor: MarketColor.of(gain))
@@ -188,20 +184,12 @@ struct SellSheet: View {
 
     private var title: String {
         if matured { return "만기 회수" }
-        switch holding.kind {
-        case .duck, .chicken: return "시장에 보내기"
-        case .tree: return "열매 거두기"
-        case .well: return "우물물 뜨기"
-        }
+        return holding.kind.sellTitle
     }
 
     private var headline: String {
         if matured { return "만기가 됐어요. 닭이 은퇴하고 원금이 돌아와요." }
-        switch holding.kind {
-        case .duck, .chicken: return "판 만큼 \(holding.kind.animalName)가 목장을 떠나요."
-        case .tree: return "판 만큼 나무를 베고 열매(이익)를 거둬요."
-        case .well: return "우물에서 현금을 꺼내요."
-        }
+        return holding.kind.sellNote
     }
 
     private func save() {

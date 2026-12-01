@@ -33,36 +33,41 @@ enum SampleFarm {
             }
         }
 
-        add(Holding(name: "꽥꽥리츠", ticker: "QUACK", kind: .duck, currency: .krw,
-                    shares: 120, price: 5_000, annualDividendPerShare: 360,
+        // Listed assets only, in 콩. Prices are brought up to the market's as soon as the farm appears.
+        add(Holding(name: "오리리츠", ticker: "ORI", kind: .duck,
+                    shares: 120, price: 5_000, annualDividendPerShare: 375,
                     frequency: .monthly, createdAt: daysAgo(130)),
             avgCost: 5_600,
-            dividends: [(3_046, 100), (3_046, 70), (3_046, 40), (2_400, 10)])
+            dividends: [(3_173, 100), (3_173, 70), (3_173, 40), (2_400, 10)])
 
-        add(Holding(name: "오리전자우", ticker: "DUCKE", kind: .duck, currency: .krw,
-                    shares: 35, price: 56_000, annualDividendPerShare: 1_450,
+        add(Holding(name: "꽥꽥배당", ticker: "QQB", kind: .duck,
+                    shares: 35, price: 20_000, annualDividendPerShare: 1_000,
                     frequency: .quarterly, createdAt: daysAgo(150)),
-            avgCost: 48_000,
-            dividends: [(10_733, 40)])
+            avgCost: 18_000,
+            dividends: [(7_403, 40)])
 
-        add(Holding(name: "Duck Dividend ETF", ticker: "DDIV", kind: .duck, currency: .usd,
-                    shares: 42.5, price: 27.5, annualDividendPerShare: 1.0,
+        add(Holding(name: "오리모아 ETF", ticker: "OMO", kind: .duck,
+                    shares: 150, price: 10_000, annualDividendPerShare: 300,
                     frequency: .quarterly, createdAt: daysAgo(200)),
-            avgCost: 33.0,
-            dividends: [(8.93, 95), (8.93, 5)],
-            purchases: [(0.5, 27.0, 13.5, 4)])
+            avgCost: 11_000,
+            dividends: [(9_518, 95), (9_518, 5)],
+            purchases: [(1, 9_800, 9_800, 4)])
 
-        add(Holding(name: "국채 꼬꼬", ticker: "BOND", kind: .chicken, currency: .krw,
-                    shares: 8, price: 100_000, annualDividendPerShare: 3_800,
+        add(Holding(name: "든든국채", ticker: "DDG", kind: .chicken,
+                    shares: 8, price: 100_000, annualDividendPerShare: 3_500,
                     frequency: .semiannual, createdAt: daysAgo(180)),
             avgCost: 100_000, maturityInDays: 420,
-            dividends: [(12_859, 60)])
+            dividends: [(11_844, 60)])
 
-        add(Holding(name: "성장나무테크", ticker: "TREE", kind: .tree, currency: .usd,
-                    shares: 7.3, price: 180, createdAt: daysAgo(90)),
-            avgCost: 125)
+        add(Holding(name: "쑥쑥테크", ticker: "SSK", kind: .tree,
+                    shares: 7, price: 50_000, createdAt: daysAgo(90)),
+            avgCost: 38_000)
 
-        add(Holding(name: "비상금 우물", kind: .well, currency: .krw,
+        add(Holding(name: "노랑꿀 금", ticker: "NRG", kind: .hive,
+                    shares: 4, price: 80_000, createdAt: daysAgo(75)),
+            avgCost: 70_000)
+
+        add(Holding(name: "비상금 우물", kind: .well,
                     shares: 3_000_000, price: 1, createdAt: daysAgo(60)))
 
         try? context.save()

@@ -3,10 +3,6 @@ import SwiftData
 
 @main
 struct DividendFarmApp: App {
-    init() {
-        PixelFont.register()
-    }
-
     var body: some Scene {
         WindowGroup {
             ContentView()

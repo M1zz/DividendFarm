@@ -117,6 +117,34 @@ enum IsoArt {
                     return (leaves[Int(Noise.hash(px, py, 52) * 4) % 4], false)
                 }
                 return (grassColor(Pal.grass, gx, gy, px, py, base: 1.2 - shade), false)
+            case .hive:
+                // Flower meadow for the bees.
+                let flower = Noise.hash(px, py, 71)
+                if flower < 0.022 {
+                    let petals = [Pal.pink, Pal.violet, Pal.bloom, Pal.petal]
+                    return (petals[Int(Noise.hash(px, py, 72) * 4) % 4], false)
+                }
+                return (grassColor(Pal.lush, gx, gy, px, py, base: 1.9 - shade), false)
+            case .hay:
+                // Packed dry ground scattered with straw.
+                if Noise.hash(px / 3, py, 73) < 0.09 { return (Pal.straw.at(Noise.hash(px, py, 74) < 0.5 ? 3 : 2), false) }
+                return (Pal.dirt.at(Int(2.6 + Noise.fbm(gx * 1.2, gy * 1.2, 75) * 1.8 + dither * 0.8 - shade)), false)
+            case .wheat:
+                // Furrows with stubble.
+                let f = (gy * 2.4).truncatingRemainder(dividingBy: 1)
+                var i = f < 0.12 ? 4 : (f < 0.45 ? 3 : (f > 0.72 ? 1 : 2))
+                if dither > 0.35 { i -= 1 }
+                if f > 0.12 && f < 0.4 && Noise.hash(Int(gx * 7), Int(gy * 2.4), 76) < 0.22 { return (Pal.straw.at(3), false) }
+                return (Pal.dirt.at(i - Int(shade)), false)
+            case .mushroom:
+                // Damp, shady forest floor.
+                let litter = Noise.hash(px, py, 77)
+                if litter < 0.03 {
+                    let bits = [Pal.bark.at(2), Pal.orange.at(1), Pal.leaf.at(2), Pal.bark.at(3)]
+                    return (bits[Int(Noise.hash(px, py, 78) * 4) % 4], false)
+                }
+                if litter > 0.995 { return (Pal.violet, false) }
+                return (grassColor(Pal.grass, gx, gy, px, py, base: 0.5 - shade), false)
             case .well:
                 let u = gx * 2.6, v = gy * 2.6
                 let row = floor(v)
@@ -444,6 +472,147 @@ enum IsoArt {
             }
             b.outline(strength: 0.72)
             return Art(b, feetX: cx, feetY: foot + 1)
+        }
+    }
+
+    // MARK: - Hive, hay, wheat, mushroom (price-only assets)
+
+    /// 0...3 from the price over the average cost: losing, flat, up, up a lot.
+    static func level(for ratio: Double) -> Int { ratio < 0.9 ? 0 : (ratio < 1.1 ? 1 : (ratio < 1.4 ? 2 : 3)) }
+
+    /// Gold: a beehive. Honey boxes stack up as the price climbs, and jars of honey appear with a real gain.
+    static func hive(level: Int) -> Art {
+        cached("hive:\(level)") {
+            let boxes = 1 + min(3, max(0, level))
+            let w = 36, h = 16 + boxes * 8
+            let b = PixelBuffer(w, h)
+            let foot = h - 3
+            b.block(8, foot - 3, 2, 4, Pal.wood, 2)
+            b.block(18, foot - 3, 2, 4, Pal.wood, 2)
+            b.block(5, foot - 5, 18, 2, Pal.wood, 3)
+            var top = foot - 5
+            for i in 0..<boxes {
+                top -= 8
+                b.block(6, top, 16, 8, Pal.straw, 3)
+                for x in 7..<21 { b[x, top + 7] = Pal.straw.at(1) }
+                if i == 0 {
+                    b.rect(11, top + 5, 6, 1, Pal.ink)          // the bees' door
+                    b.rect(10, top + 6, 8, 1, Pal.wood.at(3))   // landing board
+                } else {
+                    b.rect(12, top + 3, 4, 1, Pal.wood.at(1))   // handle slot
+                }
+            }
+            b.block(4, top - 3, 20, 3, Pal.slate, 3)
+            b.block(6, top - 5, 16, 2, Pal.slate, 4)
+            if level >= 2 {
+                for (k, x) in [26, 30].enumerated() where k == 0 || level >= 3 {
+                    let y = foot - 6 + k
+                    b.block(x, y, 5, 6 - k, Pal.gold, 3)
+                    b.block(x, y - 2, 5, 2, Pal.wood, 3)
+                    b[x + 1, y + 1] = Pal.gold.at(5)
+                }
+            }
+            b.outline()
+            return Art(b, feetX: 14, feetY: Double(foot) + 1)
+        }
+    }
+
+    static func bee() -> Art {
+        cached("bee") {
+            let b = PixelBuffer(4, 3)
+            b[1, 0] = Pal.petal
+            b[2, 0] = Pal.petal
+            b[0, 1] = Pal.ink
+            b[1, 1] = Pal.yellow.at(3)
+            b[2, 1] = Pal.ink
+            b[3, 1] = Pal.yellow.at(3)
+            return Art(b, feetX: 2, feetY: 2)
+        }
+    }
+
+    /// Dollars: a haystack that stands taller when the exchange rate is up.
+    static func hay(level: Int) -> Art {
+        cached("hay:\(level)") {
+            let ry = 8.0 + Double(max(0, min(3, level))) * 2.5
+            let w = 36, h = Int(ry * 2) + 12
+            let b = PixelBuffer(w, h)
+            let cx = 18.0, foot = Double(h - 3)
+            b.ball(cx, foot - ry * 0.82, 15, ry, Pal.straw, bias: 0.06)
+            for y in Int(foot) + 1..<h { for x in 0..<w { b[x, y] = .clear } }
+            // Loose strands catch the light or fall into shade.
+            for i in 0..<70 {
+                let x = Int(cx - 14 + Noise.hash(i, 0, 81) * 28)
+                let y = Int(foot - Noise.hash(i, 1, 81) * ry * 1.7)
+                guard b[x, y].isOpaque else { continue }
+                let c = Pal.straw.at(Noise.hash(i, 2, 81) < 0.55 ? 4 : 1)
+                b[x, y] = c
+                if b[x, y + 1].isOpaque { b[x, y + 1] = c }
+            }
+            // Centre pole.
+            let poleTop = Int(foot - ry * 1.82) - 4
+            b.rect(Int(cx), poleTop, 1, 6, Pal.wood.at(3))
+            b.rect(Int(cx) + 1, poleTop, 1, 6, Pal.wood.at(1))
+            b.outline(strength: 0.68)
+            return Art(b, feetX: cx, feetY: foot + 1)
+        }
+    }
+
+    /// Commodities: a clump of wheat. Tall and golden in a good year, short and dull in a bad one.
+    static func wheat(level: Int, variant: Int) -> Art {
+        cached("wheat:\(level):\(variant)") {
+            let lv = max(0, min(3, level))
+            let tall = 11 + lv * 3
+            let w = 24, h = tall + 8
+            let b = PixelBuffer(w, h)
+            let foot = h - 2
+            let stalks = lv == 0 ? 6 : 10
+            for i in 0..<stalks {
+                let x = 2 + i * (w - 5) / max(1, stalks - 1) + (Noise.hash(i, variant, 82) > 0.5 ? 1 : 0)
+                let top = foot - tall + Int(Noise.hash(i, variant, 83) * 4)
+                let ear = lv == 0 ? 2 : 4 + lv / 2
+                for y in (top + ear)...foot {
+                    b[x, y] = lv == 0 ? Pal.straw.at(1) : (y > foot - 3 ? Pal.leaf.at(4) : Pal.straw.at(2))
+                }
+                for y in top..<(top + ear) {
+                    b[x, y] = lv == 0 ? Pal.straw.at(2) : Pal.gold.at(y == top ? 4 : 3)
+                    b[x + 1, y] = lv == 0 ? Pal.straw.at(1) : Pal.gold.at((y - top).isMultiple(of: 2) ? 2 : 3)
+                }
+            }
+            b.outline(strength: 0.6)
+            return Art(b, feetX: Double(w) / 2, feetY: Double(foot) + 1)
+        }
+    }
+
+    /// Crypto: spotted mushrooms. Big and many when up, a single dull one when down.
+    static func mushroom(level: Int, variant: Int) -> Art {
+        cached("mushroom:\(level):\(variant)") {
+            let lv = max(0, min(3, level))
+            let scale = [0.72, 0.86, 1.0, 1.2][lv]
+            let w = 44, h = 34
+            let b = PixelBuffer(w, h)
+            let foot = Double(h - 3)
+            // (centre x, cap radius), back ones first so the big one overlaps them.
+            var caps: [(Double, Double)] = [(22, 9.5)]
+            if lv >= 1 { caps.insert((9, 5.5), at: 0) }
+            if lv >= 2 { caps.insert((35, 6.5), at: 0) }
+            let ramp = lv == 0 ? Pal.hen : Pal.red
+            for (n, cap) in caps.enumerated() {
+                let r = cap.1 * scale
+                let cx = cap.0 + (variant == 1 ? 1 : 0)
+                let stem = r * 1.15
+                let capY = foot - stem
+                b.block(Int(cx - r * 0.3), Int(capY), max(2, Int(r * 0.62)), Int(stem) + 1, Pal.egg, 3)
+                b.ellipse(cx, capY, r, r * 0.74) { x, y, nx, ny in
+                    guard ny < 0.28 else { return nil }
+                    if ny > 0.1 { return Pal.egg.at(1) }   // gills under the cap
+                    var l = 0.62 - 0.42 * (nx * 0.55 + ny * 0.9) - 0.25 * (nx * nx + ny * ny)
+                    l += (Noise.bayer(x, y) - 0.5) * 0.14
+                    if lv > 0, Noise.hash(x / 2, y / 2, 84 + n + variant * 7) < 0.17, ny < -0.05 { return Pal.white.at(4) }
+                    return ramp.at(Int(l * Double(ramp.count)))
+                }
+            }
+            b.outline(strength: 0.7)
+            return Art(b, feetX: 22, feetY: foot + 1)
         }
     }
 

@@ -36,7 +36,6 @@ final class FarmScene: SKScene {
     private let art: CGFloat = 2
     /// Walking speed in art pixels per second (screen space).
     private let walkSpeed = 64.0
-    private let labelFont = PixelFont.bold
     private let zGround: CGFloat = -1_000_000
     private let zShadow: CGFloat = -900_000
     private let zClouds: CGFloat = 900_000
@@ -93,7 +92,14 @@ final class FarmScene: SKScene {
     private var snapCamera = true
     private var zoomLevels: [CGFloat] = [1]
     private var zoom: CGFloat = 1
+    /// What the camera shows right now; eases toward `zoom` after a pinch snaps.
+    private var shownZoom: CGFloat = 1
     private var pinchStartZoom: CGFloat?
+    /// Eased walking velocity (joystick units), so the farmer speeds up and slows down instead of jerking.
+    private var velocity = CGVector.zero
+    /// Where each animal was before a rebuild, so it keeps walking from there instead of jumping back.
+    private var wandererSpots: [String: CGPoint] = [:]
+    private var wandererCounts: [String: Int] = [:]
 
     static func make() -> FarmScene {
         let scene = FarmScene(size: CGSize(width: 390, height: 844))
@@ -133,6 +139,7 @@ final class FarmScene: SKScene {
         // Screenshot helper: `-farmZoomOut` starts at the widest zoom.
         if ProcessInfo.processInfo.arguments.contains("-farmZoomOut"), let widest = zoomLevels.last { zoom = widest }
         #endif
+        shownZoom = zoom
 
         addChild(world)
         world.addChild(content)
@@ -185,20 +192,28 @@ final class FarmScene: SKScene {
         if pinchStartZoom == nil { pinchStartZoom = zoom }
         guard let start = pinchStartZoom, let lo = zoomLevels.first, let hi = zoomLevels.last else { return }
         zoom = min(hi, max(lo, start / max(0.2, magnification)))
+        shownZoom = zoom
         applyZoom()
     }
 
     /// Snap to the nearest pixel-exact zoom so the art stays crisp.
     func endPinch() {
         pinchStartZoom = nil
+        // The frame loop glides `shownZoom` to the snapped level.
         if let nearest = zoomLevels.min(by: { abs($0 - zoom) < abs($1 - zoom) }) { zoom = nearest }
-        applyZoom()
     }
 
     private func applyZoom() {
-        cam.setScale(zoom)
+        cam.setScale(shownZoom)
         // Signs keep the same on-screen size at every zoom so their text stays readable.
-        for s in signs { s.setScale(zoom) }
+        for s in signs { s.setScale(shownZoom) }
+    }
+
+    private func easeZoom(dt: TimeInterval) {
+        guard pinchStartZoom == nil, shownZoom != zoom else { return }
+        let gap = zoom - shownZoom
+        shownZoom = abs(gap) < zoom * 0.002 ? zoom : shownZoom + gap * CGFloat(1 - exp(-dt * 14))
+        applyZoom()
     }
 
     // MARK: Building the world
@@ -208,11 +223,18 @@ final class FarmScene: SKScene {
         case .duck: return .duck
         case .chicken: return .chicken
         case .tree: return .tree
+        case .hive: return .hive
+        case .hay: return .hay
+        case .wheat: return .wheat
+        case .mushroom: return .mushroom
         case .well: return .well
         }
     }
 
     private func rebuild() {
+        wandererSpots = [:]
+        for node in movers { if let key = node.name { wandererSpots[key] = node.position } }
+        wandererCounts = [:]
         content.removeAllChildren()
         content.removeAllActions()
         obstacles = []
@@ -283,13 +305,38 @@ final class FarmScene: SKScene {
     }
 
     private func label(_ text: String, size: CGFloat = 17) -> SKLabelNode {
-        let node = SKLabelNode(fontNamed: labelFont)
-        node.text = text
-        node.fontSize = size
-        node.fontColor = UIColor(red: 1, green: 0.97, blue: 0.88, alpha: 1)
+        let node = SKLabelNode()
+        // System bold (rounded where available): easier to read than a pixel typeface.
+        let base = UIFont.systemFont(ofSize: size, weight: .bold)
+        let font = base.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: size) } ?? base
+        node.attributedText = NSAttributedString(string: text, attributes: [
+            .font: font,
+            .foregroundColor: UIColor(red: 1, green: 0.97, blue: 0.88, alpha: 1),
+        ])
         node.verticalAlignmentMode = .center
         node.horizontalAlignmentMode = .center
         return node
+    }
+
+    /// Long names wrap onto more sign lines instead of being cut off with "…".
+    static func signLines(_ text: String, width: Int = 12) -> [String] {
+        var lines: [String] = []
+        var line = ""
+        for word in text.split(separator: " ", omittingEmptySubsequences: true) {
+            var word = String(word)
+            if !line.isEmpty, line.count + 1 + word.count <= width {
+                line += " " + word
+                continue
+            }
+            if !line.isEmpty { lines.append(line); line = "" }
+            while word.count > width {
+                lines.append(String(word.prefix(width)))
+                word = String(word.dropFirst(width))
+            }
+            line = word
+        }
+        if !line.isEmpty { lines.append(line) }
+        return lines.isEmpty ? [""] : lines
     }
 
     /// A floating wooden sign. Its bottom edge sits at `bottom`.
@@ -448,6 +495,27 @@ final class FarmScene: SKScene {
             if model.hasYoung && count < slots.count {
                 addStatic(IsoArt.tree(0, size: 0.55), slots[count].0, slots[count].1, shadow: (16, 6))
             }
+        case .hive, .hay, .wheat, .mushroom:
+            // Price-only assets: how many stand here = money put in, how big they are = gain over the average cost.
+            let level = IsoArt.level(for: snap.priceRatio ?? 1)
+            let count = min(6, max(model.wholeAnimals, snap.units > 0 ? 1 : 0))
+            for i in 0..<count {
+                let gx = pen.x + 1.1 + Double(i % 3) * 1.9, gy = pen.y + 1.5 + Double(i / 3) * 2.5
+                switch kind {
+                case .hive:
+                    addStatic(IsoArt.hive(level: level), gx, gy, shadow: (26, 8))
+                    addBees(around: gx, gy, rng: &rng)
+                case .hay:
+                    addStatic(IsoArt.hay(level: level), gx, gy, shadow: (32, 10))
+                case .wheat:
+                    // A patch, not a single plant.
+                    for (k, off) in [(-0.45, -0.5), (0.45, -0.2), (-0.3, 0.35), (0.5, 0.6)].enumerated() {
+                        addStatic(IsoArt.wheat(level: level, variant: (i + k) % 3), gx + off.0, gy + off.1)
+                    }
+                default:
+                    addStatic(IsoArt.mushroom(level: level, variant: i % 2), gx, gy, shadow: (26, 8))
+                }
+            }
         case .well:
             addStatic(IsoArt.well(), pen.x + 3.1, pen.y + 2.6, shadow: (32, 10))
             for _ in 0..<min(10, model.coinCount) {
@@ -491,10 +559,9 @@ final class FarmScene: SKScene {
         // Name only; counts and status show in the HUD when the farmer walks up to the gate.
         addWeather(snap.weather, over: pen, rng: &rng)
 
-        let name = snap.name.count > 12 ? String(snap.name.prefix(11)) + "…" : snap.name
         let badge = snap.isMatured ? "🏁 " : (model.canHatch ? "🐣 " : (snap.dividendCut == true ? "📉 " : ""))
         let back = pt(pen.x, pen.y)
-        addSign([badge + name], bottom: CGPoint(x: back.x, y: back.y + 30))
+        addSign(Self.signLines(badge + snap.name), bottom: CGPoint(x: back.x, y: back.y + 30))
 
         plotCenters[snap.id] = pt(pen.x + pen.size / 2, pen.y + pen.size / 2)
         let gateGX = pen.x + pen.size / 2, gateGY = pen.y + pen.size + 0.7
@@ -562,6 +629,25 @@ final class FarmScene: SKScene {
                                           markerAt: CGPoint(x: c.x, y: c.y + 80)))
     }
 
+    /// A couple of bees looping around a hive.
+    private func addBees(around gx: Double, _ gy: Double, rng: inout SeededRandom) {
+        let home = pt(gx, gy)
+        for _ in 0..<2 {
+            let bee = sprite(IsoArt.bee())
+            bee.position = CGPoint(x: home.x + CGFloat(rng.double() - 0.5) * 50, y: home.y + 30 + CGFloat(rng.double()) * 40)
+            bee.zPosition = depthZ(home) + 2
+            var hops: [SKAction] = []
+            for _ in 0..<6 {
+                let to = CGPoint(x: home.x + CGFloat(rng.double() - 0.5) * 80, y: home.y + 20 + CGFloat(rng.double()) * 60)
+                let hop = SKAction.move(to: to, duration: 0.7 + rng.double() * 0.9)
+                hop.timingMode = .easeInEaseOut
+                hops.append(hop)
+            }
+            bee.run(.repeatForever(.sequence(hops)))
+            content.addChild(bee)
+        }
+    }
+
     private func addWanderer(_ kind: IsoArt.Animal, in area: CGRect, rng: inout SeededRandom) {
         let frames = [IsoArt.animal(kind, frame: 0), IsoArt.animal(kind, frame: 1)]
         let node = sprite(frames[0])
@@ -569,7 +655,13 @@ final class FarmScene: SKScene {
         shadow.setScale(1)
         shadow.zPosition = -1
         node.addChild(shadow)
-        node.position = pt(area.minX + rng.double() * area.width, area.minY + rng.double() * area.height)
+        // Always draw the seeded spot so the random sequence stays the same, then prefer where it already was.
+        let seeded = pt(area.minX + rng.double() * area.width, area.minY + rng.double() * area.height)
+        let group = "\(kind)-\(Int(area.minX * 10))-\(Int(area.minY * 10))"
+        let index = wandererCounts[group, default: 0]
+        wandererCounts[group] = index + 1
+        node.name = "\(group)-\(index)"
+        node.position = wandererSpots[node.name ?? ""] ?? seeded
         node.zPosition = depthZ(node.position)
         content.addChild(node)
         movers.append(node)
@@ -583,6 +675,8 @@ final class FarmScene: SKScene {
         let distance = hypot(Double(dest.x - node.position.x), Double(dest.y - node.position.y)) / Double(art * 16)
         let duration = max(0.3, distance / speed)
         let scale = art
+        let walk = SKAction.move(to: dest, duration: duration)
+        walk.timingMode = .easeInEaseOut
         node.run(.sequence([
             .wait(forDuration: .random(in: 0.5...3.5)),
             .run { [weak node] in
@@ -590,7 +684,7 @@ final class FarmScene: SKScene {
                 node.xScale = dest.x < node.position.x ? -scale : scale
             },
             .group([
-                .move(to: dest, duration: duration),
+                walk,
                 .repeat(.animate(with: frames, timePerFrame: 0.14), count: max(1, Int(duration / 0.28))),
             ]),
             .setTexture(frames[0]),
@@ -716,18 +810,28 @@ final class FarmScene: SKScene {
 
         let length = hypot(v.dx, v.dy)
         if length > 1 { v = CGVector(dx: v.dx / length, dy: v.dy / length) }
-        let moving = length > 0.12
+        let pushing = length > 0.12
+        if !pushing { v = .zero }
+        // Ease toward the stick: quick to start, a short glide to a stop.
+        let ease = CGFloat(1 - exp(-dt * (pushing ? 14 : 18)))
+        velocity.dx += (v.dx - velocity.dx) * ease
+        velocity.dy += (v.dy - velocity.dy) * ease
+        let moving = hypot(velocity.dx, velocity.dy) > 0.1
+        if !moving && !pushing { velocity = .zero }
         if moving {
-            let dsx = Double(v.dx) * walkSpeed * dt
-            let dsy = Double(-v.dy) * walkSpeed * dt
+            let dsx = Double(velocity.dx) * walkSpeed * dt
+            let dsy = Double(-velocity.dy) * walkSpeed * dt
             let dgx = (dsx / IsoArt.halfW + dsy / IsoArt.halfH) / 2
             let dgy = (dsy / IsoArt.halfH - dsx / IsoArt.halfW) / 2
             step(dgx, dgy)
-            if abs(v.dx) > abs(v.dy) * 1.15 {
-                facing = .side
-                facingLeft = v.dx < 0
-            } else {
-                facing = v.dy > 0 ? .up : .down
+            // Face where the stick points; while gliding to a stop keep the last facing.
+            if pushing {
+                if abs(v.dx) > abs(v.dy) * 1.15 {
+                    facing = .side
+                    facingLeft = v.dx < 0
+                } else {
+                    facing = v.dy > 0 ? .up : .down
+                }
             }
             onWalk?()
         }
@@ -738,6 +842,7 @@ final class FarmScene: SKScene {
 
         for node in movers { node.zPosition = depthZ(node.position) }
         fadeSignsOverPlayer()
+        easeZoom(dt: dt)
         followCamera(dt: dt)
         updateTarget()
     }
@@ -837,7 +942,7 @@ final class FarmScene: SKScene {
             cam.position = goal
             snapCamera = false
         } else {
-            let k = CGFloat(min(1, dt * 7))
+            let k = CGFloat(1 - exp(-dt * 6))
             cam.position = CGPoint(x: cam.position.x + (goal.x - cam.position.x) * k,
                                    y: cam.position.y + (goal.y - cam.position.y) * k)
         }

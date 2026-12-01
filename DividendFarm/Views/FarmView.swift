@@ -102,7 +102,7 @@ struct PlotCard: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(holding.name).font(.pixel(17)).lineLimit(1)
+                    Text(holding.name).font(.pixel(17))
                     Spacer()
                     Text(countText).font(.pixel(17))
                 }

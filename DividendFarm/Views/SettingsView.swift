@@ -34,10 +34,10 @@ struct SettingsView: View {
             .onChange(of: effectsOn) { _, on in if on { FarmAudio.shared.play(.egg) } }
 
             PixelSection(title: "계산 기준",
-                         footer: "환율과 세율은 직접 입력한 값으로만 계산해요. 동물 한 마리는 넣은 돈(수량 × 평균 매수가) 기준이라, 비싼 주식 몇 주와 싼 주식 여러 주가 같은 금액이면 같은 크기의 무리가 돼요.") {
-                PixelNumberField(label: "1달러 =", value: $usdkrw, suffix: "원")
+                         footer: "환율은 시장에서 건초 솔(SOL)의 값으로 매일 움직여요. 동물 한 마리는 넣은 돈(수량 × 평균 매수가) 기준이라, 비싼 주식 몇 주와 싼 주식 여러 주가 같은 금액이면 같은 크기의 무리가 돼요.") {
+                PixelRow(label: "환율 (1솔)", value: Fmt.krw(usdkrw))
                 PixelNumberField(label: "배당 세율", value: taxPercent, suffix: "%")
-                PixelNumberField(label: "동물 한 마리 =", value: herdUnitBinding, suffix: "원", integer: true)
+                PixelNumberField(label: "동물 한 마리 =", value: herdUnitBinding, suffix: "콩", integer: true)
             }
 
             PixelSection(title: "샘플") {
@@ -57,11 +57,15 @@ struct SettingsView: View {
                 rule(Sprites.duckling, "알로 1주를 살 수 있으면 부화시킬 수 있어요. 실제로 재투자했을 때만 기록하세요. 산 금액만큼 무리가 커져요.")
                 rule(Sprites.chicken, "닭(채권)은 정해진 이자를 꼬박꼬박 낳고, 만기에 은퇴하며 원금을 돌려줘요. 오리(배당)는 늘거나 줄 수 있어서, 예상보다 적게 받으면 알려 줘요.")
                 rule(Sprites.tree, "나무는 매수가보다 오른 만큼 커지고 열매가 맺혀요. 열매는 팔 때만 딸 수 있어요.")
+                rule(Sprites.hive, "금 = 벌통. 꿀은 썩지 않아서 오래 둬도 가치가 남아요. 값이 오르면 꿀 상자가 쌓여요.")
+                rule(Sprites.hay, "솔(외국 돈) = 건초 더미. 평소엔 쌓여만 있다가 위기 때 귀해져요.")
+                rule(Sprites.wheat, "원자재 = 밀밭. 풍년과 흉년처럼 크게 출렁이고, 물가가 뛸 때 올라요.")
+                rule(Sprites.mushroom, "암호화폐 = 버섯. 하룻밤 새 솟았다가 사라져요. 넷 다 알(배당)은 없어요.")
                 rule(Sprites.cloud, "주가가 매수가보다 내려가면 우리 위에 구름이나 비가 와요. 날씨일 뿐, 동물은 아프지도 줄지도 않아요.")
                 rule(Sprites.coin, "판 자산은 시장으로 떠나요. 판 돈을 우물에 부으면 현금으로 목장에 남아요.")
             }
 
-            Text("배당 목장은 종목을 추천하거나 투자를 권유하지 않아요. 모든 데이터는 이 기기에만 저장돼요. 글꼴은 갈무리(SIL OFL 1.1)를 써요.")
+            Text("배당 목장은 종목을 추천하거나 투자를 권유하지 않아요. 모든 데이터는 이 기기에만 저장돼요.")
                 .foregroundStyle(Palette.outline.opacity(0.7))
         }
         .onDisappear { WidgetSync.push(context: context) }

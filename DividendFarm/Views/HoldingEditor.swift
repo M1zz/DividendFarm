@@ -1,147 +1,145 @@
 import SwiftUI
 import SwiftData
 
+/// Bringing an asset onto the farm. Players do not know what exists in this world,
+/// so nothing is typed in: they pick from the market's list and only say how many.
 struct HoldingEditor: View {
     let holding: Holding?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @Query(sort: \Holding.sortIndex) private var all: [Holding]
 
-    @State private var kind: AnimalKind = .duck
-    @State private var name = ""
-    @State private var ticker = ""
-    @State private var currency: CurrencyCode = .krw
+    private let market = PracticeStore.shared
+    private static let wellID = "well"
+
+    /// A market asset id, or `wellID` for cash.
+    @State private var pickedID: String?
     @State private var shares: Double = 0
-    @State private var price: Double = 0
-    @State private var dps: Double = 0
-    @State private var yieldPercent: Double = 0
-    @State private var inputByYield = false
-    @State private var frequency: PayoutFrequency = .quarterly
-    @State private var avgCost: Double = 0
-    @State private var hasMaturity = false
-    @State private var maturity = Calendar.current.date(byAdding: .year, value: 3, to: .now) ?? .now
 
-    private var effectiveDPS: Double {
-        guard kind.laysEggs else { return 0 }
-        return inputByYield ? price * yieldPercent / 100 : dps
-    }
-
-    private var isValid: Bool {
-        !name.trimmingCharacters(in: .whitespaces).isEmpty && shares >= 0 && (kind == .well || price > 0)
-    }
+    private var picked: PracticeAsset? { pickedID.flatMap { market.asset($0) } }
+    private var isWell: Bool { holding?.kind == .well || pickedID == Self.wellID }
+    private var kind: AnimalKind { holding?.kind ?? (isWell ? .well : (picked?.kind ?? .duck)) }
+    private var price: Double { isWell ? 1 : (holding?.price ?? picked?.price ?? 0) }
+    private var isValid: Bool { shares > 0 && (holding != nil || pickedID != nil) }
 
     var body: some View {
-        PixelScreen(title: holding == nil ? "새 자산 들이기" : "자산 편집",
+        PixelScreen(title: holding == nil ? "새 자산 들이기" : "수량 바꾸기",
                     leading: PixelBarButton(title: "취소") { dismiss() },
                     trailing: PixelBarButton(title: "저장", enabled: isValid) { save() }) {
-            PixelSection(title: "어떤 동물로 키울까요?") {
-                PixelChoiceGrid(selection: $kind, options: AnimalKind.allCases.map { ($0, "\($0.animalName) · \($0.assetLabel)") }, columns: 1)
-                HStack(alignment: .top, spacing: 12) {
-                    SpriteIcon(sprite: kind.sprite, pixel: 4)
-                    Text(kind.explainer).fixedSize(horizontal: false, vertical: true)
-                }
-            }
-
-            PixelSection(title: "자산") {
-                PixelTextField(label: "이름", text: $name, prompt: "예: 꽥꽥리츠")
-                if kind != .well {
-                    PixelTextField(label: "티커·종목코드 (선택)", text: $ticker, prompt: "예: QUACK", capitalization: .characters)
-                }
-                PixelSegmented(selection: $currency, options: CurrencyCode.allCases.map { ($0, $0.label) })
-            }
-
-            if kind == .well {
-                PixelSection(title: "금액") {
-                    PixelNumberField(label: "현금", value: $shares, suffix: currency.rawValue)
+            if let h = holding {
+                PixelSection(title: "자산") {
+                    HStack(spacing: 12) {
+                        SpriteIcon(sprite: h.kind.sprite, pixel: 3)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(h.name).font(.px(17, bold: true))
+                            Text(h.kind == .well ? h.kind.assetLabel : "\(h.displayTicker) · \(h.kind.title)")
+                                .foregroundStyle(Palette.outline.opacity(0.7))
+                        }
+                    }
                 }
             } else {
-                PixelSection(title: "보유",
-                             footer: "동물 수는 넣은 돈(수량 × 평균 매수가) 기준이라 주가가 내려도 줄지 않아요. 평균 매수가를 모르면 비워 두세요. 현재가로 계산해요.") {
-                    PixelNumberField(label: "보유 수량", value: $shares, suffix: "주")
-                    PixelNumberField(label: "현재가 (1주)", value: $price, suffix: currency.rawValue)
-                    PixelNumberField(label: "평균 매수가", value: $avgCost, suffix: currency.rawValue)
-                }
-                if kind == .chicken {
-                    PixelSection(footer: "만기가 되면 닭이 은퇴해요. 원금을 돌려받으면 ‘만기 회수’로 기록하세요.") {
-                        Toggle("만기일 있음", isOn: $hasMaturity).toggleStyle(PixelToggleStyle())
-                        if hasMaturity { PixelDateField(label: "만기일", date: $maturity) }
+                PixelSection(title: "시장에서 고르기", footer: "이 세계에 있는 자산은 이게 전부예요. 값은 시장 시세 그대로예요.") {
+                    ForEach(AnimalKind.allCases.filter { $0 != .well }) { kind in
+                        ForEach(market.state.assets.filter { $0.kind == kind }) { a in
+                            choice(id: a.id, sprite: a.kind.sprite, name: a.name,
+                                   detail: "\(a.code) · \(a.kind.assetLabel)" + (a.dps > 0 ? " · 배당 \(Fmt.percent(a.yield))" : ""),
+                                   value: Fmt.krw(a.price))
+                        }
                     }
+                    choice(id: Self.wellID, sprite: Sprites.well, name: "우물", detail: "현금 · 아무것도 낳지 않아요", value: "")
                 }
             }
 
-            if kind.laysEggs {
-                PixelSection(title: "배당 (= 알)", footer: summary) {
-                    PixelSegmented(selection: $inputByYield, options: [(false, "주당 연 배당금"), (true, "배당률 %")])
-                    if inputByYield {
-                        PixelNumberField(label: "연 배당률", value: $yieldPercent, suffix: "%")
+            if holding != nil || pickedID != nil {
+                PixelSection(title: isWell ? "얼마나 채울까요?" : "얼마나 들일까요?") {
+                    HStack(alignment: .top, spacing: 12) {
+                        SpriteIcon(sprite: kind.sprite, pixel: 4)
+                        Text(kind.explainer).fixedSize(horizontal: false, vertical: true)
+                    }
+                    PixelDivider()
+                    if isWell {
+                        PixelNumberField(label: "현금", value: $shares, suffix: "콩", integer: true)
                     } else {
-                        PixelNumberField(label: "주당 연 배당금", value: $dps, suffix: currency.rawValue)
+                        PixelNumberField(label: "수량", value: $shares, suffix: "주")
+                        PixelRow(label: "지금 값 (1주)", value: Fmt.krw(price))
+                        PixelRow(label: "모두", value: Fmt.krw(shares * price))
+                        if let a = picked, a.dps > 0 {
+                            PixelRow(label: "한 해 알 (세전)", value: Fmt.krw(shares * a.dps))
+                        }
                     }
-                    PixelMenuPicker(label: "지급 주기", selection: $frequency,
-                                    options: PayoutFrequency.allCases.map { ($0, $0.label) })
                 }
             }
-
-            Text("이 앱은 종목을 추천하거나 투자를 권유하지 않아요. 입력한 숫자를 목장으로 보여줄 뿐이에요.")
-                .foregroundStyle(Palette.outline.opacity(0.7))
         }
-        .onAppear(perform: load)
+        .onAppear {
+            if let h = holding { shares = h.shares }
+        }
     }
 
-    private var summary: String {
-        let annual = shares * effectiveDPS
-        guard annual > 0, price > 0 else {
-            return "배당 정보를 넣으면 알이 얼마나 빨리 모이는지 계산해 드려요."
+    private func choice(id: String, sprite: Sprite, name: String, detail: String, value: String) -> some View {
+        let on = pickedID == id
+        return Button {
+            pickedID = id
+            if shares <= 0 { shares = id == Self.wellID ? 1_000_000 : 1 }
+        } label: {
+            HStack(spacing: 10) {
+                SpriteIcon(sprite: sprite, pixel: 2).frame(width: 32)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name).font(.px(17, bold: true))
+                    Text(detail).opacity(0.75)
+                }
+                Spacer(minLength: 6)
+                Text(value).font(.pxMono()).fixedSize()
+            }
+            .foregroundStyle(on ? Palette.cream : Palette.outline)
+            .padding(8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(on ? Palette.wood : Palette.cream)
+            .overlay(Rectangle().strokeBorder(Palette.outline, lineWidth: 2))
         }
-        let yearsPerAnimal = price / annual
-        let eggsPerYear = annual / (price / 10)
-        return "1년에 알 약 \(Fmt.units(eggsPerYear))개 · 새 \(kind.animalName) 1\(kind.unit)까지 \(Fmt.span(years: yearsPerAnimal)) (세전 기준)"
-    }
-
-    private func load() {
-        guard let h = holding else { return }
-        kind = h.kind
-        name = h.name
-        ticker = h.ticker
-        currency = h.currency
-        shares = h.shares
-        price = h.price
-        dps = h.annualDividendPerShare
-        yieldPercent = h.dividendYield * 100
-        frequency = h.frequency
-        avgCost = h.avgCost
-        if let m = h.maturity {
-            hasMaturity = true
-            maturity = m
-        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 
     private func save() {
-        let finalPrice = kind == .well ? 1 : price
-        let finalDPS = effectiveDPS
-        let trimmed = name.trimmingCharacters(in: .whitespaces)
         if let h = holding {
-            h.kind = kind
-            h.name = trimmed
-            h.ticker = ticker
-            h.currency = currency
             h.shares = shares
-            h.price = finalPrice
-            h.annualDividendPerShare = finalDPS
-            h.frequency = frequency
-            h.avgCost = kind == .well ? 0 : (avgCost > 0 ? avgCost : finalPrice)
-            h.maturity = kind == .chicken && hasMaturity ? maturity : nil
-        } else {
-            let h = Holding(name: trimmed, ticker: ticker, kind: kind, currency: currency,
-                            shares: shares, price: finalPrice, annualDividendPerShare: finalDPS,
-                            frequency: frequency, sortIndex: (all.map(\.sortIndex).max() ?? -1) + 1)
-            h.avgCost = kind == .well ? 0 : (avgCost > 0 ? avgCost : finalPrice)
-            h.maturity = kind == .chicken && hasMaturity ? maturity : nil
+        } else if isWell {
+            let h = Holding(name: "우물", kind: .well, shares: shares, price: 1,
+                            sortIndex: (all.map(\.sortIndex).max() ?? -1) + 1)
             context.insert(h)
+            FarmAudio.shared.play(.coin)
+        } else if let a = picked {
+            // The same asset bought again joins the pen that is already there.
+            if let existing = all.first(where: { $0.ticker == a.code }) {
+                existing.recordBuy(shares: shares, price: a.price)
+                existing.shares += shares
+            } else {
+                let h = Holding(name: a.name, ticker: a.code, kind: a.kind, shares: shares, price: a.price,
+                                annualDividendPerShare: a.dps,
+                                frequency: PayoutFrequency(rawValue: a.frequency) ?? .quarterly,
+                                sortIndex: (all.map(\.sortIndex).max() ?? -1) + 1)
+                h.avgCost = a.price
+                context.insert(h)
+            }
             FarmAudio.shared.play(.coin)
         }
         try? context.save()
         WidgetSync.push(context: context)
         dismiss()
+    }
+}
+
+/// Keeps the farm's holdings at the market's prices: every listed asset is matched by its code.
+enum MarketSync {
+    @discardableResult
+    static func refresh(_ holdings: [Holding], market: PracticeStore = .shared) -> Bool {
+        var changed = false
+        for h in holdings where h.kind != .well {
+            guard let a = market.state.assets.first(where: { $0.code == h.ticker }) else { continue }
+            if h.price != a.price { h.price = a.price; changed = true }
+            if h.annualDividendPerShare != a.dps { h.annualDividendPerShare = a.dps; changed = true }
+            if h.currency != .krw { h.currency = .krw; changed = true }
+        }
+        return changed
     }
 }

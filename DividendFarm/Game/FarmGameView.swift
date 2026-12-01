@@ -52,6 +52,7 @@ struct FarmGameView: View {
                 }
             }
             #endif
+            syncPrices()
             pushToScene()
         }
         .onChange(of: signature) { _, _ in pushToScene() }
@@ -65,6 +66,14 @@ struct FarmGameView: View {
     }
 
     // MARK: Scene data
+
+    /// The farm's assets are priced by the market, not typed in.
+    private func syncPrices() {
+        if MarketSync.refresh(holdings) {
+            try? context.save()
+            WidgetSync.push(context: context)
+        }
+    }
 
     /// Changes whenever anything the farm draws changes (shares, eggs, names, …).
     private var signature: String {
@@ -127,10 +136,8 @@ struct FarmGameView: View {
                 return ready
                     ? (Action(title: "🐣 부화시키기", sheet: .hatch(h)), look)
                     : (Action(title: "🥚 배당 받음", sheet: .lay(h)), look)
-            case .tree:
-                return (Action(title: "🌱 더 심기", sheet: .hatch(h)), look)
-            case .well:
-                return (Action(title: "💧 우물 채우기", sheet: .hatch(h)), look)
+            case .tree, .hive, .hay, .wheat, .mushroom, .well:
+                return (Action(title: h.kind.addTitle, sheet: .hatch(h)), look)
             }
         }
     }
@@ -173,7 +180,7 @@ struct FarmGameView: View {
                 Text(Fmt.krw(holdings.reduce(0) { $0 + $1.eggPool * $1.fx(usdkrw) }))
                     .font(.pxMono())
                     .foregroundStyle(Palette.outline)
-                    .lineLimit(1)
+                    .fixedSize()
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
@@ -216,7 +223,7 @@ struct FarmGameView: View {
                             .font(.px(17, bold: true))
                             .foregroundStyle(Palette.cream)
                             .multilineTextAlignment(.trailing)
-                            .lineLimit(2)
+                            .frame(maxWidth: 260, alignment: .trailing)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 4)
                             .background(Palette.outline.opacity(0.75))

@@ -9,11 +9,13 @@ enum AppKeys {
     static let musicOn = "musicOn"
     static let effectsOn = "effectsOn"
     static let didWalk = "didWalk"
+    static let didRunClock = "didRunClock"
     static let herdUnit = "herdUnit"
     static let island = "island"
 
     static let defaultFarmName = "나의 배당 목장"
-    static let defaultRate = 1_400.0
+    /// 1솔 in 콩 before the market has published its own rate.
+    static let defaultRate = 12.0
     static let defaultTax = 0.154
     /// One animal = this much invested money (KRW).
     static let defaultHerdUnit = 100_000.0
@@ -83,7 +85,7 @@ struct StatTile: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.px()).foregroundStyle(Palette.outline.opacity(0.7))
             Text(value).font(.pixel(17)).foregroundStyle(Palette.outline)
-                .lineLimit(1).minimumScaleFactor(0.7)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)

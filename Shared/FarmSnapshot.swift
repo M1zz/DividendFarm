@@ -95,8 +95,9 @@ struct PlotSnapshot: Codable, Identifiable, Equatable {
         let r = priceRatio ?? 1
         let change = (r >= 1 ? "+" : "") + Fmt.percent(r - 1)
         switch kind {
-        case .tree:
-            return r >= 1 ? "쑥쑥 자라는 중 \(change)" : "잠시 움츠린 중 \(change)"
+        case .tree, .hive, .hay, .wheat, .mushroom:
+            let words = kind.growthWords
+            return "\(r >= 1 ? words.up : words.down) \(change)"
         case .well:
             return "든든한 비상 우물"
         case .duck, .chicken:

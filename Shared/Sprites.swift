@@ -59,6 +59,66 @@ enum Sprites {
         "...KKKKKKK...",
     ])
 
+    /// Gold: a beehive with a honey jar.
+    static let hive = Sprite([
+        "..KKKKKKKKK..",
+        ".KSSSSSSSSSK.",
+        "KKKKKKKKKKKKK",
+        ".KEEEEEEEEeK.",
+        ".KEEEEEEEEeK.",
+        ".KKKKKKKKKKK.",
+        ".KEEEEEEEEeK.",
+        ".KEEKKKKEEeK.",
+        ".KKKKKKKKKKK.",
+        "..KbK...KbK..",
+        "..KKK...KKK..",
+    ])
+
+    /// Dollars: a haystack.
+    static let hay = Sprite([
+        ".....KBK.....",
+        "....KKBKK....",
+        "...KYYZYYK...",
+        "..KYZYYYYyK..",
+        ".KYYYYZYYYyK.",
+        ".KYZYYYYYyyK.",
+        "KYYYYYZYYYyyK",
+        "KYYZYYYYYYyyK",
+        "KyYYYYYyYYyyK",
+        ".KKKKKKKKKKK.",
+    ])
+
+    /// Commodities: a sheaf of wheat.
+    static let wheat = Sprite([
+        ".KK..KK..KK.",
+        "KZYKKZYKKZYK",
+        "KYyKKYyKKYyK",
+        "KZYKKZYKKZYK",
+        "KYyKKYyKKYyK",
+        ".KyK.KyK.KyK",
+        ".KyK.KyK.KyK",
+        "..KyKKyKKyK.",
+        "...KBBBBBK..",
+        "..KyKKyKKyK.",
+        ".KyK.KyK.KyK",
+        ".KKK.KKK.KKK",
+    ])
+
+    /// Crypto: a spotted mushroom.
+    static let mushroom = Sprite([
+        "....KKKKK....",
+        "..KKRRWRRKK..",
+        ".KRWRRRRRWRK.",
+        "KRRRRWRRRRRRK",
+        "KRWRRRRRWRRRK",
+        "KKKKKKKKKKKKK",
+        "...KEEEEeK...",
+        "...KEEEEeK...",
+        "...KEEEEeK...",
+        "..KEEEEEEeK..",
+        "..KKKKKKKKK..",
+    ])
+
     static let sapling = Sprite([
         "..KKK..",
         ".KGHGK.",
@@ -166,6 +226,10 @@ extension AnimalKind {
         case .duck: return Sprites.duck
         case .chicken: return Sprites.chicken
         case .tree: return Sprites.tree
+        case .hive: return Sprites.hive
+        case .hay: return Sprites.hay
+        case .wheat: return Sprites.wheat
+        case .mushroom: return Sprites.mushroom
         case .well: return Sprites.well
         }
     }

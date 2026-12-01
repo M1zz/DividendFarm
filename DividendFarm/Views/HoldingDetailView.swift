@@ -107,7 +107,7 @@ struct HoldingDetailView: View {
                 Button("🐣 부화시키기") { showHatch = true }
                     .buttonStyle(PixelButtonStyle(color: model.canHatch ? Palette.yellow : Palette.cream))
             } else {
-                Button(holding.kind == .tree ? "🌱 더 심기" : "💧 우물 채우기") { showHatch = true }
+                Button(holding.kind.addTitle) { showHatch = true }
                     .buttonStyle(PixelButtonStyle())
             }
         }
@@ -119,11 +119,7 @@ struct HoldingDetailView: View {
 
     private var sellTitle: String {
         if holding.kind == .chicken, let m = holding.maturity, m <= .now { return "🏁 만기 회수" }
-        switch holding.kind {
-        case .duck, .chicken: return "🧺 시장에 보내기 (팔기)"
-        case .tree: return "🪓 열매 거두기 (팔기)"
-        case .well: return "🪣 우물물 뜨기 (꺼내기)"
-        }
+        return "\(holding.kind.sellEmoji) \(holding.kind.sellTitle) (\(holding.kind == .well ? "꺼내기" : "팔기"))"
     }
 
     private func statsGrid(now: Date) -> some View {
@@ -224,13 +220,7 @@ struct HoldingDetailView: View {
     }
 
     private func celebrate() {
-        let message: String
-        switch holding.kind {
-        case .duck: message = "새 오리가 부화했어요!"
-        case .chicken: message = "새 닭이 부화했어요!"
-        case .tree: message = "새 나무를 심었어요!"
-        case .well: message = "우물이 차올랐어요!"
-        }
+        let message = holding.kind.addedMessage
         FarmAudio.shared.play(.hatch)
         withAnimation { celebration = message }
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.6) {

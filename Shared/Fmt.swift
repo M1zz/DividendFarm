@@ -3,12 +3,15 @@ import Foundation
 enum Fmt {
     private static let korea = Locale(identifier: "ko_KR")
 
+    /// Game money: 콩 at home, 솔 abroad. Small 콩 amounts (like the exchange rate) keep their decimals.
     static func money(_ value: Double, _ currency: CurrencyCode) -> String {
-        value.formatted(
-            .currency(code: currency.rawValue)
-                .precision(.fractionLength(currency.fractionDigits))
-                .locale(korea)
-        )
+        let digits: ClosedRange<Int>
+        if currency == .usd {
+            digits = 2...2
+        } else {
+            digits = abs(value) < 100 && value != value.rounded() ? 1...2 : 0...0
+        }
+        return value.formatted(.number.precision(.fractionLength(digits)).locale(korea)) + currency.symbol
     }
 
     static func krw(_ value: Double) -> String { money(value, .krw) }
@@ -16,12 +19,12 @@ enum Fmt {
     static func krwShort(_ value: Double) -> String {
         let a = abs(value)
         if a >= 100_000_000 {
-            return (value / 100_000_000).formatted(.number.precision(.fractionLength(0...1))) + "억원"
+            return (value / 100_000_000).formatted(.number.precision(.fractionLength(0...1))) + "억 콩"
         }
         if a >= 10_000 {
-            return (value / 10_000).formatted(.number.precision(.fractionLength(0...1))) + "만원"
+            return (value / 10_000).formatted(.number.precision(.fractionLength(0...1))) + "만 콩"
         }
-        return value.formatted(.number.precision(.fractionLength(0))) + "원"
+        return value.formatted(.number.precision(.fractionLength(0))) + "콩"
     }
 
     static func units(_ value: Double) -> String {

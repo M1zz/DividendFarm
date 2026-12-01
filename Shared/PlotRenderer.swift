@@ -65,7 +65,7 @@ enum PlotRenderer {
     static func drawBackground(_ ctx: GraphicsContext, size: CGSize, model: PlotModel) {
         let g = grid(for: size)
         var rng = SeededRandom(seed: UInt64(truncatingIfNeeded: model.seed) &+ 101)
-        let isOrchard = model.kind == .tree
+        let isOrchard = model.kind == .tree || model.kind == .mushroom
 
         ctx.fill(Path(CGRect(origin: .zero, size: size)),
                  with: .color(isOrchard ? Palette.grassDark : Palette.grass))
@@ -87,7 +87,7 @@ enum PlotRenderer {
         switch model.kind {
         case .duck: drawPond(ctx, g, &rng)
         case .chicken: drawYard(ctx, g, &rng)
-        case .tree: drawOrchard(ctx, g)
+        case .tree, .hive, .hay, .wheat, .mushroom: drawOrchard(ctx, g)
         case .well: drawStonePath(ctx, g, &rng)
         }
         drawFence(ctx, g)
@@ -188,6 +188,7 @@ enum PlotRenderer {
         case .duck: drawDucks(ctx, g, model, t)
         case .chicken: drawChickens(ctx, g, model, t)
         case .tree: drawTrees(ctx, g, model)
+        case .hive, .hay, .wheat, .mushroom: drawStacks(ctx, g, model)
         case .well: drawWell(ctx, g, model, t)
         }
         if model.kind.laysEggs { drawNest(ctx, g, model, t) }
@@ -274,6 +275,16 @@ enum PlotRenderer {
         }
         if m.hasYoung, count < slots.count {
             Sprites.sapling.draw(in: ctx, x: slots[count].x + 3, y: slots[count].y + 8, pixel: g.p)
+        }
+    }
+
+    /// Hives, haystacks, wheat and mushrooms stand where trees would, each in its own sprite.
+    private static func drawStacks(_ ctx: GraphicsContext, _ g: Grid, _ m: PlotModel) {
+        let slots = treeSlots(g)
+        let s = m.kind.sprite
+        let count = min(max(m.wholeAnimals, m.hasYoung ? 1 : 0), min(maxVisible, slots.count))
+        for i in 0..<count {
+            s.draw(in: ctx, x: slots[i].x + (13 - s.width) / 2, y: slots[i].y + 16 - s.height, pixel: g.p)
         }
     }
 

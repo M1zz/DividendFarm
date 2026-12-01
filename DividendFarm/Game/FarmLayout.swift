@@ -4,7 +4,7 @@ import CoreGraphics
 /// Isometric farm map in grid units (1 = one 32×16 tile).
 /// +gx runs down-right on screen, +gy runs down-left, so (gx + gy) is depth.
 struct FarmLayout {
-    enum Floor: String { case duck, chicken, tree, well, lot }
+    enum Floor: String { case duck, chicken, tree, hive, hay, wheat, mushroom, well, lot }
     enum BuildingKind { case house, barn, board }
 
     struct Pen {

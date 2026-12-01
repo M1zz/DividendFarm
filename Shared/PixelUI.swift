@@ -2,11 +2,9 @@ import SwiftUI
 import UIKit
 
 extension Font {
-    /// Galmuri pixel font when the app has registered it; the widget falls back to system monospaced.
+    /// System font at a fixed size (app and widget). The name is left over from the pixel typeface it replaced.
     static func pixel(_ size: CGFloat, weight: Font.Weight = .bold) -> Font {
-        let name = weight == .regular ? "Galmuri11-Regular" : "Galmuri11-Bold"
-        if UIFont(name: name, size: size) != nil { return .custom(name, size: size, relativeTo: .body) }
-        return .system(size: size, weight: weight, design: .monospaced)
+        .system(size: size, weight: weight, design: .rounded)
     }
 }
 
@@ -66,7 +64,7 @@ struct WoodSign: View {
         Text(text)
             .font(.pixel(12))
             .foregroundStyle(Palette.cream)
-            .lineLimit(1)
+            .fixedSize()
             .padding(.horizontal, 6)
             .padding(.vertical, 3)
             .background(Palette.wood)
@@ -103,7 +101,7 @@ struct StatChip: View {
     var body: some View {
         HStack(spacing: 4) {
             if let sprite { SpriteIcon(sprite: sprite, pixel: 2) }
-            Text(text).font(.pixel(12)).lineLimit(1)
+            Text(text).font(.pixel(12)).fixedSize()
         }
         .foregroundStyle(Palette.outline)
         .padding(.horizontal, 6)

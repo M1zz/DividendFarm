@@ -15,7 +15,7 @@ struct LedgerView: View {
             PixelScreen(title: "헛간 · 장부",
                         leading: PixelBarButton(title: "닫기") { dismiss() },
                         trailing: PixelBarButton(title: "＋ 추가") { showAdd = true }) {
-                PixelSection(footer: "달러 자산은 설정의 환율(1달러 = \(Fmt.units(usdkrw))원)로 환산해요.") {
+                PixelSection(footer: "솔로 된 자산은 시장 환율(1솔 = \(Fmt.krw(usdkrw)))로 환산해요.") {
                     PixelRow(label: "총 평가액", value: Fmt.krw(holdings.reduce(0) { $0 + $1.marketValue * $1.fx(usdkrw) }))
                     PixelRow(label: "연 예상 배당(세전)", value: Fmt.krw(holdings.reduce(0) { $0 + $1.annualIncome * $1.fx(usdkrw) }))
                     PixelRow(label: "부화 안 한 알", value: Fmt.krw(holdings.reduce(0) { $0 + $1.eggPool * $1.fx(usdkrw) }))
@@ -43,11 +43,12 @@ struct LedgerView: View {
                     }
                     ForEach(dividends.prefix(30)) { d in
                         HStack(spacing: 8) {
-                            Text("🥚 \(d.holding?.name ?? "-")").lineLimit(1)
+                            Text("🥚 \(d.holding?.name ?? "-")")
                             Spacer(minLength: 6)
-                            Text(Fmt.money(d.amount, d.holding?.currency ?? .krw)).font(.pxMono())
+                            Text(Fmt.money(d.amount, d.holding?.currency ?? .krw)).font(.pxMono()).fixedSize()
                             Text(d.date, format: .dateTime.month().day())
                                 .foregroundStyle(Palette.outline.opacity(0.6))
+                                .fixedSize()
                         }
                     }
                 }
@@ -87,12 +88,11 @@ private struct LedgerRow: View {
             SpriteIcon(sprite: holding.kind.sprite, pixel: 2)
                 .frame(width: 32)
             VStack(alignment: .leading, spacing: 2) {
-                Text(holding.name).font(.px(17, bold: true)).lineLimit(1)
+                Text(holding.name).font(.px(17, bold: true))
                 Text(holding.kind == .well
                      ? holding.kind.assetLabel
                      : "\(Fmt.units(holding.shares))주 · \(holding.ticker.isEmpty ? holding.kind.assetLabel : holding.ticker.uppercased())")
                     .foregroundStyle(Palette.outline.opacity(0.7))
-                    .lineLimit(1)
             }
             Spacer(minLength: 6)
             VStack(alignment: .trailing, spacing: 2) {
@@ -104,6 +104,7 @@ private struct LedgerRow: View {
                     Text(MarketColor.signed(r)).foregroundStyle(MarketColor.of(r))
                 }
             }
+            .fixedSize()
             Text("▶").foregroundStyle(Palette.outline.opacity(0.4))
         }
         .contentShape(Rectangle())

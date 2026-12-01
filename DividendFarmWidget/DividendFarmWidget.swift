@@ -74,7 +74,7 @@ struct FarmWidgetView: View {
         let m = plot.model(at: entry.date)
         return VStack(alignment: .leading, spacing: 3) {
             if plot.kind.laysEggs { EggBar(real: m.realEggs, estimated: m.estimatedEggs, height: 6) }
-            Text(plot.statusLine(at: entry.date)).font(.pixel(11)).lineLimit(1).minimumScaleFactor(0.7)
+            Text(plot.statusLine(at: entry.date)).font(.pixel(11)).fixedSize(horizontal: false, vertical: true)
         }
         .foregroundStyle(Palette.outline)
         .padding(6)
@@ -91,7 +91,7 @@ struct FarmWidgetView: View {
     private var stats: some View {
         let s = entry.snapshot
         return VStack(alignment: .leading, spacing: 6) {
-            Text(s.farmName).font(.pixel(12)).lineLimit(1).minimumScaleFactor(0.7)
+            Text(s.farmName).font(.pixel(12)).fixedSize(horizontal: false, vertical: true)
             StatChip(sprite: Sprites.duck, text: "\(Fmt.units(s.totalAnimals))마리")
             StatChip(sprite: Sprites.coin, text: "연 \(Fmt.krwShort(s.annualIncomeKRW))")
             if let next = s.nearestHatch(at: entry.date) {
@@ -117,9 +117,9 @@ struct FarmWidgetView: View {
         let plots = Array(entry.snapshot.plots.prefix(3))
         return VStack(spacing: 0) {
             HStack {
-                Text(entry.snapshot.farmName).font(.pixel(14)).lineLimit(1)
+                Text(entry.snapshot.farmName).font(.pixel(14))
                 Spacer()
-                Text("알 \(Fmt.krwShort(entry.snapshot.eggPoolKRW))").font(.pixel(12))
+                Text("알 \(Fmt.krwShort(entry.snapshot.eggPoolKRW))").font(.pixel(12)).fixedSize()
             }
             .foregroundStyle(Palette.outline)
             .padding(.horizontal, 12)

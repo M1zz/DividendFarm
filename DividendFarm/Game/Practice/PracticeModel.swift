@@ -14,6 +14,8 @@ struct Candle: Codable, Equatable {
 struct PracticeAsset: Codable, Identifiable, Equatable {
     var id: String
     var name: String
+    /// Market code shown on the quote board (optional so older saves still load).
+    var ticker: String?
     var kindRaw: String
     var price: Double
     /// Annual dividend (or coupon) per share.
@@ -38,6 +40,7 @@ struct PracticeAsset: Codable, Identifiable, Equatable {
     var monthly: [Double] = []
 
     var kind: AnimalKind { AnimalKind(rawValue: kindRaw) ?? .duck }
+    var code: String { ticker ?? id.uppercased() }
     var yield: Double { price > 0 ? dps / price : 0 }
     var dayChange: Double {
         guard candles.count >= 2 else { return 0 }
@@ -70,7 +73,15 @@ struct PracticeYearReport: Codable, Identifiable, Equatable {
     var hatches: Int
     var stormSells: Int
     var stormMonths: Int
+    /// Wages earned and money spent on the farm and on living (nil for years before budgets existed).
+    var income: Double?
+    var spending: Double?
     var id: Int { year }
+    /// How much of the year's spending the eggs alone would have paid for.
+    var eggCover: Double? {
+        guard let spending, spending > 0 else { return nil }
+        return dividends / spending
+    }
     /// Growth not counting the money deposited during the year.
     var change: Double { startValue > 0 ? (endValue - deposits) / startValue - 1 : 0 }
 }
@@ -108,6 +119,24 @@ struct PracticeState: Codable, Equatable {
     var monthHit = 0.0
     var monthTail = 0.0
     var seed: UInt64 = UInt64.random(in: 1...UInt64.max / 2)
+    // Real-history event in play (optional so older saves still load).
+    // Household budget per month (optional so older saves still load; nil = the old flat deposit).
+    var income: Double?
+    var fixedCost: Double?
+    var livingCost: Double?
+    var yearIncome: Double?
+    var yearSpending: Double?
+    var eventID: String?
+    /// Months left of an event that is not a storm (booms, single-sector shocks).
+    var calmLeft: Int?
+    /// Per-asset extra move this month, its running total, and the per-month recovery afterwards.
+    var sectorHit: [String: Double]?
+    var sectorDepth: [String: Double]?
+    var sectorTail: [String: Double]?
+    /// Bucket list (optional so older saves still load), the dream being chased, and the fewest months each one ever took.
+    var goals: [PracticeGoal]?
+    var pinnedGoal: String?
+    var goalRecords: [String: Int]?
 
     // Records
     var valueHistory: [Double] = []
@@ -131,25 +160,35 @@ struct PracticeState: Codable, Equatable {
     var dayOfMonth: Int { (day % Self.daysPerMonth) * 30 / Self.daysPerMonth + 1 }
     var dateLabel: String { "\(year)년차 \(monthOfYear)월 \(dayOfMonth)일" }
 
+    /// Every asset that exists in this world. Players pick from this list; nothing is typed in by hand.
     static let catalog: [PracticeAsset] = [
-        asset("quack", "꽥꽥배당", .duck, price: 20_000, yield: 0.05, freq: 4, drift: 0.035, vol: 0.18, beta: 0.9, cut: 0.15),
-        asset("reit", "오리리츠", .duck, price: 5_000, yield: 0.075, freq: 12, drift: 0.0, vol: 0.22, beta: 1.0, cut: 0.4),
-        asset("etf", "오리모아 ETF", .duck, price: 10_000, yield: 0.03, freq: 4, drift: 0.055, vol: 0.15, beta: 1.0, cut: 0.05),
-        bond("gov", "든든국채", coupon: 0.035, freq: 2, term: 36, vol: 0.02),
-        bond("corp", "꼬꼬회사채", coupon: 0.055, freq: 4, term: 24, vol: 0.05),
-        asset("tech", "쑥쑥테크", .tree, price: 50_000, yield: 0, freq: 1, drift: 0.08, vol: 0.35, beta: 1.4, cut: 0),
-        asset("bio", "새싹바이오", .tree, price: 8_000, yield: 0, freq: 1, drift: 0.05, vol: 0.5, beta: 1.6, cut: 0),
+        asset("quack", "QQB", "꽥꽥배당", .duck, price: 20_000, yield: 0.05, freq: 4, drift: 0.035, vol: 0.18, beta: 0.9, cut: 0.15),
+        asset("reit", "ORI", "오리리츠", .duck, price: 5_000, yield: 0.075, freq: 12, drift: 0.0, vol: 0.22, beta: 1.0, cut: 0.4),
+        asset("etf", "OMO", "오리모아 ETF", .duck, price: 10_000, yield: 0.03, freq: 4, drift: 0.055, vol: 0.15, beta: 1.0, cut: 0.05),
+        bond("gov", "DDG", "든든국채", coupon: 0.035, freq: 2, term: 36, vol: 0.02),
+        bond("corp", "KKC", "꼬꼬회사채", coupon: 0.055, freq: 4, term: 24, vol: 0.05),
+        asset("tech", "SSK", "쑥쑥테크", .tree, price: 50_000, yield: 0, freq: 1, drift: 0.08, vol: 0.35, beta: 1.4, cut: 0),
+        asset("bio", "SSB", "새싹바이오", .tree, price: 8_000, yield: 0, freq: 1, drift: 0.05, vol: 0.5, beta: 1.6, cut: 0),
+        // No payouts. Gold and the foreign currency lean against the market (negative beta), so they hold up in storms.
+        asset("gold", "NRG", "노랑꿀 금", .hive, price: 80_000, yield: 0, freq: 1, drift: 0.04, vol: 0.15, beta: -0.15, cut: 0),
+        // The exchange rate itself: one 솔 (the money across the sea) costs this many 콩.
+        asset("usd", "SOL", "건초 솔", .hay, price: solStart, yield: 0, freq: 1, drift: 0.005, vol: 0.08, beta: -0.3, cut: 0),
+        asset("grain", "HGM", "황금밀 원자재", .wheat, price: 15_000, yield: 0, freq: 1, drift: 0.02, vol: 0.28, beta: 0.5, cut: 0),
+        asset("coin", "BJC", "반짝버섯 코인", .mushroom, price: 30_000, yield: 0, freq: 1, drift: 0.1, vol: 0.75, beta: 1.2, cut: 0),
     ]
 
-    private static func asset(_ id: String, _ name: String, _ kind: AnimalKind, price: Double, yield: Double, freq: Int,
-                              drift: Double, vol: Double, beta: Double, cut: Double) -> PracticeAsset {
+    /// Starting exchange rate: 1솔 = 12콩.
+    static let solStart = 12.0
+
+    private static func asset(_ id: String, _ ticker: String, _ name: String, _ kind: AnimalKind, price: Double, yield: Double,
+                              freq: Int, drift: Double, vol: Double, beta: Double, cut: Double) -> PracticeAsset {
         // `drift` is the long-run growth we want; add back volatility drag so it actually lands there.
-        PracticeAsset(id: id, name: name, kindRaw: kind.rawValue, price: price, dps: price * yield, frequency: freq,
+        PracticeAsset(id: id, name: name, ticker: ticker, kindRaw: kind.rawValue, price: price, dps: price * yield, frequency: freq,
                       drift: drift + vol * vol / 2, vol: vol, beta: beta, cutRisk: cut)
     }
 
-    private static func bond(_ id: String, _ name: String, coupon: Double, freq: Int, term: Int, vol: Double) -> PracticeAsset {
-        PracticeAsset(id: id, name: name, kindRaw: AnimalKind.chicken.rawValue, price: 100_000, dps: 100_000 * coupon,
+    private static func bond(_ id: String, _ ticker: String, _ name: String, coupon: Double, freq: Int, term: Int, vol: Double) -> PracticeAsset {
+        PracticeAsset(id: id, name: name, ticker: ticker, kindRaw: AnimalKind.chicken.rawValue, price: 100_000, dps: 100_000 * coupon,
                       frequency: freq, drift: 0, vol: vol, beta: 0.15, cutRisk: 0, par: 100_000, term: term, maturity: term)
     }
 }
@@ -161,6 +200,9 @@ final class PracticeStore {
     static let tax = 0.154
     static let herdUnit = 100_000.0
 
+    /// The one market both islands look at.
+    static let shared = PracticeStore()
+
     private(set) var state: PracticeState
     private let fileURL: URL
 
@@ -170,9 +212,56 @@ final class PracticeStore {
         if let data = try? Data(contentsOf: self.fileURL),
            let saved = try? JSONDecoder().decode(PracticeState.self, from: data) {
             state = saved
+            migrate()
         } else {
             state = PracticeState()
         }
+        publishRate()
+    }
+
+    /// The exchange rate (1솔 in 콩) is just the price of the 솔 asset; the rest of the app reads it from defaults.
+    var solRate: Double { asset("usd")?.price ?? PracticeState.solStart }
+
+    private func publishRate() {
+        guard fileURL == Self.defaultURL else { return }
+        UserDefaults.standard.set(solRate, forKey: AppKeys.usdkrw)
+    }
+
+    /// Brings an older save up to today's world: new assets, names and codes, and the 솔 at game scale.
+    private func migrate() {
+        addMissingAssets()
+        if state.goals == nil { state.goals = PracticeGoal.presets }
+        for i in state.assets.indices {
+            guard let c = PracticeState.catalog.first(where: { $0.id == state.assets[i].id }) else { continue }
+            state.assets[i].name = c.name
+            state.assets[i].ticker = c.ticker
+        }
+        // The foreign currency used to be priced like a real-world rate (about 1,350).
+        if let i = state.assets.firstIndex(where: { $0.id == "usd" }), state.assets[i].price > 200 {
+            let k = PracticeState.solStart / 1_350
+            state.assets[i].price *= k
+            state.assets[i].candles = state.assets[i].candles.map { Candle(o: $0.o * k, h: $0.h * k, l: $0.l * k, c: $0.c * k) }
+            state.assets[i].monthly = state.assets[i].monthly.map { $0 * k }
+            if var p = state.positions["usd"] {
+                p.shares /= k
+                p.avgCost *= k
+                state.positions["usd"] = p
+            }
+        }
+    }
+
+    /// Changes the monthly budget in the middle of a season.
+    func setBudget(fixedCost: Double, livingCost: Double) {
+        if state.income == nil { state.income = max(0, state.monthlyDeposit) }
+        state.fixedCost = max(0, fixedCost)
+        state.livingCost = max(0, livingCost)
+        save()
+    }
+
+    /// What is left of the wages after the usual costs.
+    var monthlyNet: Double {
+        guard let income = state.income else { return state.monthlyDeposit }
+        return income - (state.fixedCost ?? 0) - (state.livingCost ?? 0)
     }
 
     private static var defaultURL: URL {
@@ -187,14 +276,26 @@ final class PracticeStore {
 
     // MARK: Seasons
 
-    /// Starts a season with the chosen seed and monthly deposit. Earlier seasons are kept.
-    func start(seed: Double, deposit: Double) {
+    /// Starts a season with the chosen seed and household budget. Earlier seasons are kept.
+    func start(seed: Double, income: Double, fixedCost: Double, livingCost: Double, goal: String? = nil) {
         var fresh = PracticeState()
+        // Dreams the player wrote themselves and the best times carry over; progress starts again.
+        fresh.goals = PracticeGoal.presets + goals.filter { $0.custom == true }.map {
+            var g = $0
+            g.reachedMonth = nil
+            g.doneDay = nil
+            return g
+        }
+        fresh.goalRecords = state.goalRecords
+        fresh.pinnedGoal = goal
         fresh.setupDone = true
         fresh.season = state.seasons.count + 1
         fresh.seasons = state.seasons
         fresh.startSeed = seed
-        fresh.monthlyDeposit = deposit
+        fresh.income = income
+        fresh.fixedCost = fixedCost
+        fresh.livingCost = livingCost
+        fresh.monthlyDeposit = income - fixedCost - livingCost
         fresh.principal = seed
         fresh.cash = seed
         fresh.yearStartValue = seed
@@ -202,7 +303,8 @@ final class PracticeStore {
         fresh.principalHistory = [seed]
         state = fresh
         warmUpCharts()
-        addNews("🌱 \(state.season)번째 시즌 시작! 시드 \(Fmt.krw(seed)), 월급날마다 \(Fmt.krw(deposit))")
+        addNews("🌱 \(state.season)번째 시즌 시작! 시드 \(Fmt.krw(seed)), 매달 품삯 \(Fmt.krw(income)) · 지출 \(Fmt.krw(fixedCost + livingCost))")
+        publishRate()
         save()
     }
 
@@ -217,10 +319,19 @@ final class PracticeStore {
         save()
     }
 
+    /// A season saved before new assets existed gets them listed at their starting price.
+    private func addMissingAssets() {
+        let missing = PracticeState.catalog.filter { c in !state.assets.contains { $0.id == c.id } }
+        guard !missing.isEmpty else { return }
+        let first = state.assets.count
+        state.assets += missing
+        warmUpCharts(from: first)
+    }
+
     /// Half a year of price history so charts are not empty on day one.
-    private func warmUpCharts() {
-        var rng = SeededRandom(seed: state.seed ^ 0xC0FFEE)
-        for i in state.assets.indices {
+    private func warmUpCharts(from start: Int = 0) {
+        var rng = SeededRandom(seed: state.seed ^ 0xC0FFEE ^ UInt64(start))
+        for i in state.assets.indices where i >= start {
             var a = state.assets[i]
             var price = a.price
             var candles: [Candle] = []
@@ -235,6 +346,114 @@ final class PracticeStore {
             a.monthly = stride(from: 20, to: 126, by: 21).map { a.candles[$0].c }
             state.assets[i] = a
         }
+    }
+
+    // MARK: Dreams
+
+    var goals: [PracticeGoal] { state.goals ?? PracticeGoal.presets }
+    var pinnedGoal: PracticeGoal? { goals.first { $0.id == state.pinnedGoal } }
+
+    /// After-tax eggs a year from what is held today.
+    var yearlyEggs: Double {
+        state.assets.reduce(0) { $0 + position($1.id).shares * $1.dps * (1 - Self.tax) }
+    }
+
+    /// What the goal measures right now, and what it has to reach.
+    func goalNow(_ g: PracticeGoal) -> Double {
+        switch g.kind {
+        case .buy, .worth: return totalValue
+        case .eggsFixed, .eggsAll: return yearlyEggs
+        }
+    }
+
+    func goalTarget(_ g: PracticeGoal) -> Double {
+        switch g.kind {
+        case .buy, .worth: return g.amount
+        case .eggsFixed: return (state.fixedCost ?? 0) * 12
+        case .eggsAll: return ((state.fixedCost ?? 0) + (state.livingCost ?? 0)) * 12
+        }
+    }
+
+    func goalProgress(_ g: PracticeGoal) -> Double {
+        if g.isReached { return 1 }
+        let target = goalTarget(g)
+        return target > 0 ? min(1, max(0, goalNow(g) / target)) : 0
+    }
+
+    /// Months it would take from the start of the season by saving alone, with no investing at all: the time to beat.
+    func savingOnlyMonths(_ g: PracticeGoal) -> Int? {
+        guard g.kind == .buy || g.kind == .worth, monthlyNet > 0 else { return nil }
+        return max(0, Int(((g.amount - state.startSeed) / monthlyNet).rounded(.up)))
+    }
+
+    func pinGoal(_ id: String?) {
+        state.pinnedGoal = id
+        save()
+    }
+
+    func addGoal(name: String, amount: Double) {
+        guard amount > 0 else { return }
+        let id = "my-\(state.newsCounter)-\(Int(amount))-\(goals.count)"
+        state.goals = goals + [PracticeGoal(id: id, emoji: "⭐️", name: name, kind: .buy, amount: amount, custom: true)]
+        state.pinnedGoal = id
+        checkGoals()
+        save()
+    }
+
+    func removeGoal(_ id: String) {
+        state.goals = goals.filter { $0.id != id }
+        if state.pinnedGoal == id { state.pinnedGoal = nil }
+        save()
+    }
+
+    /// Marks every dream the farm has grown into, keeps the best time, and returns what to announce.
+    @discardableResult
+    func checkGoals() -> [String] {
+        guard state.setupDone else { return [] }
+        var lines: [String] = []
+        var list = goals
+        for i in list.indices where !list[i].isReached {
+            let g = list[i]
+            let target = goalTarget(g)
+            guard target > 0, goalNow(g) >= target else { continue }
+            list[i].reachedMonth = state.month
+            var line = "🎯 \(g.title) 도달! \(PracticeGoal.span(months: state.month)) 걸렸어요"
+            let best = state.goalRecords?[g.id]
+            if best == nil || state.month < best! {
+                var records = state.goalRecords ?? [:]
+                records[g.id] = state.month
+                state.goalRecords = records
+                if best != nil { line += " · 🏆 새 기록" }
+            }
+            if g.kind == .buy { line += ". 집에서 꿈을 이룰 수 있어요" }
+            lines.append(line)
+        }
+        if !lines.isEmpty {
+            state.goals = list
+            for l in lines { addNews(l) }
+        }
+        return lines
+    }
+
+    /// Pays for a dream from the well. The money leaves the farm for good.
+    @discardableResult
+    func buyGoal(_ id: String) -> Bool {
+        guard let i = goals.firstIndex(where: { $0.id == id }), goals[i].kind == .buy, !goals[i].isBought else { return false }
+        let g = goals[i]
+        guard state.cash >= g.amount else { return false }
+        // Taking money out lowers the money put in by the same share, so the profit rate stays what it was.
+        let total = totalValue
+        if total > 0 { state.principal *= max(0, 1 - g.amount / total) }
+        state.cash -= g.amount
+        state.yearDeposits -= g.amount
+        var list = goals
+        list[i].doneDay = state.day
+        if list[i].reachedMonth == nil { list[i].reachedMonth = state.month }
+        state.goals = list
+        if state.pinnedGoal == id { state.pinnedGoal = nil }
+        addNews("🎉 \(g.title) 꿈을 이뤘어요! \(Fmt.krw(g.amount))을 썼어요")
+        save()
+        return true
     }
 
     // MARK: Queries
@@ -256,6 +475,11 @@ final class PracticeStore {
     var profitRate: Double { state.principal > 0 ? profit / state.principal : 0 }
 
     var isStorm: Bool { state.storm > 0 }
+    /// The real-history event playing out right now, if any.
+    var activeEvent: MarketScenario? {
+        guard state.storm > 0 || (state.calmLeft ?? 0) > 0 else { return nil }
+        return MarketScenario.find(state.eventID)
+    }
     var hasPositions: Bool { !state.positions.isEmpty }
 
     func monthsToMaturity(_ a: PracticeAsset) -> Int? { a.maturity.map { max(0, $0 - state.month) } }
@@ -332,8 +556,12 @@ final class PracticeStore {
         var events: [String] = []
         var paidDividends = false
         var stormStarted = false
+        /// A real-history event began (storm or not): headline and story to show.
+        var eventStarted: [String] = []
         var report: PracticeYearReport?
         var monthEnded = false
+        /// Dreams the farm grew into this step.
+        var goalReached: [String] = []
     }
 
     /// Advances `days` trading days; stops early at a storm or a year-end report so the player can react.
@@ -345,10 +573,13 @@ final class PracticeStore {
             total.paidDividends = total.paidDividends || r.paidDividends
             total.monthEnded = total.monthEnded || r.monthEnded
             if r.stormStarted { total.stormStarted = true }
+            total.eventStarted += r.eventStarted
             if let report = r.report { total.report = report }
-            if r.stormStarted || r.report != nil { break }
+            total.goalReached += r.goalReached
+            if r.stormStarted || !r.eventStarted.isEmpty || r.report != nil || !r.goalReached.isEmpty { break }
         }
         if total.monthEnded { save() }
+        publishRate()
         return total
     }
 
@@ -357,15 +588,15 @@ final class PracticeStore {
         return sqrt(-2 * log(u1)) * cos(2 * .pi * u2)
     }
 
-    /// One day's candle from yesterday's close.
-    private static func dayCandle(from prev: Double, asset a: PracticeAsset, push: Double, rng: inout SeededRandom) -> Candle {
+    /// One day's candle from yesterday's close. `push` is the market-wide move (scaled by beta), `extra` this asset's own.
+    private static func dayCandle(from prev: Double, asset a: PracticeAsset, push: Double, extra: Double = 0, rng: inout SeededRandom) -> Candle {
         let dt = 1.0 / 252
         let daily = a.vol * sqrt(dt)
         var r: Double
         if let par = a.par {
-            r = (par - prev) / prev * 0.012 + daily * 0.5 * gaussian(&rng) + push * a.beta
+            r = (par - prev) / prev * 0.012 + daily * 0.5 * gaussian(&rng) + push * a.beta + extra
         } else {
-            r = a.drift * dt + daily * gaussian(&rng) + push * a.beta
+            r = a.drift * dt + daily * gaussian(&rng) + push * a.beta + extra
         }
         r = max(-0.3, min(0.3, r))
         let open = prev * (1 + daily * 0.25 * gaussian(&rng))
@@ -383,7 +614,8 @@ final class PracticeStore {
         let push = (state.monthHit + state.monthTail) / Double(PracticeState.daysPerMonth)
         for i in state.assets.indices {
             var a = state.assets[i]
-            let c = Self.dayCandle(from: a.price, asset: a, push: push, rng: &rng)
+            let extra = ((state.sectorHit?[a.id] ?? 0) + (state.sectorTail?[a.id] ?? 0)) / Double(PracticeState.daysPerMonth)
+            let c = Self.dayCandle(from: a.price, asset: a, push: push, extra: extra, rng: &rng)
             a.price = c.c
             a.candles.append(c)
             if a.candles.count > 260 { a.candles.removeFirst(a.candles.count - 260) }
@@ -395,6 +627,7 @@ final class PracticeStore {
             endOfMonth(&result, rng: &rng)
         }
         for e in result.events { addNews(e) }
+        if result.monthEnded { result.goalReached = checkGoals() }
         return result
     }
 
@@ -429,37 +662,95 @@ final class PracticeStore {
             state.positions[a.id] = p.shares > 0 || p.eggPool > 0 ? p : nil
         }
 
-        // Payday
-        if state.monthlyDeposit > 0 {
+        // Payday: wages come in, the farm's running costs and living costs go out.
+        if let income = state.income {
+            let fixed = state.fixedCost ?? 0
+            // Living costs never come out exactly the same two months in a row.
+            let living = ((state.livingCost ?? 0) * (0.85 + rng.double() * 0.3) / 1_000).rounded() * 1_000
+            let net = income - fixed - living
+            state.cash += net
+            state.principal += net
+            state.yearDeposits += net
+            state.yearIncome = (state.yearIncome ?? 0) + income
+            state.yearSpending = (state.yearSpending ?? 0) + fixed + living
+            result.events.append("💰 품삯 +\(Fmt.krw(income)) · 운영비 −\(Fmt.krw(fixed)) · 생활비 −\(Fmt.krw(living))")
+            if state.cash < 0 { coverShortfall(&result) }
+            // Once a year wages go up a little, and so do prices.
+            if month > 0 && month % 12 == 0 {
+                state.income = (income * 1.03 / 1_000).rounded() * 1_000
+                state.fixedCost = (fixed * 1.025 / 1_000).rounded() * 1_000
+                state.livingCost = ((state.livingCost ?? 0) * 1.025 / 1_000).rounded() * 1_000
+                state.goals = goals.map {
+                    var g = $0
+                    if !g.isReached && g.kind == .buy { g.amount = (g.amount * 1.025 / 10_000).rounded() * 10_000 }
+                    return g
+                }
+                result.events.append("📈 새해예요. 품삯이 3% 오르고, 물가도 2.5% 올랐어요. 아직 못 이룬 꿈의 값도 올라요")
+            }
+        } else if state.monthlyDeposit > 0 {
             state.cash += state.monthlyDeposit
             state.principal += state.monthlyDeposit
             state.yearDeposits += state.monthlyDeposit
             result.events.append("💰 월급날! 우물에 \(Fmt.krw(state.monthlyDeposit)) 적립")
         }
 
-        // Weather for the coming month.
-        if state.recoveryLeft > 0 { state.recoveryLeft -= 1 }
-        if state.storm > 0 {
-            state.storm -= 1
-            if state.storm == 0 {
-                state.recoveryLeft = 8 + rng.int(6)
-                state.recoveryBoost = -state.stormDepth / Double(state.recoveryLeft) * 1.05
+        // Weather for the coming month: now and then something that really happened in markets happens here.
+        if state.recoveryLeft > 0 {
+            state.recoveryLeft -= 1
+            if state.recoveryLeft == 0 { state.sectorTail = nil }
+        }
+        if state.storm > 0 || (state.calmLeft ?? 0) > 0 {
+            let wasStorm = state.storm > 0
+            if wasStorm { state.storm -= 1 } else { state.calmLeft = (state.calmLeft ?? 1) - 1 }
+            if state.storm == 0 && (state.calmLeft ?? 0) == 0 {
+                let sc = MarketScenario.find(state.eventID)
+                state.calmLeft = nil
+                state.recoveryLeft = sc.recovery.lowerBound + rng.int(sc.recovery.count)
+                let months = Double(state.recoveryLeft)
+                state.recoveryBoost = -state.stormDepth / months * sc.rebound
+                state.sectorTail = (state.sectorDepth ?? [:]).mapValues { -$0 / months * sc.rebound }
                 state.stormDepth = 0
+                state.sectorDepth = nil
                 for i in state.assets.indices { state.assets[i].wasCut = nil }
-                result.events.append("🌤️ 폭풍이 지나갔어요. 시장이 천천히 회복할 거예요")
+                if wasStorm {
+                    result.events.append(sc.rebound >= 0.95 ? "🌤️ 폭풍이 지나갔어요. 시장이 천천히 회복할 거예요"
+                                                            : "🌤️ 폭풍이 지나갔어요. 하지만 이번에는 다 회복되지 않을 수 있어요")
+                } else {
+                    result.events.append("📰 \(sc.title) 같은 흐름이 끝났어요")
+                }
             }
-        } else if month >= 6 && state.recoveryLeft == 0 && rng.double() < 0.025 {
-            state.storm = 1 + rng.int(3)
-            result.stormStarted = true
-            result.events.append("🌩️ 폭풍 경보! 다음 몇 달 시장 전체가 흔들릴 거예요")
-            for i in state.assets.indices where state.assets[i].kind == .duck && rng.double() < state.assets[i].cutRisk {
-                let cut = 0.6 + rng.double() * 0.2
-                state.assets[i].dps *= cut
-                state.assets[i].wasCut = true
-                result.events.append("📉 \(state.assets[i].name) 배당을 \(Fmt.percent(1 - cut)) 줄인다고 발표했어요")
+        } else if month >= 6 && state.recoveryLeft == 0 && rng.double() < 0.04 {
+            let sc = MarketScenario.pick(&rng, not: state.eventID)
+            state.eventID = sc.id
+            let months = sc.months.lowerBound + rng.int(sc.months.count)
+            if sc.isStorm {
+                state.storm = months
+                result.stormStarted = true
+            } else {
+                state.calmLeft = months
+            }
+            result.eventStarted = ["\(sc.isStorm ? "🌩️" : "📰") \(sc.headline)", "📚 실제로 있었던 일 · \(sc.title)\n\(sc.story)"]
+            result.events += result.eventStarted
+            if sc.cutBoost > 0 {
+                for i in state.assets.indices
+                where state.assets[i].kind == .duck && rng.double() < state.assets[i].cutRisk * sc.cutBoost {
+                    let cut = 0.6 + rng.double() * 0.2
+                    state.assets[i].dps *= cut
+                    state.assets[i].wasCut = true
+                    result.events.append("📉 \(state.assets[i].name) 배당을 \(Fmt.percent(1 - cut)) 줄인다고 발표했어요")
+                }
             }
         }
-        state.monthHit = state.storm > 0 ? -(0.045 + rng.double() * 0.035) : 0
+        if let sc = activeEvent {
+            state.monthHit = sc.hit.lowerBound + rng.double() * (sc.hit.upperBound - sc.hit.lowerBound)
+            state.sectorHit = sc.sector
+            var depth = state.sectorDepth ?? [:]
+            for (id, move) in sc.sector { depth[id, default: 0] += move }
+            state.sectorDepth = depth
+        } else {
+            state.monthHit = 0
+            state.sectorHit = nil
+        }
         state.stormDepth += state.monthHit
         if state.storm > 0 { state.yearStormMonths += 1 }
         state.monthTail = state.recoveryLeft > 0 ? state.recoveryBoost : 0
@@ -475,7 +766,8 @@ final class PracticeStore {
             let report = PracticeYearReport(year: month / 12, startValue: state.yearStartValue, endValue: totalValue,
                                             deposits: state.yearDeposits, dividends: state.yearDividends,
                                             hatches: state.yearHatches, stormSells: state.yearStormSells,
-                                            stormMonths: state.yearStormMonths)
+                                            stormMonths: state.yearStormMonths,
+                                            income: state.yearIncome, spending: state.yearSpending)
             state.reports.append(report)
             result.report = report
             state.yearStartValue = totalValue
@@ -484,6 +776,40 @@ final class PracticeStore {
             state.yearHatches = 0
             state.yearStormSells = 0
             state.yearStormMonths = 0
+            if state.income != nil {
+                state.yearIncome = 0
+                state.yearSpending = 0
+            }
+        }
+    }
+
+    /// The well ran dry on payday: eggs go first, then the biggest holdings are sold at today's price.
+    private func coverShortfall(_ result: inout StepResult) {
+        let eggs = eggTotal
+        if eggs > 0 {
+            for id in state.positions.keys { state.positions[id]?.eggPool = 0 }
+            state.cash += eggs
+            result.events.append("🥚 우물이 말라서 알 \(Fmt.krw(eggs))을 생활비로 썼어요")
+        }
+        while state.cash < 0 {
+            let held = state.assets.filter { position($0.id).shares > 0 }
+            guard let a = held.max(by: { position($0.id).shares * $0.price < position($1.id).shares * $1.price }) else { break }
+            var p = position(a.id)
+            let n = min(p.shares, (-state.cash / a.price).rounded(.up))
+            p.shares -= n
+            state.cash += n * a.price
+            state.positions[a.id] = p.shares > 0.0001 ? p : nil
+            result.events.append("💸 우물이 말라서 \(a.name) \(Fmt.units(n))주를 급하게 팔았어요")
+        }
+        if state.cash < 0 {
+            // Nothing left to sell: the unpaid part simply was not spent.
+            state.principal -= state.cash
+            state.yearDeposits -= state.cash
+            state.cash = 0
+            result.events.append("😢 돈이 모자라 이번 달 지출을 다 내지 못했어요")
+        }
+        for id in state.positions.keys where (state.positions[id]?.shares ?? 0) <= 0 && (state.positions[id]?.eggPool ?? 0) <= 0 {
+            state.positions[id] = nil
         }
     }
 
@@ -503,7 +829,7 @@ final class PracticeStore {
             let every = Double(a.payEveryMonths * PracticeState.daysPerMonth)
             let since = Double(state.day % Int(every))
             let payout = p.shares * a.dps / Double(a.frequency) * (1 - Self.tax)
-            out.append(PlotSnapshot(id: a.id, name: a.name, ticker: "", kindRaw: a.kindRaw, currencyRaw: "KRW",
+            out.append(PlotSnapshot(id: a.id, name: a.name, ticker: a.code, kindRaw: a.kindRaw, currencyRaw: "KRW",
                                     units: p.shares, price: a.price,
                                     eggPool: a.kind.laysEggs ? p.eggPool : 0,
                                     dailyIncome: 0, accruedAtCapture: a.kind.laysEggs ? payout * since / every : 0,

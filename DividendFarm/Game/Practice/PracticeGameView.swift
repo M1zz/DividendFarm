@@ -30,7 +30,7 @@ struct IslandSwitch: View {
             Text(on ? "\(icon) \(name)" : icon)
                 .font(.px(17, bold: on))
                 .foregroundStyle(on ? Palette.cream : Palette.outline)
-                .lineLimit(1)
+                .fixedSize()
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
                 .background(on ? Palette.wood : Color.clear)
@@ -48,7 +48,7 @@ struct PracticeGameView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Query private var holdings: [Holding]
     @AppStorage(AppKeys.usdkrw) private var usdkrw = AppKeys.defaultRate
-    @State private var store = PracticeStore()
+    @State private var store = PracticeStore.shared
     @State private var scene: FarmScene = {
         let s = FarmScene.make()
         s.titles = [.house: "집 · 연습 규칙", .barn: "시장 · 시세판", .board: "성적표", .lot: "빈 밭 · 시장에서 들이기"]
@@ -58,6 +58,7 @@ struct PracticeGameView: View {
     @State private var sheet: PracticeSheet?
     @State private var actionTick = 0
     @State private var autoPlay = false
+    @AppStorage(AppKeys.didRunClock) private var didRunClock = false
     @State private var banner: [String] = []
     @State private var bannerID = 0
     @State private var pendingCelebration: String?
@@ -76,7 +77,9 @@ struct PracticeGameView: View {
             VStack(spacing: 10) {
                 topBar
                 timeBar
-                if !banner.isEmpty { bannerView }
+                if !didRunClock && store.state.setupDone { clockHint }
+                if store.state.setupDone, let goal = store.pinnedGoal { goalChip(goal) }
+                if !banner.isEmpty { bannerView } else if let event = store.activeEvent, !event.story.isEmpty { eventChip(event) }
                 Spacer()
                 WalkHint()
                 controls
@@ -92,11 +95,15 @@ struct PracticeGameView: View {
             // `-practiceSheet <market|stock|report|setup|trade|help>` opens that screen.
             let args = ProcessInfo.processInfo.arguments
             if args.contains("-practiceDemo") {
-                store.start(seed: 10_000_000, deposit: 500_000)
+                store.start(seed: 10_000_000, income: 3_500_000, fixedCost: 1_200_000, livingCost: 1_500_000, goal: "trip")
                 store.buy("quack", shares: 150, useEggs: false)
                 store.buy("reit", shares: 300, useEggs: false)
                 store.buy("gov", shares: 10, useEggs: false)
                 store.buy("tech", shares: 30, useEggs: false)
+                store.buy("gold", shares: 5, useEggs: false)
+                store.buy("usd", shares: 300, useEggs: false)
+                store.buy("grain", shares: 30, useEggs: false)
+                store.buy("coin", shares: 15, useEggs: false)
                 _ = store.advance(days: 21 * 14)
             }
             if let i = args.firstIndex(of: "-practiceSheet"), i + 1 < args.count {
@@ -107,6 +114,7 @@ struct PracticeGameView: View {
                 case "setup": sheet = .setup
                 case "trade": sheet = .trade(id: "quack", buying: true)
                 case "help": sheet = .help
+                case "goals": sheet = .goals
                 default: break
                 }
             }
@@ -158,23 +166,36 @@ struct PracticeGameView: View {
             sheet = .setup
             return
         }
+        if !didRunClock { withAnimation { didRunClock = true } }
         let wasStorm = store.isStorm
         let result = store.advance(days: days)
         if result.monthEnded || wasStorm != store.isStorm { pushToScene() }
         if result.paidDividends { FarmAudio.shared.play(.egg) }
-        if !result.events.isEmpty { showBanner(result.events) }
+        if !result.eventStarted.isEmpty {
+            // A piece of real history: stop the clock and leave it up long enough to read.
+            autoPlay = false
+            showBanner(result.eventStarted, seconds: 14)
+        } else if !result.events.isEmpty {
+            showBanner(result.events)
+        }
         if result.stormStarted { autoPlay = false }
+        if !result.goalReached.isEmpty {
+            // A dream came within reach: stop the clock and say how long it took.
+            autoPlay = false
+            FarmAudio.shared.play(.hatch)
+            showBanner(result.goalReached, seconds: 8)
+        }
         if let report = result.report {
             autoPlay = false
             sheet = .report(yearEnd: report.year)
         }
     }
 
-    private func showBanner(_ lines: [String]) {
+    private func showBanner(_ lines: [String], seconds: Double = 3.2) {
         bannerID += 1
         let id = bannerID
         withAnimation { banner = Array(lines.prefix(4)) }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3.2) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) {
             if bannerID == id { withAnimation { banner = [] } }
         }
     }
@@ -191,7 +212,7 @@ struct PracticeGameView: View {
         case nil:
             return nil
         case .house:
-            return (Action(title: "📖 연습 규칙") { sheet = .help }, nil)
+            return (Action(title: "🎯 꿈 목록") { sheet = .goals }, Action(title: "📖 규칙 · 살림") { sheet = .help })
         case .barn, .lot:
             return (Action(title: "📈 시세판 보기") { sheet = .market }, nil)
         case .board:
@@ -242,41 +263,20 @@ struct PracticeGameView: View {
 
     // MARK: HUD
 
-    /// Row 1: where you are + the clock controls.
+    /// Row 1: where you are + how the farm is doing. Cash and eggs live at the well.
     private var topBar: some View {
         HStack(spacing: 8) {
             IslandSwitch()
-            Spacer(minLength: 4)
-            timeButton(autoPlay ? "⏸" : "▶︎", label: autoPlay ? "멈춤" : "자동 진행", fill: Palette.cream) { autoPlay.toggle() }
-            timeButton("1주", label: "1주 넘기기", fill: Palette.cream) { step(days: 5) }
-            timeButton("1달", label: "1달 넘기기", fill: Palette.yellow) { step(days: PracticeState.daysPerMonth) }
-        }
-    }
-
-    /// Row 2: the date and how the farm is doing. Cash and eggs live at the well.
-    private var timeBar: some View {
-        HStack(spacing: 8) {
-            Text((store.isStorm ? "🌩️ " : "") + store.state.dateLabel)
-                .font(.px(17, bold: true))
-                .foregroundStyle(Palette.cream)
-                .lineLimit(1)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(store.isStorm ? Palette.outline : Palette.wood)
-                .pixelBorder(3, shadow: 3)
-                .layoutPriority(1)
             Spacer(minLength: 4)
             HStack(spacing: 8) {
                 Text(Fmt.krwShort(store.totalValue))
                     .font(.pxMono())
                     .foregroundStyle(Palette.cream)
-                    .minimumScaleFactor(0.8)
                 Text(MarketColor.signed(store.profitRate))
                     .font(.px(17, bold: true))
                     .foregroundStyle(store.profitRate >= 0 ? Color(hex: 0xFFB4A8) : Color(hex: 0xA8C8FF))
-                    .layoutPriority(1)
             }
-            .lineLimit(1)
+            .fixedSize()
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
             .background(Palette.wood)
@@ -286,10 +286,77 @@ struct PracticeGameView: View {
         }
     }
 
+    /// Row 2: the clock. The date sits right next to the buttons that move it.
+    private var timeBar: some View {
+        ViewThatFits(in: .horizontal) {
+            clockRow(wordy: true)
+            clockRow(wordy: false)
+        }
+    }
+
+    private func clockRow(wordy: Bool) -> some View {
+        HStack(spacing: 8) {
+            Text((store.isStorm ? "🌩️ " : "") + store.state.dateLabel)
+                .font(.px(17, bold: true))
+                .foregroundStyle(Palette.cream)
+                .fixedSize()
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(store.isStorm ? Palette.outline : Palette.wood)
+                .pixelBorder(3, shadow: 3)
+            Spacer(minLength: 4)
+            timeButton(autoPlay ? (wordy ? "⏸ 멈춤" : "⏸") : (wordy ? "▶︎ 흐르기" : "▶︎"),
+                       label: autoPlay ? "시간 멈춤" : "시간 흐르게 하기",
+                       fill: autoPlay ? Palette.yellow : Palette.cream) { autoPlay.toggle() }
+            timeButton("+1주", label: "1주 건너뛰기", fill: Palette.cream) { step(days: 5) }
+            timeButton("+1달", label: "1달 건너뛰기", fill: Palette.cream) { step(days: PracticeState.daysPerMonth) }
+        }
+    }
+
+    /// Shown until the clock has moved once: time stands still until you start it.
+    private var clockHint: some View {
+        Text("시간은 멈춰 있어요. ▶︎ 흐르기를 누르면 하루씩 지나가고, +1주 · +1달은 한 번에 건너뛰어요.")
+            .font(.px())
+            .foregroundStyle(Palette.outline)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(12)
+            .background(Palette.cream)
+            .pixelBorder(3, shadow: 3)
+            .transition(.opacity)
+    }
+
+    /// The dream being chased: how far along, and how long it has taken so far. Tap for the bucket list.
+    private func goalChip(_ goal: PracticeGoal) -> some View {
+        let progress = store.goalProgress(goal)
+        let text = goal.isReached
+            ? "🎯 \(goal.title) · 도달! \(PracticeGoal.span(months: goal.reachedMonth ?? 0))"
+            : "🎯 \(goal.title) · \(Int(progress * 100))% · \(PracticeGoal.span(months: store.state.month))째"
+        return Button { sheet = .goals } label: {
+            Text(text)
+                .font(.px(17, bold: true))
+                .foregroundStyle(Palette.outline)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(alignment: .leading) {
+                    GeometryReader { geo in
+                        Rectangle().fill(Palette.yellow).frame(width: geo.size.width * progress)
+                    }
+                }
+                .background(Palette.cream)
+                .pixelBorder(3, shadow: 3)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("목표 \(goal.name), \(Fmt.percent(progress)) 도달")
+        .accessibilityHint("누르면 꿈 목록을 열어요")
+    }
+
     private func timeButton(_ title: String, label: String, fill: Color, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
                 .font(.px(17, bold: true))
+                .fixedSize()
                 .frame(minWidth: 44, minHeight: 36)
                 .padding(.horizontal, 4)
                 .background(fill)
@@ -312,6 +379,28 @@ struct PracticeGameView: View {
         .background(Palette.cream)
         .pixelBorder(3, shadow: 3)
         .transition(.move(edge: .top).combined(with: .opacity))
+        .onTapGesture { withAnimation { banner = [] } }
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint("누르면 닫혀요")
+    }
+
+    /// While a real-history event is playing out: its name, and a tap brings the story back.
+    private func eventChip(_ event: MarketScenario) -> some View {
+        Button {
+            showBanner(["\(event.isStorm ? "🌩️" : "📰") \(event.headline)", "📚 실제로 있었던 일 · \(event.title)\n\(event.story)"], seconds: 14)
+        } label: {
+            Text("📚 \(event.title) 같은 일이 진행 중")
+                .font(.px(17, bold: true))
+                .foregroundStyle(Palette.outline)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(Palette.cream)
+                .pixelBorder(3, shadow: 3)
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("누르면 실제로 있었던 일을 보여줘요")
     }
 
     private var controls: some View {
@@ -324,7 +413,7 @@ struct PracticeGameView: View {
                             .font(.px(17, bold: true))
                             .foregroundStyle(Palette.cream)
                             .multilineTextAlignment(.trailing)
-                            .lineLimit(3)
+                            .frame(maxWidth: 260, alignment: .trailing)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 4)
                             .background(Palette.outline.opacity(0.78))
@@ -365,6 +454,8 @@ struct PracticeGameView: View {
                 PracticeReportView(store: store, yearEnd: yearEnd)
             case .help:
                 PracticeHelpView(store: store)
+            case .goals:
+                PracticeGoalsView(store: store)
             }
         }
         .presentationDragIndicator(.visible)
@@ -389,6 +480,7 @@ enum PracticeSheet: Identifiable {
     case trade(id: String, buying: Bool)
     case report(yearEnd: Int?)
     case help
+    case goals
 
     var id: String {
         switch self {
@@ -398,6 +490,7 @@ enum PracticeSheet: Identifiable {
         case .trade(let id, let buying): return "trade-\(id)-\(buying)"
         case .report(let y): return "report-\(y ?? 0)"
         case .help: return "help"
+        case .goals: return "goals"
         }
     }
 }

@@ -1,39 +1,21 @@
 import SwiftUI
 import UIKit
-import CoreText
 
 // MARK: - Fonts
 
-/// Galmuri (SIL OFL 1.1, see Fonts/Galmuri-OFL-LICENSE.txt), a Korean pixel font.
-enum PixelFont {
-    static let regular = "Galmuri11-Regular"
-    static let bold = "Galmuri11-Bold"
-    static let mono = "GalmuriMono11-Regular"
-
-    /// Registers the bundled fonts for this process. Safe to call more than once.
-    static func register() {
-        for file in ["Galmuri11", "Galmuri11-Bold", "GalmuriMono11"] {
-            guard UIFont(name: file == "Galmuri11" ? regular : (file == "Galmuri11-Bold" ? bold : mono), size: 12) == nil,
-                  let url = Bundle.main.url(forResource: file, withExtension: "ttf") else { continue }
-            CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
-        }
-        let body = UIFont(name: regular, size: 17) ?? .systemFont(ofSize: 17)
-        let title = UIFont(name: bold, size: 18) ?? .boldSystemFont(ofSize: 18)
-        UINavigationBar.appearance().titleTextAttributes = [.font: title]
-        UIBarButtonItem.appearance().setTitleTextAttributes([.font: body], for: .normal)
-        UISegmentedControl.appearance().setTitleTextAttributes([.font: body], for: .normal)
-    }
-}
+// The frames, borders and art are pixel style, but the words are set in the system font:
+// a pixel typeface made long Korean text hard to read.
 
 extension Font {
-    /// Pixel text. Scales with Dynamic Type; never smaller than body size.
+    /// Reading text in the system font. Scales with Dynamic Type; never smaller than body size.
     static func px(_ size: CGFloat = 17, bold: Bool = false) -> Font {
-        .custom(bold ? PixelFont.bold : PixelFont.regular, size: max(17, size), relativeTo: .body)
+        let style: Font.TextStyle = size >= 22 ? .title2 : (size >= 19 ? .title3 : .body)
+        return .system(style, design: .rounded).weight(bold ? .bold : .regular)
     }
 
     /// Fixed-width digits for prices and amounts.
     static func pxMono(_ size: CGFloat = 17) -> Font {
-        .custom(PixelFont.mono, size: max(17, size), relativeTo: .body)
+        px(size).weight(.medium).monospacedDigit()
     }
 
     static var pxTitle: Font { px(22, bold: true) }
@@ -100,8 +82,10 @@ struct PixelScreen<Content: View>: View {
             Text(title)
                 .font(.pxHeadline)
                 .foregroundStyle(Palette.cream)
-                .lineLimit(1)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 90)
+                .padding(.vertical, 6)
             HStack {
                 if let leading { barButton(leading, filled: false) }
                 Spacer()
@@ -109,7 +93,7 @@ struct PixelScreen<Content: View>: View {
             }
             .padding(.horizontal, 10)
         }
-        .frame(height: 52)
+        .frame(minHeight: 52)
         .frame(maxWidth: .infinity)
         .background(Palette.wood)
         .overlay(alignment: .bottom) { Rectangle().fill(Palette.outline).frame(height: 3) }
@@ -369,11 +353,10 @@ struct PixelSegmented<T: Hashable>: View {
                 Button { selection = option.0 } label: {
                     Text(option.1)
                         .font(.px(17, bold: on))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                        .multilineTextAlignment(.center)
                         .foregroundStyle(on ? Palette.cream : Palette.outline)
                         .padding(.vertical, 8)
-                        .frame(maxWidth: .infinity)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(on ? Palette.wood : Palette.cream)
                 }
                 .buttonStyle(.plain)
@@ -405,7 +388,7 @@ struct PixelMenuPicker<T: Hashable>: View {
             } label: {
                 HStack(spacing: 8) {
                     Text(options.first { $0.0 == selection }?.1 ?? "")
-                        .lineLimit(1)
+                        .multilineTextAlignment(.trailing)
                     Text("▼").font(.px(17))
                 }
                 .foregroundStyle(Palette.outline)
