@@ -46,7 +46,7 @@ struct PracticeAsset: Codable, Identifiable, Equatable {
         guard candles.count >= 2 else { return 0 }
         return candles[candles.count - 1].c / candles[candles.count - 2].c - 1
     }
-    var swingLabel: String { vol < 0.08 ? "잔잔" : (vol < 0.25 ? "보통" : "출렁") }
+    var swingLabel: String { vol < 0.08 ? String(localized: "잔잔") : (vol < 0.25 ? String(localized: "보통") : String(localized: "출렁")) }
     var payEveryMonths: Int { max(1, 12 / max(1, frequency)) }
 }
 
@@ -158,23 +158,23 @@ struct PracticeState: Codable, Equatable {
     var year: Int { month / 12 + 1 }
     var monthOfYear: Int { month % 12 + 1 }
     var dayOfMonth: Int { (day % Self.daysPerMonth) * 30 / Self.daysPerMonth + 1 }
-    var dateLabel: String { "\(year)년차 \(monthOfYear)월 \(dayOfMonth)일" }
+    var dateLabel: String { String(localized: "\(year)년차 \(monthOfYear)월 \(dayOfMonth)일") }
 
     /// Every asset that exists in this world. Players pick from this list; nothing is typed in by hand.
     static let catalog: [PracticeAsset] = [
-        asset("quack", "QQB", "꽥꽥배당", .duck, price: 20_000, yield: 0.05, freq: 4, drift: 0.035, vol: 0.18, beta: 0.9, cut: 0.15),
-        asset("reit", "ORI", "오리리츠", .duck, price: 5_000, yield: 0.075, freq: 12, drift: 0.0, vol: 0.22, beta: 1.0, cut: 0.4),
-        asset("etf", "OMO", "오리모아 ETF", .duck, price: 10_000, yield: 0.03, freq: 4, drift: 0.055, vol: 0.15, beta: 1.0, cut: 0.05),
-        bond("gov", "DDG", "든든국채", coupon: 0.035, freq: 2, term: 36, vol: 0.02),
-        bond("corp", "KKC", "꼬꼬회사채", coupon: 0.055, freq: 4, term: 24, vol: 0.05),
-        asset("tech", "SSK", "쑥쑥테크", .tree, price: 50_000, yield: 0, freq: 1, drift: 0.08, vol: 0.35, beta: 1.4, cut: 0),
-        asset("bio", "SSB", "새싹바이오", .tree, price: 8_000, yield: 0, freq: 1, drift: 0.05, vol: 0.5, beta: 1.6, cut: 0),
+        asset("quack", "QQB", String(localized: "꽥꽥배당"), .duck, price: 20_000, yield: 0.05, freq: 4, drift: 0.035, vol: 0.18, beta: 0.9, cut: 0.15),
+        asset("reit", "ORI", String(localized: "오리리츠"), .duck, price: 5_000, yield: 0.075, freq: 12, drift: 0.0, vol: 0.22, beta: 1.0, cut: 0.4),
+        asset("etf", "OMO", String(localized: "오리모아 ETF"), .duck, price: 10_000, yield: 0.03, freq: 4, drift: 0.055, vol: 0.15, beta: 1.0, cut: 0.05),
+        bond("gov", "DDG", String(localized: "든든국채"), coupon: 0.035, freq: 2, term: 36, vol: 0.02),
+        bond("corp", "KKC", String(localized: "꼬꼬회사채"), coupon: 0.055, freq: 4, term: 24, vol: 0.05),
+        asset("tech", "SSK", String(localized: "쑥쑥테크"), .tree, price: 50_000, yield: 0, freq: 1, drift: 0.08, vol: 0.35, beta: 1.4, cut: 0),
+        asset("bio", "SSB", String(localized: "새싹바이오"), .tree, price: 8_000, yield: 0, freq: 1, drift: 0.05, vol: 0.5, beta: 1.6, cut: 0),
         // No payouts. Gold and the foreign currency lean against the market (negative beta), so they hold up in storms.
-        asset("gold", "NRG", "노랑꿀 금", .hive, price: 80_000, yield: 0, freq: 1, drift: 0.04, vol: 0.15, beta: -0.15, cut: 0),
+        asset("gold", "NRG", String(localized: "노랑꿀 금"), .hive, price: 80_000, yield: 0, freq: 1, drift: 0.04, vol: 0.15, beta: -0.15, cut: 0),
         // The exchange rate itself: one 솔 (the money across the sea) costs this many 콩.
-        asset("usd", "SOL", "건초 솔", .hay, price: solStart, yield: 0, freq: 1, drift: 0.005, vol: 0.08, beta: -0.3, cut: 0),
-        asset("grain", "HGM", "황금밀 원자재", .wheat, price: 15_000, yield: 0, freq: 1, drift: 0.02, vol: 0.28, beta: 0.5, cut: 0),
-        asset("coin", "BJC", "반짝버섯 코인", .mushroom, price: 30_000, yield: 0, freq: 1, drift: 0.1, vol: 0.75, beta: 1.2, cut: 0),
+        asset("usd", "SOL", String(localized: "건초 솔"), .hay, price: solStart, yield: 0, freq: 1, drift: 0.005, vol: 0.08, beta: -0.3, cut: 0),
+        asset("grain", "HGM", String(localized: "황금밀 원자재"), .wheat, price: 15_000, yield: 0, freq: 1, drift: 0.02, vol: 0.28, beta: 0.5, cut: 0),
+        asset("coin", "BJC", String(localized: "반짝버섯 코인"), .mushroom, price: 30_000, yield: 0, freq: 1, drift: 0.1, vol: 0.75, beta: 1.2, cut: 0),
     ]
 
     /// Starting exchange rate: 1솔 = 12콩.
@@ -194,7 +194,7 @@ struct PracticeState: Codable, Equatable {
 }
 
 /// The practice farm: fictional market, virtual money, one trading day per step (21 per month).
-/// Saved to its own file, completely separate from the real farm's SwiftData store and the widget.
+/// Saved to its own file, and nowhere else.
 @Observable
 final class PracticeStore {
     static let tax = 0.154
@@ -231,6 +231,12 @@ final class PracticeStore {
     private func migrate() {
         addMissingAssets()
         if state.goals == nil { state.goals = PracticeGoal.presets }
+        // Names follow the language the phone uses now.
+        state.goals = goals.map { g in
+            var g = g
+            if let preset = PracticeGoal.presets.first(where: { $0.id == g.id }) { g.name = preset.name }
+            return g
+        }
         for i in state.assets.indices {
             guard let c = PracticeState.catalog.first(where: { $0.id == state.assets[i].id }) else { continue }
             state.assets[i].name = c.name
@@ -303,7 +309,7 @@ final class PracticeStore {
         fresh.principalHistory = [seed]
         state = fresh
         warmUpCharts()
-        addNews("🌱 \(state.season)번째 시즌 시작! 시드 \(Fmt.krw(seed)), 매달 품삯 \(Fmt.krw(income)) · 지출 \(Fmt.krw(fixedCost + livingCost))")
+        addNews(String(localized: "🌱 \(state.season)번째 시즌 시작! 시드 \(Fmt.krw(seed)), 매달 품삯 \(Fmt.krw(income)) · 지출 \(Fmt.krw(fixedCost + livingCost))"))
         publishRate()
         save()
     }
@@ -417,15 +423,15 @@ final class PracticeStore {
             let target = goalTarget(g)
             guard target > 0, goalNow(g) >= target else { continue }
             list[i].reachedMonth = state.month
-            var line = "🎯 \(g.title) 도달! \(PracticeGoal.span(months: state.month)) 걸렸어요"
+            var line = String(localized: "🎯 \(g.title) 도달! \(PracticeGoal.span(months: state.month)) 걸렸어요")
             let best = state.goalRecords?[g.id]
             if best == nil || state.month < best! {
                 var records = state.goalRecords ?? [:]
                 records[g.id] = state.month
                 state.goalRecords = records
-                if best != nil { line += " · 🏆 새 기록" }
+                if best != nil { line += String(localized: " · 🏆 새 기록") }
             }
-            if g.kind == .buy { line += ". 집에서 꿈을 이룰 수 있어요" }
+            if g.kind == .buy { line += String(localized: ". 집에서 꿈을 이룰 수 있어요") }
             lines.append(line)
         }
         if !lines.isEmpty {
@@ -451,7 +457,7 @@ final class PracticeStore {
         if list[i].reachedMonth == nil { list[i].reachedMonth = state.month }
         state.goals = list
         if state.pinnedGoal == id { state.pinnedGoal = nil }
-        addNews("🎉 \(g.title) 꿈을 이뤘어요! \(Fmt.krw(g.amount))을 썼어요")
+        addNews(String(localized: "🎉 \(g.title) 꿈을 이뤘어요! \(Fmt.krw(g.amount))을 썼어요"))
         save()
         return true
     }
@@ -512,7 +518,7 @@ final class PracticeStore {
         }
         state.cash -= fromCash
         state.positions[id] = p
-        addNews(fromEggs > 0 ? "🐣 \(a.name) \(Fmt.units(shares))주 부화" : "🛒 \(a.name) \(Fmt.units(shares))주 들임 @\(Fmt.krw(a.price))")
+        addNews(fromEggs > 0 ? String(localized: "🐣 \(a.name) \(Fmt.units(shares))주 부화") : String(localized: "🛒 \(a.name) \(Fmt.units(shares))주 들임 @\(Fmt.krw(a.price))"))
         save()
         return true
     }
@@ -533,7 +539,7 @@ final class PracticeStore {
             p = PracticePosition()
         }
         state.positions[id] = p.shares > 0 || p.eggPool > 0 ? p : nil
-        addNews("🧺 \(a.name) \(Fmt.units(n))주 팔고 \(Fmt.krw(n * a.price)) 받음")
+        addNews(String(localized: "🧺 \(a.name) \(Fmt.units(n))주 팔고 \(Fmt.krw(n * a.price)) 받음"))
         save()
     }
 
@@ -546,7 +552,7 @@ final class PracticeStore {
             state.positions[id] = p
         }
         state.cash += total
-        addNews("🪣 알 \(Fmt.krw(total))을 우물에 부음")
+        addNews(String(localized: "🪣 알 \(Fmt.krw(total))을 우물에 부음"))
         save()
     }
 
@@ -648,12 +654,12 @@ final class PracticeStore {
                 state.totalDividends += net
                 state.yearDividends += net
                 result.paidDividends = true
-                result.events.append("🥚 \(a.name) 알 \(Fmt.krw(net))")
+                result.events.append(String(localized: "🥚 \(a.name) 알 \(Fmt.krw(net))"))
             }
             if let m = a.maturity, let par = a.par, let term = a.term, month >= m {
                 if p.shares > 0 {
                     state.cash += p.shares * par + p.eggPool
-                    result.events.append("🏁 \(a.name) 만기! 원금 \(Fmt.krw(p.shares * par))이 우물로")
+                    result.events.append(String(localized: "🏁 \(a.name) 만기! 원금 \(Fmt.krw(p.shares * par))이 우물로"))
                     p = PracticePosition()
                 }
                 state.assets[i].maturity = m + term
@@ -673,7 +679,7 @@ final class PracticeStore {
             state.yearDeposits += net
             state.yearIncome = (state.yearIncome ?? 0) + income
             state.yearSpending = (state.yearSpending ?? 0) + fixed + living
-            result.events.append("💰 품삯 +\(Fmt.krw(income)) · 운영비 −\(Fmt.krw(fixed)) · 생활비 −\(Fmt.krw(living))")
+            result.events.append(String(localized: "💰 품삯 +\(Fmt.krw(income)) · 운영비 −\(Fmt.krw(fixed)) · 생활비 −\(Fmt.krw(living))"))
             if state.cash < 0 { coverShortfall(&result) }
             // Once a year wages go up a little, and so do prices.
             if month > 0 && month % 12 == 0 {
@@ -685,13 +691,13 @@ final class PracticeStore {
                     if !g.isReached && g.kind == .buy { g.amount = (g.amount * 1.025 / 10_000).rounded() * 10_000 }
                     return g
                 }
-                result.events.append("📈 새해예요. 품삯이 3% 오르고, 물가도 2.5% 올랐어요. 아직 못 이룬 꿈의 값도 올라요")
+                result.events.append(String(localized: "📈 새해예요. 품삯이 3% 오르고, 물가도 2.5% 올랐어요. 아직 못 이룬 꿈의 값도 올라요"))
             }
         } else if state.monthlyDeposit > 0 {
             state.cash += state.monthlyDeposit
             state.principal += state.monthlyDeposit
             state.yearDeposits += state.monthlyDeposit
-            result.events.append("💰 월급날! 우물에 \(Fmt.krw(state.monthlyDeposit)) 적립")
+            result.events.append(String(localized: "💰 월급날! 우물에 \(Fmt.krw(state.monthlyDeposit)) 적립"))
         }
 
         // Weather for the coming month: now and then something that really happened in markets happens here.
@@ -713,10 +719,10 @@ final class PracticeStore {
                 state.sectorDepth = nil
                 for i in state.assets.indices { state.assets[i].wasCut = nil }
                 if wasStorm {
-                    result.events.append(sc.rebound >= 0.95 ? "🌤️ 폭풍이 지나갔어요. 시장이 천천히 회복할 거예요"
-                                                            : "🌤️ 폭풍이 지나갔어요. 하지만 이번에는 다 회복되지 않을 수 있어요")
+                    result.events.append(sc.rebound >= 0.95 ? String(localized: "🌤️ 폭풍이 지나갔어요. 시장이 천천히 회복할 거예요")
+                                                            : String(localized: "🌤️ 폭풍이 지나갔어요. 하지만 이번에는 다 회복되지 않을 수 있어요"))
                 } else {
-                    result.events.append("📰 \(sc.title) 같은 흐름이 끝났어요")
+                    result.events.append(String(localized: "📰 \(sc.title) 같은 흐름이 끝났어요"))
                 }
             }
         } else if month >= 6 && state.recoveryLeft == 0 && rng.double() < 0.04 {
@@ -729,7 +735,7 @@ final class PracticeStore {
             } else {
                 state.calmLeft = months
             }
-            result.eventStarted = ["\(sc.isStorm ? "🌩️" : "📰") \(sc.headline)", "📚 실제로 있었던 일 · \(sc.title)\n\(sc.story)"]
+            result.eventStarted = ["\(sc.isStorm ? "🌩️" : "📰") \(sc.headline)", String(localized: "📚 실제로 있었던 일 · \(sc.title)\n\(sc.story)")]
             result.events += result.eventStarted
             if sc.cutBoost > 0 {
                 for i in state.assets.indices
@@ -737,7 +743,7 @@ final class PracticeStore {
                     let cut = 0.6 + rng.double() * 0.2
                     state.assets[i].dps *= cut
                     state.assets[i].wasCut = true
-                    result.events.append("📉 \(state.assets[i].name) 배당을 \(Fmt.percent(1 - cut)) 줄인다고 발표했어요")
+                    result.events.append(String(localized: "📉 \(state.assets[i].name) 배당을 \(Fmt.percent(1 - cut)) 줄인다고 발표했어요"))
                 }
             }
         }
@@ -789,7 +795,7 @@ final class PracticeStore {
         if eggs > 0 {
             for id in state.positions.keys { state.positions[id]?.eggPool = 0 }
             state.cash += eggs
-            result.events.append("🥚 우물이 말라서 알 \(Fmt.krw(eggs))을 생활비로 썼어요")
+            result.events.append(String(localized: "🥚 우물이 말라서 알 \(Fmt.krw(eggs))을 생활비로 썼어요"))
         }
         while state.cash < 0 {
             let held = state.assets.filter { position($0.id).shares > 0 }
@@ -799,14 +805,14 @@ final class PracticeStore {
             p.shares -= n
             state.cash += n * a.price
             state.positions[a.id] = p.shares > 0.0001 ? p : nil
-            result.events.append("💸 우물이 말라서 \(a.name) \(Fmt.units(n))주를 급하게 팔았어요")
+            result.events.append(String(localized: "💸 우물이 말라서 \(a.name) \(Fmt.units(n))주를 급하게 팔았어요"))
         }
         if state.cash < 0 {
             // Nothing left to sell: the unpaid part simply was not spent.
             state.principal -= state.cash
             state.yearDeposits -= state.cash
             state.cash = 0
-            result.events.append("😢 돈이 모자라 이번 달 지출을 다 내지 못했어요")
+            result.events.append(String(localized: "😢 돈이 모자라 이번 달 지출을 다 내지 못했어요"))
         }
         for id in state.positions.keys where (state.positions[id]?.shares ?? 0) <= 0 && (state.positions[id]?.eggPool ?? 0) <= 0 {
             state.positions[id] = nil
@@ -839,7 +845,7 @@ final class PracticeStore {
                                     dividendCut: a.wasCut,
                                     maturity: nil))
         }
-        out.append(PlotSnapshot(id: "cash", name: "우물 (현금)", ticker: "", kindRaw: AnimalKind.well.rawValue,
+        out.append(PlotSnapshot(id: "cash", name: String(localized: "우물 (현금)"), ticker: "", kindRaw: AnimalKind.well.rawValue,
                                 currencyRaw: "KRW", units: state.cash, price: 1, eggPool: 0, dailyIncome: 0,
                                 accruedAtCapture: 0, payoutCap: 0,
                                 coinCount: min(12, max(state.cash > 0 ? 1 : 0, Int(state.cash / 1_000_000))),

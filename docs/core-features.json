@@ -1,0 +1,8 @@
+{
+  "features": [
+    {"id": "trade", "test": "DividendFarmTests/TradeTests", "title": "시장에서 자산 사고팔기", "steps": ["시세판에서 종목을 골라 들이고 판다"], "expect": "우물의 돈과 우리의 동물이 그만큼 바뀐다"},
+    {"id": "time", "test": "DividendFarmTests/TimeTests", "title": "시간을 흘려 품삯과 알 받기", "steps": ["흐르기나 +1달을 누른다"], "expect": "시세가 움직이고 품삯과 알이 들어온다"},
+    {"id": "dream", "test": "DividendFarmTests/DreamTests", "title": "꿈에 닿고 이루기", "steps": ["꿈을 고르고 목장을 키운다"], "expect": "닿는 데 걸린 시간이 기록되고, 우물 돈으로 꿈을 이룬다"},
+    {"id": "save", "test": "DividendFarmTests/SaveTests", "title": "하던 목장 이어 하기", "steps": ["앱을 껐다가 다시 연다"], "expect": "날짜와 자산, 지난 시즌 기록이 그대로다"}
+  ]
+}

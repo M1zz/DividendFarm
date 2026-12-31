@@ -23,10 +23,8 @@ final class FarmScene: SKScene {
     var onTargetChange: ((FarmTarget?) -> Void)?
     var onAction: (() -> Void)?
     var onWalk: (() -> Void)?
-    /// Sign text for the buildings and the empty field. The practice island renames them.
-    var titles: [FarmTarget: String] = [
-        .house: "집 · 설정", .barn: "헛간 · 장부", .board: "미래 목장", .lot: "빈 밭 · 새 자산 들이기",
-    ]
+    /// Sign text for the buildings and the empty field. Set by the screen that owns the scene.
+    var titles: [FarmTarget: String] = [:]
     /// Market-wide storm (practice island): grey sky and lightning; animals are unaffected.
     var storm = false
 
@@ -264,7 +262,7 @@ final class FarmScene: SKScene {
         night.alpha = max(isNight ? 0.42 : 0, storm ? 0.3 : 0)
         night.isHidden = !(isNight || storm)
         for g in glows { g.isHidden = !isNight }
-        if storm {
+        if storm && !UIAccessibility.isReduceMotionEnabled {
             // An occasional soft lightning flash.
             let base = night.alpha
             night.run(.repeatForever(.sequence([
@@ -781,7 +779,7 @@ final class FarmScene: SKScene {
     /// Waves goodbye over a pen after a sale.
     func farewell(plotID: String) {
         guard let center = plotCenters[plotID] else { return }
-        let text = label("🧺 시장으로 출발!", size: 22)
+        let text = label(String(localized: "🧺 시장으로 출발!"), size: 22)
         text.position = center
         text.zPosition = zSign
         text.setScale(zoom)

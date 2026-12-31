@@ -1,57 +1,15 @@
 import SwiftUI
-import SwiftData
 import SpriteKit
 import Combine
-
-/// Switches between the real farm (mirror of the user's account) and the practice farm (virtual game).
-struct IslandSwitch: View {
-    @AppStorage(AppKeys.island) private var island = Island.real.rawValue
-    @AppStorage(AppKeys.farmName) private var farmName = AppKeys.defaultFarmName
-
-    var body: some View {
-        HStack(spacing: 0) {
-            segment(.real, "🏡", farmName)
-            Rectangle().fill(Palette.outline).frame(width: 2)
-            segment(.practice, "🏝️", "연습 목장")
-        }
-        .fixedSize(horizontal: false, vertical: true)
-        .background(Palette.cream)
-        .pixelBorder(3, shadow: 3)
-    }
-
-    /// Only the island you are on spells out its name; the other one is just its icon.
-    private func segment(_ value: Island, _ icon: String, _ name: String) -> some View {
-        let on = island == value.rawValue
-        return Button {
-            guard !on else { return }
-            island = value.rawValue
-            FarmAudio.shared.play(.coin)
-        } label: {
-            Text(on ? "\(icon) \(name)" : icon)
-                .font(.px(17, bold: on))
-                .foregroundStyle(on ? Palette.cream : Palette.outline)
-                .fixedSize()
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(on ? Palette.wood : Color.clear)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(name)
-        .accessibilityAddTraits(on ? .isSelected : [])
-    }
-}
-
-enum Island: String { case real, practice }
 
 /// The practice farm: virtual money, made-up market, one trading day per step.
 struct PracticeGameView: View {
     @Environment(\.scenePhase) private var scenePhase
-    @Query private var holdings: [Holding]
-    @AppStorage(AppKeys.usdkrw) private var usdkrw = AppKeys.defaultRate
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @State private var store = PracticeStore.shared
     @State private var scene: FarmScene = {
         let s = FarmScene.make()
-        s.titles = [.house: "집 · 연습 규칙", .barn: "시장 · 시세판", .board: "성적표", .lot: "빈 밭 · 시장에서 들이기"]
+        s.titles = [.house: String(localized: "집 · 꿈과 규칙"), .barn: String(localized: "시장 · 시세판"), .board: String(localized: "성적표"), .lot: String(localized: "빈 밭 · 시장에서 들이기")]
         return s
     }()
     @State private var target: FarmTarget?
@@ -65,10 +23,6 @@ struct PracticeGameView: View {
     @State private var pendingFarewell: String?
 
     private let ticker = Timer.publish(every: 0.35, on: .main, in: .common).autoconnect()
-
-    private var realFarmValue: Double {
-        holdings.reduce(0) { $0 + $1.marketValue * $1.fx(usdkrw) }
-    }
 
     var body: some View {
         ZStack {
@@ -104,7 +58,8 @@ struct PracticeGameView: View {
                 store.buy("usd", shares: 300, useEggs: false)
                 store.buy("grain", shares: 30, useEggs: false)
                 store.buy("coin", shares: 15, useEggs: false)
-                _ = store.advance(days: 21 * 14)
+                // Dreams, storms and report cards stop the clock, so keep going until the day comes.
+                while store.state.day < 21 * 14 { _ = store.advance(days: 21 * 14 - store.state.day) }
             }
             if let i = args.firstIndex(of: "-practiceSheet"), i + 1 < args.count {
                 switch args[i + 1] {
@@ -212,16 +167,16 @@ struct PracticeGameView: View {
         case nil:
             return nil
         case .house:
-            return (Action(title: "🎯 꿈 목록") { sheet = .goals }, Action(title: "📖 규칙 · 살림") { sheet = .help })
+            return (Action(title: String(localized: "🎯 꿈 목록")) { sheet = .goals }, Action(title: String(localized: "📖 규칙 · 살림")) { sheet = .help })
         case .barn, .lot:
-            return (Action(title: "📈 시세판 보기") { sheet = .market }, nil)
+            return (Action(title: String(localized: "📈 시세판 보기")) { sheet = .market }, nil)
         case .board:
-            return (Action(title: "📊 성적표 보기") { sheet = .report(yearEnd: nil) }, nil)
+            return (Action(title: String(localized: "📊 성적표 보기")) { sheet = .report(yearEnd: nil) }, nil)
         case .plot(let id):
             if id == "cash" {
-                let market = Action(title: "📈 시세판") { sheet = .market }
+                let market = Action(title: String(localized: "📈 시세판")) { sheet = .market }
                 if store.eggTotal > 0 {
-                    return (Action(title: "🥚 알 모두 우물로 걷기") {
+                    return (Action(title: String(localized: "🥚 알 모두 우물로 걷기")) {
                         store.collectEggs()
                         FarmAudio.shared.play(.coin)
                         pushToScene()
@@ -230,28 +185,28 @@ struct PracticeGameView: View {
                 return (market, nil)
             }
             guard let a = store.asset(id) else { return nil }
-            let chart = Action(title: "📈 시세·차트") { sheet = .stock(id) }
+            let chart = Action(title: String(localized: "📈 시세·차트")) { sheet = .stock(id) }
             if a.kind.laysEggs && store.position(id).eggPool >= a.price {
-                return (Action(title: "🐣 알로 부화") { sheet = .trade(id: id, buying: true) }, chart)
+                return (Action(title: String(localized: "🐣 알로 부화")) { sheet = .trade(id: id, buying: true) }, chart)
             }
-            return (Action(title: "➕ 더 들이기") { sheet = .trade(id: id, buying: true) }, chart)
+            return (Action(title: String(localized: "➕ 더 들이기")) { sheet = .trade(id: id, buying: true) }, chart)
         }
     }
 
     private func targetName(_ target: FarmTarget?) -> String? {
         switch target {
         case .plot(let id):
-            if id == "cash" { return "우물 · 현금 \(Fmt.krw(store.state.cash))\n알 바구니 \(Fmt.krw(store.eggTotal))" }
+            if id == "cash" { return String(localized: "우물 · 현금 \(Fmt.krw(store.state.cash))\n알 바구니 \(Fmt.krw(store.eggTotal))") }
             guard let a = store.asset(id) else { return nil }
             let p = store.position(id)
             let r = p.avgCost > 0 ? a.price / p.avgCost - 1 : 0
-            var line = "\(Fmt.units(p.shares))주 · \(Fmt.krw(a.price)) \(MarketColor.signed(r))"
-            if a.kind.laysEggs { line += " · 알 \(Fmt.krw(p.eggPool))" }
+            var line = String(localized: "\(Fmt.units(p.shares))주 · \(Fmt.krw(a.price)) \(MarketColor.signed(r))")
+            if a.kind.laysEggs { line += String(localized: " · 알 \(Fmt.krw(p.eggPool))") }
             return "\(a.name)\n\(line)"
-        case .lot: return "빈 밭"
-        case .house: return "집"
-        case .barn: return "시장"
-        case .board: return "성적표 게시판"
+        case .lot: return String(localized: "빈 밭")
+        case .house: return String(localized: "집")
+        case .barn: return String(localized: "시장")
+        case .board: return String(localized: "성적표 게시판")
         case nil: return nil
         }
     }
@@ -266,8 +221,6 @@ struct PracticeGameView: View {
     /// Row 1: where you are + how the farm is doing. Cash and eggs live at the well.
     private var topBar: some View {
         HStack(spacing: 8) {
-            IslandSwitch()
-            Spacer(minLength: 4)
             HStack(spacing: 8) {
                 Text(Fmt.krwShort(store.totalValue))
                     .font(.pxMono())
@@ -283,6 +236,7 @@ struct PracticeGameView: View {
             .pixelBorder(3, shadow: 3)
             .accessibilityElement(children: .combine)
             .accessibilityLabel("총 \(Fmt.krw(store.totalValue)), 수익 \(MarketColor.signed(store.profitRate))")
+            Spacer(minLength: 4)
         }
     }
 
@@ -305,11 +259,11 @@ struct PracticeGameView: View {
                 .background(store.isStorm ? Palette.outline : Palette.wood)
                 .pixelBorder(3, shadow: 3)
             Spacer(minLength: 4)
-            timeButton(autoPlay ? (wordy ? "⏸ 멈춤" : "⏸") : (wordy ? "▶︎ 흐르기" : "▶︎"),
-                       label: autoPlay ? "시간 멈춤" : "시간 흐르게 하기",
+            timeButton(autoPlay ? (wordy ? String(localized: "⏸ 멈춤") : "⏸") : (wordy ? String(localized: "▶︎ 흐르기") : "▶︎"),
+                       label: autoPlay ? String(localized: "시간 멈춤") : String(localized: "시간 흐르게 하기"),
                        fill: autoPlay ? Palette.yellow : Palette.cream) { autoPlay.toggle() }
-            timeButton("+1주", label: "1주 건너뛰기", fill: Palette.cream) { step(days: 5) }
-            timeButton("+1달", label: "1달 건너뛰기", fill: Palette.cream) { step(days: PracticeState.daysPerMonth) }
+            timeButton(String(localized: "+1주"), label: String(localized: "1주 건너뛰기"), fill: Palette.cream) { step(days: 5) }
+            timeButton(String(localized: "+1달"), label: String(localized: "1달 건너뛰기"), fill: Palette.cream) { step(days: PracticeState.daysPerMonth) }
         }
     }
 
@@ -329,8 +283,8 @@ struct PracticeGameView: View {
     private func goalChip(_ goal: PracticeGoal) -> some View {
         let progress = store.goalProgress(goal)
         let text = goal.isReached
-            ? "🎯 \(goal.title) · 도달! \(PracticeGoal.span(months: goal.reachedMonth ?? 0))"
-            : "🎯 \(goal.title) · \(Int(progress * 100))% · \(PracticeGoal.span(months: store.state.month))째"
+            ? String(localized: "🎯 \(goal.title) · 도달! \(PracticeGoal.span(months: goal.reachedMonth ?? 0))")
+            : String(localized: "🎯 \(goal.title) · \(Int(progress * 100))% · \(PracticeGoal.span(months: store.state.month))째")
         return Button { sheet = .goals } label: {
             Text(text)
                 .font(.px(17, bold: true))
@@ -387,7 +341,7 @@ struct PracticeGameView: View {
     /// While a real-history event is playing out: its name, and a tap brings the story back.
     private func eventChip(_ event: MarketScenario) -> some View {
         Button {
-            showBanner(["\(event.isStorm ? "🌩️" : "📰") \(event.headline)", "📚 실제로 있었던 일 · \(event.title)\n\(event.story)"], seconds: 14)
+            showBanner(["\(event.isStorm ? "🌩️" : "📰") \(event.headline)", String(localized: "📚 실제로 있었던 일 · \(event.title)\n\(event.story)")], seconds: 14)
         } label: {
             Text("📚 \(event.title) 같은 일이 진행 중")
                 .font(.px(17, bold: true))
@@ -406,7 +360,17 @@ struct PracticeGameView: View {
     private var controls: some View {
         HStack(alignment: .bottom) {
             Spacer(minLength: 12)
-            if let acts = actions(for: target) {
+            if voiceOver && target == nil {
+                // Walking needs sight: with VoiceOver every place opens from here instead.
+                VStack(alignment: .trailing, spacing: 8) {
+                    Button("📈 시세판 보기") { sheet = .market }
+                    Button("🎯 꿈 목록") { sheet = .goals }
+                    Button("📊 성적표 보기") { sheet = .report(yearEnd: nil) }
+                    Button("📖 규칙 · 살림") { sheet = .help }
+                }
+                .buttonStyle(PixelButtonStyle(color: Palette.cream))
+                .fixedSize(horizontal: true, vertical: false)
+            } else if let acts = actions(for: target) {
                 VStack(alignment: .trailing, spacing: 8) {
                     if let name = targetName(target) {
                         Text(name)
@@ -439,7 +403,7 @@ struct PracticeGameView: View {
         Group {
             switch s {
             case .setup:
-                PracticeSetupView(store: store, realFarmValue: realFarmValue) { sheet = nil }
+                PracticeSetupView(store: store) { sheet = nil }
                     .interactiveDismissDisabled(!store.state.setupDone)
             case .market:
                 NavigationStack {
