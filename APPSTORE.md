@@ -132,7 +132,8 @@ https://m1zz.github.io/DividendFarm/
 
 ## 카테고리
 
-게임 / 시뮬레이션
+<!-- 하위 분류 시뮬레이션과 보조 카테고리 교육은 App Store Connect 에서 넣었다 -->
+게임
 
 ## 연령 등급
 
