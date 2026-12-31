@@ -29,21 +29,21 @@ struct PracticeGoal: Codable, Identifiable, Equatable {
     var title: String { "\(emoji) \(name)" }
 
     static let presets: [PracticeGoal] = [
-        PracticeGoal(id: "dog", emoji: "🐕", name: "양치기 개 들이기", kind: .buy, amount: 15_000_000),
-        PracticeGoal(id: "trip", emoji: "⛵", name: "바다 건너 여행", kind: .buy, amount: 30_000_000),
-        PracticeGoal(id: "truck", emoji: "🛻", name: "목장 트럭", kind: .buy, amount: 60_000_000),
-        PracticeGoal(id: "rest", emoji: "🌴", name: "일 년 쉬어 가기", kind: .buy, amount: 100_000_000),
-        PracticeGoal(id: "home", emoji: "🏡", name: "언덕 위 새 집", kind: .buy, amount: 300_000_000),
-        PracticeGoal(id: "worth1", emoji: "🥇", name: "목장 가치 1억 콩", kind: .worth, amount: 100_000_000),
-        PracticeGoal(id: "worth10", emoji: "👑", name: "목장 가치 10억 콩", kind: .worth, amount: 1_000_000_000),
-        PracticeGoal(id: "eggsFixed", emoji: "🥚", name: "알로 목장 운영비 내기", kind: .eggsFixed, amount: 0),
-        PracticeGoal(id: "eggsAll", emoji: "🕊️", name: "알만으로 살기", kind: .eggsAll, amount: 0),
+        PracticeGoal(id: "dog", emoji: "🐕", name: String(localized: "양치기 개 들이기"), kind: .buy, amount: 15_000_000),
+        PracticeGoal(id: "trip", emoji: "⛵", name: String(localized: "바다 건너 여행"), kind: .buy, amount: 30_000_000),
+        PracticeGoal(id: "truck", emoji: "🛻", name: String(localized: "목장 트럭"), kind: .buy, amount: 60_000_000),
+        PracticeGoal(id: "rest", emoji: "🌴", name: String(localized: "일 년 쉬어 가기"), kind: .buy, amount: 100_000_000),
+        PracticeGoal(id: "home", emoji: "🏡", name: String(localized: "언덕 위 새 집"), kind: .buy, amount: 300_000_000),
+        PracticeGoal(id: "worth1", emoji: "🥇", name: String(localized: "목장 가치 1억 콩"), kind: .worth, amount: 100_000_000),
+        PracticeGoal(id: "worth10", emoji: "👑", name: String(localized: "목장 가치 10억 콩"), kind: .worth, amount: 1_000_000_000),
+        PracticeGoal(id: "eggsFixed", emoji: "🥚", name: String(localized: "알로 목장 운영비 내기"), kind: .eggsFixed, amount: 0),
+        PracticeGoal(id: "eggsAll", emoji: "🕊️", name: String(localized: "알만으로 살기"), kind: .eggsAll, amount: 0),
     ]
 
     /// "2년 3개월"
     static func span(months: Int) -> String {
         let y = months / 12, m = months % 12
-        if y == 0 { return "\(m)개월" }
-        return m == 0 ? "\(y)년" : "\(y)년 \(m)개월"
+        if y == 0 { return String(localized: "\(m)개월") }
+        return m == 0 ? String(localized: "\(y)년") : String(localized: "\(y)년 \(m)개월")
     }
 }

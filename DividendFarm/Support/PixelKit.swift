@@ -84,14 +84,14 @@ struct PixelScreen<Content: View>: View {
                 .foregroundStyle(Palette.cream)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 90)
+                .padding(.horizontal, 100)
                 .padding(.vertical, 6)
             HStack {
                 if let leading { barButton(leading, filled: false) }
                 Spacer()
                 if let trailing { barButton(trailing, filled: true) }
             }
-            .padding(.horizontal, 10)
+            .padding(.horizontal, 20)   // clear of the sheet's round corners
         }
         .frame(minHeight: 52)
         .frame(maxWidth: .infinity)
@@ -295,7 +295,7 @@ struct PixelToggleStyle: ToggleStyle {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityValue(configuration.isOn ? "켬" : "끔")
+        .accessibilityValue(configuration.isOn ? String(localized: "켬") : String(localized: "끔"))
     }
 }
 

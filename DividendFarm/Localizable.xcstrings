@@ -1,0 +1,6041 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    " · 알 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · eggs %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · 알 %@"
+          }
+        }
+      }
+    },
+    " · 🏆 새 기록": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · 🏆 New record"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · 🏆 새 기록"
+          }
+        }
+      }
+    },
+    "%@ 걸림": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 걸림"
+          }
+        }
+      }
+    },
+    "%@ 꿈을 이룰까요?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make “%@” come true?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 꿈을 이룰까요?"
+          }
+        }
+      }
+    },
+    "%@는요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@는요"
+          }
+        }
+      }
+    },
+    "%@솔": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sol"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@솔"
+          }
+        }
+      }
+    },
+    "%@주": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sh"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@주"
+          }
+        }
+      }
+    },
+    "%@주 · %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ sh · %2$@ %3$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@주 · %2$@ %3$@"
+          }
+        }
+      }
+    },
+    "%@콩": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ beans"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@콩"
+          }
+        }
+      }
+    },
+    "%lld개월": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld mo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld개월"
+          }
+        }
+      }
+    },
+    "%lld개월마다": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every %lld mo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld개월마다"
+          }
+        }
+      }
+    },
+    "%lld거래일": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld trading days"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld거래일"
+          }
+        }
+      }
+    },
+    "%lld년": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld yr"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld년"
+          }
+        }
+      }
+    },
+    "%lld년 %lld개월": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld yr %2$lld mo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld년 %2$lld개월"
+          }
+        }
+      }
+    },
+    "%lld년차": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld년차"
+          }
+        }
+      }
+    },
+    "%lld년차 %lld월 %lld일": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year %1$lld · %2$lld/%3$lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld년차 %2$lld월 %3$lld일"
+          }
+        }
+      }
+    },
+    "%lld번": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld×"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld번"
+          }
+        }
+      }
+    },
+    "%lld시즌": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Season %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld시즌"
+          }
+        }
+      }
+    },
+    "%lld시즌 · %lld년 %lld개월": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Season %1$lld · %2$lld yr %3$lld mo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld시즌 · %2$lld년 %3$lld개월"
+          }
+        }
+      }
+    },
+    "%lld시즌 지금": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Season %lld so far"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld시즌 지금"
+          }
+        }
+      }
+    },
+    "+1달": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+1 mo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+1달"
+          }
+        }
+      }
+    },
+    "+1주": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+1 wk"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+1주"
+          }
+        }
+      }
+    },
+    ". 집에서 꿈을 이룰 수 있어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ". You can make it come true at home"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ". 집에서 꿈을 이룰 수 있어요"
+          }
+        }
+      }
+    },
+    "1,000만 콩": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10M beans"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1,000만 콩"
+          }
+        }
+      }
+    },
+    "1973년 석유 수출국들이 원유 공급을 줄이자 유가가 4배 가까이 뛰었어요. 미국 주가는 2년 사이 절반 가까이 떨어졌고, 물가가 올라 채권도 힘들었어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In 1973 oil exporters cut supply and the price of crude nearly quadrupled. US stocks lost almost half their value in two years, and rising prices hurt bonds too."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1973년 석유 수출국들이 원유 공급을 줄이자 유가가 4배 가까이 뛰었어요. 미국 주가는 2년 사이 절반 가까이 떨어졌고, 물가가 올라 채권도 힘들었어요."
+          }
+        }
+      }
+    },
+    "1973년 오일 쇼크": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1973 Oil Shock"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1973년 오일 쇼크"
+          }
+        }
+      }
+    },
+    "1987년 10월 19일 미국 다우 지수가 하루에 22.6% 떨어졌어요. 하루 낙폭으로는 지금도 최대 기록이에요. 2년쯤 뒤 전 고점을 되찾았어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On October 19, 1987 the Dow fell 22.6% in one day, still its biggest one-day drop. It took about two years to get back to its old high."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1987년 10월 19일 미국 다우 지수가 하루에 22.6% 떨어졌어요. 하루 낙폭으로는 지금도 최대 기록이에요. 2년쯤 뒤 전 고점을 되찾았어요."
+          }
+        }
+      }
+    },
+    "1987년 블랙 먼데이": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1987 Black Monday"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1987년 블랙 먼데이"
+          }
+        }
+      }
+    },
+    "1990년 일본 버블 붕괴": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1990 Japanese Bubble Burst"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1990년 일본 버블 붕괴"
+          }
+        }
+      }
+    },
+    "1990년대 인터넷 붐": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1990s Internet Boom"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1990년대 인터넷 붐"
+          }
+        }
+      }
+    },
+    "1995년부터 2000년 초까지 미국 나스닥 지수는 5배 넘게 올랐어요. 그 끝이 닷컴 버블 붕괴였어요. 오를 때는 끝이 보이지 않아요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From 1995 to early 2000 the Nasdaq rose more than fivefold. It ended in the dot-com crash. On the way up, nobody can see the top."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1995년부터 2000년 초까지 미국 나스닥 지수는 5배 넘게 올랐어요. 그 끝이 닷컴 버블 붕괴였어요. 오를 때는 끝이 보이지 않아요."
+          }
+        }
+      }
+    },
+    "1997년 아시아 외환위기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1997 Asian Financial Crisis"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1997년 아시아 외환위기"
+          }
+        }
+      }
+    },
+    "1997년 한국은 외환이 바닥나 IMF 구제금융을 받았어요. 코스피는 1년 사이 절반 넘게 떨어졌고 원·달러 환율은 한때 두 배 넘게 뛰었어요. 그 뒤 1년 만에 주가는 크게 되돌아왔어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In 1997 South Korea ran out of foreign reserves and took an IMF bailout. The KOSPI lost more than half its value in a year, and at one point a dollar cost over twice as many won. A year later stocks had recovered much of the fall."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1997년 한국은 외환이 바닥나 IMF 구제금융을 받았어요. 코스피는 1년 사이 절반 넘게 떨어졌고 원·달러 환율은 한때 두 배 넘게 뛰었어요. 그 뒤 1년 만에 주가는 크게 되돌아왔어요."
+          }
+        }
+      }
+    },
+    "1년": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 yr"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1년"
+          }
+        }
+      }
+    },
+    "1달": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 mo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1달"
+          }
+        }
+      }
+    },
+    "1달 건너뛰기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip 1 month"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1달 건너뛰기"
+          }
+        }
+      }
+    },
+    "1장 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ each"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1장 %@"
+          }
+        }
+      }
+    },
+    "1장 연 이자(세전)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yearly interest per bond (pre-tax)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1장 연 이자(세전)"
+          }
+        }
+      }
+    },
+    "1주 %@ · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 share %1$@ · %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1주 %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "1주 건너뛰기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip 1 week"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1주 건너뛰기"
+          }
+        }
+      }
+    },
+    "1주 연 배당(세전)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yearly dividend per share (pre-tax)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1주 연 배당(세전)"
+          }
+        }
+      }
+    },
+    "2000년 3월 정점을 찍은 미국 나스닥 지수는 2002년 10월까지 약 78% 떨어졌고, 고점을 되찾는 데 15년이 걸렸어요. 같은 기간 국채는 올랐어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After its peak in March 2000 the Nasdaq fell about 78% by October 2002 and needed 15 years to return to that high. Government bonds rose over the same period."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2000년 3월 정점을 찍은 미국 나스닥 지수는 2002년 10월까지 약 78% 떨어졌고, 고점을 되찾는 데 15년이 걸렸어요. 같은 기간 국채는 올랐어요."
+          }
+        }
+      }
+    },
+    "2000년 닷컴 버블 붕괴": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2000 Dot-com Crash"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2000년 닷컴 버블 붕괴"
+          }
+        }
+      }
+    },
+    "2008년 9월 미국 투자은행 리먼 브러더스가 파산했어요. S&P 500은 고점에서 약 57% 떨어졌다가 2013년에 전 고점을 넘었어요. 배당을 줄인 회사가 많았고, 국채와 달러는 올랐어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In September 2008 the US investment bank Lehman Brothers went bankrupt. The S&P 500 fell about 57% from its high and passed it again in 2013. Many companies cut dividends, while government bonds and the dollar rose."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2008년 9월 미국 투자은행 리먼 브러더스가 파산했어요. S&P 500은 고점에서 약 57% 떨어졌다가 2013년에 전 고점을 넘었어요. 배당을 줄인 회사가 많았고, 국채와 달러는 올랐어요."
+          }
+        }
+      }
+    },
+    "2008년 세계 금융위기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2008 Global Financial Crisis"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2008년 세계 금융위기"
+          }
+        }
+      }
+    },
+    "2011년 8월 신용평가사 S&P가 미국 국가신용등급을 AAA에서 AA+로 낮췄어요. 주가는 급락했지만, 정작 미국 국채는 안전 자산으로 몰린 돈 덕에 올랐고, 금값은 사상 최고를 썼어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In August 2011 the rating agency S&P lowered the US credit rating from AAA to AA+. Stocks dropped, yet US government bonds rose as money ran for safety, and gold hit a record high."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2011년 8월 신용평가사 S&P가 미국 국가신용등급을 AAA에서 AA+로 낮췄어요. 주가는 급락했지만, 정작 미국 국채는 안전 자산으로 몰린 돈 덕에 올랐고, 금값은 사상 최고를 썼어요."
+          }
+        }
+      }
+    },
+    "2011년 미국 신용등급 강등": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2011 US Credit Downgrade"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2011년 미국 신용등급 강등"
+          }
+        }
+      }
+    },
+    "2013년 5월 미국 연준 의장이 돈 풀기를 줄일 수 있다고 말하자 채권 금리가 뛰었어요. 채권과 리츠, 고배당주 가격이 떨어졌지만 주식 시장 전체는 그해 크게 올랐어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In May 2013 the head of the US Federal Reserve said it might slow its money printing, and bond yields jumped. Bonds, REITs and high-dividend stocks fell, but the stock market as a whole rose strongly that year."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2013년 5월 미국 연준 의장이 돈 풀기를 줄일 수 있다고 말하자 채권 금리가 뛰었어요. 채권과 리츠, 고배당주 가격이 떨어졌지만 주식 시장 전체는 그해 크게 올랐어요."
+          }
+        }
+      }
+    },
+    "2013년 긴축 발작": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2013 Taper Tantrum"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2013년 긴축 발작"
+          }
+        }
+      }
+    },
+    "2020~2021년 유동성 랠리": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2020 to 2021 Easy Money Rally"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2020~2021년 유동성 랠리"
+          }
+        }
+      }
+    },
+    "2020년 2~3월 코로나19로 S&P 500이 한 달 남짓 만에 약 34% 떨어졌어요. 그런데 그해 8월 전 고점을 되찾았어요. 역사상 가장 빠른 급락이자 가장 빠른 회복이었어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In February and March 2020 COVID-19 sent the S&P 500 down about 34% in little more than a month. By August it was back at its old high: one of the fastest crashes and fastest recoveries ever."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2020년 2~3월 코로나19로 S&P 500이 한 달 남짓 만에 약 34% 떨어졌어요. 그런데 그해 8월 전 고점을 되찾았어요. 역사상 가장 빠른 급락이자 가장 빠른 회복이었어요."
+          }
+        }
+      }
+    },
+    "2020년 코로나 팬데믹": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2020 COVID-19 Pandemic"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2020년 코로나 팬데믹"
+          }
+        }
+      }
+    },
+    "2022년 금리 급등": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2022 Rate Hikes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2022년 금리 급등"
+          }
+        }
+      }
+    },
+    "2022년 미국 연준은 기준금리를 한 해에 4.25%포인트 올렸어요. 주식과 채권이 함께 떨어진 드문 해였고, 나스닥 지수는 약 33% 내렸어요. 비트코인은 60% 넘게 떨어졌고 달러는 강해졌어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In 2022 the US Federal Reserve raised rates by 4.25 percentage points in one year. Stocks and bonds fell together, which is rare, and the Nasdaq lost about 33%. Bitcoin dropped more than 60% and the dollar grew stronger."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2022년 미국 연준은 기준금리를 한 해에 4.25%포인트 올렸어요. 주식과 채권이 함께 떨어진 드문 해였고, 나스닥 지수는 약 33% 내렸어요. 비트코인은 60% 넘게 떨어졌고 달러는 강해졌어요."
+          }
+        }
+      }
+    },
+    "2023년 AI 붐": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2023 AI Boom"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2023년 AI 붐"
+          }
+        }
+      }
+    },
+    "2023년 생성형 AI 열풍으로 미국 나스닥 지수가 한 해에 약 43% 올랐어요. 오른 몫의 대부분은 몇 안 되는 큰 기술 회사에서 나왔어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In 2023 excitement over generative AI lifted the Nasdaq about 43% in a year. Most of the gain came from a handful of big tech companies."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2023년 생성형 AI 열풍으로 미국 나스닥 지수가 한 해에 약 43% 올랐어요. 오른 몫의 대부분은 몇 안 되는 큰 기술 회사에서 나왔어요."
+          }
+        }
+      }
+    },
+    "20일 평균": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20-day avg"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20일 평균"
+          }
+        }
+      }
+    },
+    "300만 콩": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3M beans"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "300만 콩"
+          }
+        }
+      }
+    },
+    "3달": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 mo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3달"
+          }
+        }
+      }
+    },
+    "5,000만 콩": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50M beans"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5,000만 콩"
+          }
+        }
+      }
+    },
+    "5일 평균": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5-day avg"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5일 평균"
+          }
+        }
+      }
+    },
+    "··· 평균 매수가": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "··· Your avg cost"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "··· 평균 매수가"
+          }
+        }
+      }
+    },
+    "⏸ 멈춤": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⏸ Pause"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⏸ 멈춤"
+          }
+        }
+      }
+    },
+    "▶︎ 흐르기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "▶︎ Play"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "▶︎ 흐르기"
+          }
+        }
+      }
+    },
+    "✅ 이룬 꿈이에요. %@ 만에 닿았어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✅ Dream come true. You got there in %@."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✅ 이룬 꿈이에요. %@ 만에 닿았어요."
+          }
+        }
+      }
+    },
+    "➕ 더 들이기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "➕ Get more"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "➕ 더 들이기"
+          }
+        }
+      }
+    },
+    "➕ 들이기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "➕ Buy"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "➕ 들이기"
+          }
+        }
+      }
+    },
+    "⭐️ 꿈 목록에 넣고 좇기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⭐️ Add and chase this dream"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⭐️ 꿈 목록에 넣고 좇기"
+          }
+        }
+      }
+    },
+    "가끔 실제로 있었던 일이 일어나요. 1997년 외환위기, 2008년 금융위기, 2020년 팬데믹 같은 하락도, 인터넷 붐 같은 상승도 있어요. 언제 무엇이 올지는 알 수 없지만, 누가 얼마나 떨어지고 회복에 얼마나 걸리는지는 그때를 닮았어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now and then something that really happened happens here: crashes like 1997, 2008 or the 2020 pandemic, and booms like the early internet. You never know what comes next, but who falls, how far, and how long recovery takes all follow the real event."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가끔 실제로 있었던 일이 일어나요. 1997년 외환위기, 2008년 금융위기, 2020년 팬데믹 같은 하락도, 인터넷 붐 같은 상승도 있어요. 언제 무엇이 올지는 알 수 없지만, 누가 얼마나 떨어지고 회복에 얼마나 걸리는지는 그때를 닮았어요."
+          }
+        }
+      }
+    },
+    "가장 안전하다던 나라의 신용등급이 내려갔어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The country everyone called the safest has lost its top credit rating"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가장 안전하다던 나라의 신용등급이 내려갔어요"
+          }
+        }
+      }
+    },
+    "거래 뒤 우물": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well after trade"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "거래 뒤 우물"
+          }
+        }
+      }
+    },
+    "건초 더미": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haystack"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건초 더미"
+          }
+        }
+      }
+    },
+    "건초 솔": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay Sol"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건초 솔"
+          }
+        }
+      }
+    },
+    "곧 닿아요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost there"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "곧 닿아요"
+          }
+        }
+      }
+    },
+    "규칙과 설정": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rules & Settings"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "규칙과 설정"
+          }
+        }
+      }
+    },
+    "금": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gold"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "금"
+          }
+        }
+      }
+    },
+    "금리가 내리고 돈이 풀려요. 시장 전체가 빠르게 올라요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rates are falling and money is flowing. The whole market climbs fast"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "금리가 내리고 돈이 풀려요. 시장 전체가 빠르게 올라요"
+          }
+        }
+      }
+    },
+    "기름값이 치솟아요. 물가가 뛰고 시장이 오래 흔들릴 거예요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oil prices are soaring. Prices will jump and the market may shake for a long time"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기름값이 치솟아요. 물가가 뛰고 시장이 오래 흔들릴 거예요"
+          }
+        }
+      }
+    },
+    "기술주 거품이 터졌어요. 성장주가 특히 크게 떨어져요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tech bubble has burst. Growth stocks fall hardest"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기술주 거품이 터졌어요. 성장주가 특히 크게 떨어져요"
+          }
+        }
+      }
+    },
+    "꼬꼬회사채": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cluck Corporate Bond"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꼬꼬회사채"
+          }
+        }
+      }
+    },
+    "꽥꽥배당": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quack Dividend"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꽥꽥배당"
+          }
+        }
+      }
+    },
+    "꿀은 썩지 않아요. 알은 없지만 오래 둬도 가치가 남고, 폭풍이 오면 오히려 귀해져요. 값이 오르면 꿀 상자가 한 층씩 쌓여요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Honey never spoils. No eggs, but it keeps its worth for years and grows precious in a storm. As the price rises, honey boxes stack up."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꿀은 썩지 않아요. 알은 없지만 오래 둬도 가치가 남고, 폭풍이 오면 오히려 귀해져요. 값이 오르면 꿀 상자가 한 층씩 쌓여요."
+          }
+        }
+      }
+    },
+    "꿈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dream"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꿈"
+          }
+        }
+      }
+    },
+    "꿈 (목표)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dreams (goals)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꿈 (목표)"
+          }
+        }
+      }
+    },
+    "꿈 목록": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dream List"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꿈 목록"
+          }
+        }
+      }
+    },
+    "꿈마다 필요한 자산이 있어요. 목장 가치가 거기에 닿는 데 걸린 시간이 기록이에요. 가장 짧은 시간에 닿는 게 목표예요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each dream needs a certain amount of assets. Your record is how long the farm takes to be worth that much. Get there as fast as you can."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꿈마다 필요한 자산이 있어요. 목장 가치가 거기에 닿는 데 걸린 시간이 기록이에요. 가장 짧은 시간에 닿는 게 목표예요."
+          }
+        }
+      }
+    },
+    "꿈마다 필요한 자산이 있어요. 목장 가치가 거기에 닿는 데 걸린 시간이 기록이에요. 가장 짧은 시간에 닿아 보세요. 집에서 다른 꿈으로 바꾸거나 내 꿈을 직접 적을 수 있어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each dream needs a certain amount of assets. Your record is how long the farm takes to be worth that much. Go for the shortest time. At home you can switch dreams or write your own."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꿈마다 필요한 자산이 있어요. 목장 가치가 거기에 닿는 데 걸린 시간이 기록이에요. 가장 짧은 시간에 닿아 보세요. 집에서 다른 꿈으로 바꾸거나 내 꿈을 직접 적을 수 있어요."
+          }
+        }
+      }
+    },
+    "끔": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "끔"
+          }
+        }
+      }
+    },
+    "끝내기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End it"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "끝내기"
+          }
+        }
+      }
+    },
+    "끝낸 시즌은 기록으로 남고, 새 시드와 적립금으로 다시 시작해요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A finished season stays in your records, and you start again with new seed money and a new budget."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "끝낸 시즌은 기록으로 남고, 새 시드와 적립금으로 다시 시작해요."
+          }
+        }
+      }
+    },
+    "나라에 외환이 바닥났어요. 회사들이 쓰러지고 시장이 급락해요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The country has run out of foreign money. Companies fail and the market plunges"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나라에 외환이 바닥났어요. 회사들이 쓰러지고 시장이 급락해요"
+          }
+        }
+      }
+    },
+    "나무": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tree"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나무"
+          }
+        }
+      }
+    },
+    "날이 좋을 땐 그냥 쌓여 있지만, 폭풍(위기)이 오면 모두가 찾아서 값이 올라요. 환율이 오르면 더미가 높아져요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In good times it just piles up, but when a storm comes everyone wants it and the price climbs. The stack grows taller as the exchange rate rises."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날이 좋을 땐 그냥 쌓여 있지만, 폭풍(위기)이 오면 모두가 찾아서 값이 올라요. 환율이 오르면 더미가 높아져요."
+          }
+        }
+      }
+    },
+    "남겨서 우물에 넣은 돈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left over and put in the well"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "남겨서 우물에 넣은 돈"
+          }
+        }
+      }
+    },
+    "내 꿈 적기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write your own dream"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 꿈 적기"
+          }
+        }
+      }
+    },
+    "내 우리": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your pen"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 우리"
+          }
+        }
+      }
+    },
+    "내림": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Down"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내림"
+          }
+        }
+      }
+    },
+    "넣은 돈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Money put in"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "넣은 돈"
+          }
+        }
+      }
+    },
+    "넣은 돈 (시드 + 남긴 품삯)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Money put in (seed + saved wages)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "넣은 돈 (시드 + 남긴 품삯)"
+          }
+        }
+      }
+    },
+    "노랑꿀 금": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden Honey"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "노랑꿀 금"
+          }
+        }
+      }
+    },
+    "누르면 꿈 목록을 열어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the dream list"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "누르면 꿈 목록을 열어요"
+          }
+        }
+      }
+    },
+    "누르면 닫혀요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closes this message"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "누르면 닫혀요"
+          }
+        }
+      }
+    },
+    "누르면 실제로 있었던 일을 보여줘요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows what really happened"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "누르면 실제로 있었던 일을 보여줘요"
+          }
+        }
+      }
+    },
+    "다음 알까지": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next eggs in"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 알까지"
+          }
+        }
+      }
+    },
+    "닫기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
+          }
+        }
+      }
+    },
+    "달마다 품삯이 들어오고 운영비와 생활비가 나가요. 남으면 우물에 쌓이고, 모자라면 우물에서 빠져요. 우물이 마르면 알부터 쓰고, 그래도 모자라면 가장 큰 자산을 그날 시세로 급하게 팔아요. 알이 지출을 다 덮는 날이 목표예요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each month wages come in, then farm costs and living costs go out. What is left goes into the well, and any gap comes out of it. If the well runs dry, eggs go first, then your biggest holding is sold in a hurry at that day's price. The goal is the day your eggs pay for everything."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "달마다 품삯이 들어오고 운영비와 생활비가 나가요. 남으면 우물에 쌓이고, 모자라면 우물에서 빠져요. 우물이 마르면 알부터 쓰고, 그래도 모자라면 가장 큰 자산을 그날 시세로 급하게 팔아요. 알이 지출을 다 덮는 날이 목표예요."
+          }
+        }
+      }
+    },
+    "닭": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hen"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닭"
+          }
+        }
+      }
+    },
+    "닿을 수 없어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Out of reach"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닿을 수 없어요"
+          }
+        }
+      }
+    },
+    "도달": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "도달"
+          }
+        }
+      }
+    },
+    "도달한 꿈은 집에서 우물의 돈으로 이룰 수 있어요. 쓴 돈은 목장에서 나가요. 못 이룬 꿈의 값은 해마다 물가만큼 올라요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once you reach a dream, pay for it at home with money from the well. That money leaves the farm. Dreams you have not reached cost a little more every year."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "도달한 꿈은 집에서 우물의 돈으로 이룰 수 있어요. 쓴 돈은 목장에서 나가요. 못 이룬 꿈의 값은 해마다 물가만큼 올라요."
+          }
+        }
+      }
+    },
+    "돈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Money"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "돈"
+          }
+        }
+      }
+    },
+    "돈 풀기를 줄인다는 말에 금리가 뛰어요. 채권과 리츠가 흔들려요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk of slowing the money printing sends rates up. Bonds and REITs wobble"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "돈 풀기를 줄인다는 말에 금리가 뛰어요. 채권과 리츠가 흔들려요"
+          }
+        }
+      }
+    },
+    "동물과 자산": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animals and assets"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동물과 자산"
+          }
+        }
+      }
+    },
+    "든든국채": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sturdy Treasury"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "든든국채"
+          }
+        }
+      }
+    },
+    "들이기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "들이기"
+          }
+        }
+      }
+    },
+    "막대 차트, 최고 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bar chart, highest %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "막대 차트, 최고 %@"
+          }
+        }
+      }
+    },
+    "만기 %lld개월": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matures in %lld mo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "만기 %lld개월"
+          }
+        }
+      }
+    },
+    "만기까지": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matures in"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "만기까지"
+          }
+        }
+      }
+    },
+    "만기에 돌려받는 돈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid back at maturity"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "만기에 돌려받는 돈"
+          }
+        }
+      }
+    },
+    "매달 남는 돈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left over each month"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매달 남는 돈"
+          }
+        }
+      }
+    },
+    "매달 말 품삯이 들어오고 운영비와 생활비가 나가요. 남은 돈이 우물(현금)에 쌓여요. 생활비는 달마다 조금씩 달라지고, 해마다 품삯은 3%, 물가는 2.5% 올라요. 우물이 마르면 알과 자산을 급하게 팔아야 해요. 집에서 언제든 바꿀 수 있어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wages arrive at the end of each month, then farm costs and living costs go out. What is left stays in the well as cash. Living costs vary a little each month. Every year wages rise 3% and prices 2.5%. If the well runs dry, eggs and assets are sold in a hurry. You can change this at home any time."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매달 말 품삯이 들어오고 운영비와 생활비가 나가요. 남은 돈이 우물(현금)에 쌓여요. 생활비는 달마다 조금씩 달라지고, 해마다 품삯은 3%, 물가는 2.5% 올라요. 우물이 마르면 알과 자산을 급하게 팔아야 해요. 집에서 언제든 바꿀 수 있어요."
+          }
+        }
+      }
+    },
+    "매달 살림": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly budget"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매달 살림"
+          }
+        }
+      }
+    },
+    "몇 주 들일까요?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many shares?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "몇 주 들일까요?"
+          }
+        }
+      }
+    },
+    "몇 주 팔까요?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many to sell?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "몇 주 팔까요?"
+          }
+        }
+      }
+    },
+    "목장 가치 (달마다)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farm value by month"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목장 가치 (달마다)"
+          }
+        }
+      }
+    },
+    "목장 가치 10억 콩": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farm worth 1B beans"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목장 가치 10억 콩"
+          }
+        }
+      }
+    },
+    "목장 가치 1억 콩": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farm worth 100M beans"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목장 가치 1억 콩"
+          }
+        }
+      }
+    },
+    "목장 시작": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Your Farm"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목장 시작"
+          }
+        }
+      }
+    },
+    "목장 운영비 (고정 지출)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farm costs (fixed)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목장 운영비 (고정 지출)"
+          }
+        }
+      }
+    },
+    "목장 일지": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farm diary"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목장 일지"
+          }
+        }
+      }
+    },
+    "목장 트럭": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A farm truck"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목장 트럭"
+          }
+        }
+      }
+    },
+    "목표 %@, %@ 도달": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal %1$@, %2$@ reached"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표 %1$@, %2$@ 도달"
+          }
+        }
+      }
+    },
+    "무음 모드에서는 소리가 나지 않고, 다른 앱에서 듣던 음악과 함께 들려요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sounds stay off in Silent Mode and play along with music from other apps."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무음 모드에서는 소리가 나지 않고, 다른 앱에서 듣던 음악과 함께 들려요."
+          }
+        }
+      }
+    },
+    "물가를 잡으려고 금리를 빠르게 올려요. 주식과 채권이 함께 내려요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rates rise fast to tame prices. Stocks and bonds fall together"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "물가를 잡으려고 금리를 빠르게 올려요. 주식과 채권이 함께 내려요"
+          }
+        }
+      }
+    },
+    "밀밭": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wheat field"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밀밭"
+          }
+        }
+      }
+    },
+    "바다 건너 여행": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A trip across the sea"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "바다 건너 여행"
+          }
+        }
+      }
+    },
+    "반짝버섯 코인": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparkle Mushroom Coin"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "반짝버섯 코인"
+          }
+        }
+      }
+    },
+    "받는 돈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You receive"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "받는 돈"
+          }
+        }
+      }
+    },
+    "받은 알 (세후 배당)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eggs received (after tax)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "받은 알 (세후 배당)"
+          }
+        }
+      }
+    },
+    "배경 음악": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "배경 음악"
+          }
+        }
+      }
+    },
+    "배당": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividend"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "배당"
+          }
+        }
+      }
+    },
+    "배당 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividend %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "배당 %@"
+          }
+        }
+      }
+    },
+    "배당률": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividend yield"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "배당률"
+          }
+        }
+      }
+    },
+    "배당목장은": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is Dividend Farm?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "배당목장은"
+          }
+        }
+      }
+    },
+    "배당이 들어오면 알을 낳아요. 알 10개(= 1주 살 돈)가 모이면 그 배당금으로 1주를 더 사서 무리가 커져요. 배당은 회사 사정에 따라 늘거나 줄 수 있어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It lays eggs when dividends come in. Ten eggs, the price of one share, buy one more share and the flock grows. Dividends can rise or fall with the company."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "배당이 들어오면 알을 낳아요. 알 10개(= 1주 살 돈)가 모이면 그 배당금으로 1주를 더 사서 무리가 커져요. 배당은 회사 사정에 따라 늘거나 줄 수 있어요."
+          }
+        }
+      }
+    },
+    "배당주 · ETF": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividend stocks · ETFs"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "배당주 · ETF"
+          }
+        }
+      }
+    },
+    "버섯": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mushroom"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "버섯"
+          }
+        }
+      }
+    },
+    "버킷리스트": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bucket list"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "버킷리스트"
+          }
+        }
+      }
+    },
+    "번 돈 (품삯)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earned (wages)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "번 돈 (품삯)"
+          }
+        }
+      }
+    },
+    "벌통": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beehive"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "벌통"
+          }
+        }
+      }
+    },
+    "보유": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holding"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보유"
+          }
+        }
+      }
+    },
+    "보유 %@주": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You hold %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보유 %@주"
+          }
+        }
+      }
+    },
+    "보통": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보통"
+          }
+        }
+      }
+    },
+    "부풀었던 거품이 꺼져요. 이번에는 회복이 아주 더딜 수 있어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bubble is deflating. This time recovery could be very slow"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "부풀었던 거품이 꺼져요. 이번에는 회복이 아주 더딜 수 있어요"
+          }
+        }
+      }
+    },
+    "부화 (재투자)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatched (reinvested)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "부화 (재투자)"
+          }
+        }
+      }
+    },
+    "부화(재투자)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatching (reinvesting)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "부화(재투자)"
+          }
+        }
+      }
+    },
+    "부화시키기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatch"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "부화시키기"
+          }
+        }
+      }
+    },
+    "빈 밭": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty field"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빈 밭"
+          }
+        }
+      }
+    },
+    "빈 밭 · 시장에서 들이기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty field · Buy at the market"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빈 밭 · 시장에서 들이기"
+          }
+        }
+      }
+    },
+    "빨강은 오름, 파랑은 내림이에요. 캔들 하나가 하루예요. 주황 선은 최근 평균 가격, 점선은 내 평균 매수가예요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red is up, blue is down. One candle is one day. The orange line is the recent average, and the dotted line is your average cost."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빨강은 오름, 파랑은 내림이에요. 캔들 하나가 하루예요. 주황 선은 최근 평균 가격, 점선은 내 평균 매수가예요."
+          }
+        }
+      }
+    },
+    "사건이 시작되면 시간이 멈추고 실제로 어떤 일이었는지 알려 줘요. 진행 중에는 날짜 아래 📚 표시를 누르면 다시 볼 수 있어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When an event begins, time stops and you learn what really happened. While it lasts, tap 📚 under the date to read it again."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사건이 시작되면 시간이 멈추고 실제로 어떤 일이었는지 알려 줘요. 진행 중에는 날짜 아래 📚 표시를 누르면 다시 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "살림 (매달)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget (monthly)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "살림 (매달)"
+          }
+        }
+      }
+    },
+    "새 기술 열풍이 불어요. 몇몇 성장주가 시장을 끌고 가요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new technology craze begins. A few growth stocks pull the market up"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 기술 열풍이 불어요. 몇몇 성장주가 시장을 끌고 가요"
+          }
+        }
+      }
+    },
+    "새 기술에 대한 기대로 성장주가 달아올라요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hopes for new technology heat up growth stocks"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 기술에 대한 기대로 성장주가 달아올라요"
+          }
+        }
+      }
+    },
+    "새싹바이오": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seedling Bio"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새싹바이오"
+          }
+        }
+      }
+    },
+    "생활비 (지출)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Living costs"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "생활비 (지출)"
+          }
+        }
+      }
+    },
+    "성장주": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Growth stocks"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "성장주"
+          }
+        }
+      }
+    },
+    "성적표": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report Card"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "성적표"
+          }
+        }
+      }
+    },
+    "성적표 게시판": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report board"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "성적표 게시판"
+          }
+        }
+      }
+    },
+    "소리": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "소리"
+          }
+        }
+      }
+    },
+    "소식": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "News"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "소식"
+          }
+        }
+      }
+    },
+    "손실": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loss"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "손실"
+          }
+        }
+      }
+    },
+    "솔 · 외국 돈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol · foreign money"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "솔 · 외국 돈"
+          }
+        }
+      }
+    },
+    "수량": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수량"
+          }
+        }
+      }
+    },
+    "수익": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profit"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수익"
+          }
+        }
+      }
+    },
+    "시간 멈춤": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause time"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시간 멈춤"
+          }
+        }
+      }
+    },
+    "시간 흐르게 하기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let time run"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시간 흐르게 하기"
+          }
+        }
+      }
+    },
+    "시간은 멈춰 있어요. ▶︎ 흐르기를 누르면 하루씩 지나가고, +1주 · +1달은 한 번에 건너뛰어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time is standing still. Tap ▶︎ Play to let the days go by. +1 wk and +1 mo skip ahead."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시간은 멈춰 있어요. ▶︎ 흐르기를 누르면 하루씩 지나가고, +1주 · +1달은 한 번에 건너뛰어요."
+          }
+        }
+      }
+    },
+    "시간은 저절로 흐르지 않아요. 날짜 옆 ▶︎ 흐르기를 누르면 하루씩 지나가고, ⏸ 멈춤을 누르면 멈춰요. +1주와 +1달은 그만큼 한 번에 건너뛰어요. 한 달은 거래일 21일이에요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time does not move by itself. Tap ▶︎ Play next to the date and the days go by. Tap ⏸ Pause to stop. +1 wk and +1 mo skip ahead. A month has 21 trading days."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시간은 저절로 흐르지 않아요. 날짜 옆 ▶︎ 흐르기를 누르면 하루씩 지나가고, ⏸ 멈춤을 누르면 멈춰요. +1주와 +1달은 그만큼 한 번에 건너뛰어요. 한 달은 거래일 21일이에요."
+          }
+        }
+      }
+    },
+    "시드": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seed money"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시드"
+          }
+        }
+      }
+    },
+    "시세와 사건": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prices and events"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시세와 사건"
+          }
+        }
+      }
+    },
+    "시세판 읽기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the board"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시세판 읽기"
+          }
+        }
+      }
+    },
+    "시작": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작"
+          }
+        }
+      }
+    },
+    "시작 금액": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You start with"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작 금액"
+          }
+        }
+      }
+    },
+    "시장": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Market"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시장"
+          }
+        }
+      }
+    },
+    "시장 · 시세판": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Market · Quotes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시장 · 시세판"
+          }
+        }
+      }
+    },
+    "시장 시세판": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Market Quotes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시장 시세판"
+          }
+        }
+      }
+    },
+    "시장이 하루아침에 무너졌어요. 이유도 분명하지 않아요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The market collapsed overnight. No one is quite sure why"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시장이 하루아침에 무너졌어요. 이유도 분명하지 않아요"
+          }
+        }
+      }
+    },
+    "시즌": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Season"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시즌"
+          }
+        }
+      }
+    },
+    "실제 돈과 실제 종목은 하나도 없어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no real money and no real stock in it."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실제 돈과 실제 종목은 하나도 없어요."
+          }
+        }
+      }
+    },
+    "쑥쑥테크": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprout Tech"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쑥쑥테크"
+          }
+        }
+      }
+    },
+    "쓴 돈 (운영비 + 생활비)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spent (farm + living)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쓴 돈 (운영비 + 생활비)"
+          }
+        }
+      }
+    },
+    "아무것도 낳지 않지만, 급할 때 목장을 지켜줘요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It lays nothing, but it keeps the farm safe in an emergency."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아무것도 낳지 않지만, 급할 때 목장을 지켜줘요."
+          }
+        }
+      }
+    },
+    "아직 알을 낳는 동물이 없어요. 오리(배당)나 닭(채권)을 들여 보세요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No animals that lay eggs yet. Try ducks (dividends) or hens (bonds)."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 알을 낳는 동물이 없어요. 오리(배당)나 닭(채권)을 들여 보세요."
+          }
+        }
+      }
+    },
+    "알 ≥ 지출": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eggs ≥ costs"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알 ≥ 지출"
+          }
+        }
+      }
+    },
+    "알 바구니": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egg basket"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알 바구니"
+          }
+        }
+      }
+    },
+    "알(받은 배당)로 같은 동물을 다시 사는 게 부화예요. 무리가 커지면 다음 알도 많아져요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatching means using eggs, the dividends you received, to buy more of the same animal. A bigger flock lays more eggs."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알(받은 배당)로 같은 동물을 다시 사는 게 부화예요. 무리가 커지면 다음 알도 많아져요."
+          }
+        }
+      }
+    },
+    "알로 목장 운영비 내기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eggs pay the farm costs"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알로 목장 운영비 내기"
+          }
+        }
+      }
+    },
+    "알만으로 살기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live on eggs alone"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알만으로 살기"
+          }
+        }
+      }
+    },
+    "알만으로 한 해 지출을 모두 덮었어요. 일하지 않아도 목장이 굴러가는 상태, 이게 이 게임의 목표예요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your eggs paid for the whole year. A farm that runs without your wages is the goal of this game."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알만으로 한 해 지출을 모두 덮었어요. 일하지 않아도 목장이 굴러가는 상태, 이게 이 게임의 목표예요."
+          }
+        }
+      }
+    },
+    "알은 지금 가진 동물이 한 해 동안 낳을 세후 알로 계산해요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eggs are what the animals you hold now would lay in a year, after tax."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알은 지금 가진 동물이 한 해 동안 낳을 세후 알로 계산해요."
+          }
+        }
+      }
+    },
+    "알을 낳지 않고 키만 자라요. 오른 만큼 나무가 커지고 열매가 맺히지만, 열매는 팔 때만 딸 수 있어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It lays no eggs, it only grows. The more the price rises, the bigger the tree and its fruit, but you can pick the fruit only by selling."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알을 낳지 않고 키만 자라요. 오른 만큼 나무가 커지고 열매가 맺히지만, 열매는 팔 때만 딸 수 있어요."
+          }
+        }
+      }
+    },
+    "알을 받기만 하고 부화시키지 않았어요. 부화(재투자)하면 다음 해 알이 더 많아져요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You collected eggs but never hatched them. Hatching (reinvesting) means more eggs next year."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알을 받기만 하고 부화시키지 않았어요. 부화(재투자)하면 다음 해 알이 더 많아져요."
+          }
+        }
+      }
+    },
+    "알을 부화시켜 무리를 키웠어요. 이게 복리예요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You hatched eggs and grew the flock. That is compounding."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알을 부화시켜 무리를 키웠어요. 이게 복리예요."
+          }
+        }
+      }
+    },
+    "알이 지출을 덮은 정도": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Costs covered by eggs"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알이 지출을 덮은 정도"
+          }
+        }
+      }
+    },
+    "암호화폐": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crypto"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "암호화폐"
+          }
+        }
+      }
+    },
+    "양치기 개 들이기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sheepdog"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "양치기 개 들이기"
+          }
+        }
+      }
+    },
+    "어떻게 하나요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How it works"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어떻게 하나요"
+          }
+        }
+      }
+    },
+    "어제보다 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ since yesterday"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어제보다 %@"
+          }
+        }
+      }
+    },
+    "언덕 위 새 집": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new house on the hill"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "언덕 위 새 집"
+          }
+        }
+      }
+    },
+    "없음 (값만 자라요)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None (only the price grows)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없음 (값만 자라요)"
+          }
+        }
+      }
+    },
+    "예: 작은 카페 열기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Open a small café"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예: 작은 카페 열기"
+          }
+        }
+      }
+    },
+    "오늘": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘"
+          }
+        }
+      }
+    },
+    "오름": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오름"
+          }
+        }
+      }
+    },
+    "오리": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duck"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오리"
+          }
+        }
+      }
+    },
+    "오리리츠": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duck REIT"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오리리츠"
+          }
+        }
+      }
+    },
+    "오리모아 ETF": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duckmore ETF"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오리모아 ETF"
+          }
+        }
+      }
+    },
+    "우물": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우물"
+          }
+        }
+      }
+    },
+    "우물 (현금)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well (cash)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우물 (현금)"
+          }
+        }
+      }
+    },
+    "우물 · 현금 %@\n알 바구니 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well · Cash %1$@\nEgg basket %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우물 · 현금 %1$@\n알 바구니 %2$@"
+          }
+        }
+      }
+    },
+    "우물(현금)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well (cash)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우물(현금)"
+          }
+        }
+      }
+    },
+    "우물에서 %@이 나가요. 쓴 돈은 돌아오지 않고, 그만큼 목장이 작아져요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ will leave the well. The money does not come back, and the farm gets that much smaller."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우물에서 %@이 나가요. 쓴 돈은 돌아오지 않고, 그만큼 목장이 작아져요."
+          }
+        }
+      }
+    },
+    "원유나 곡물 같은 원자재예요. 날씨에 따라 풍년과 흉년이 갈리듯 크게 출렁이고, 물가가 뛸 때 값이 올라요. 알은 없어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raw materials such as oil and grain. They swing like good and bad harvests and climb when prices jump. No eggs."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원유나 곡물 같은 원자재예요. 날씨에 따라 풍년과 흉년이 갈리듯 크게 출렁이고, 물가가 뛸 때 값이 올라요. 알은 없어요."
+          }
+        }
+      }
+    },
+    "원자재": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commodities"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원자재"
+          }
+        }
+      }
+    },
+    "이 세계에 있는 자산은 여기 있는 게 전부예요. 환율은 건초 솔(SOL)의 값이에요: 1솔 = %@. 모두 지어낸 것이고 실제 회사나 상품과 관계없어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These are all the assets in this world. The exchange rate is the price of Hay Sol (SOL): 1 sol = %@. Everything is made up and has nothing to do with real companies or products."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 세계에 있는 자산은 여기 있는 게 전부예요. 환율은 건초 솔(SOL)의 값이에요: 1솔 = %@. 모두 지어낸 것이고 실제 회사나 상품과 관계없어요."
+          }
+        }
+      }
+    },
+    "이 세계의 돈은 콩이에요. 바다 건너 돈은 솔이고, 1솔이 몇 콩인지(환율)는 시세처럼 매일 움직여요. 지금은 1솔 = %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Money here is called beans. Money from across the sea is called sol, and how many beans one sol costs changes every day like any price. Right now 1 sol = %@."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 세계의 돈은 콩이에요. 바다 건너 돈은 솔이고, 1솔이 몇 콩인지(환율)는 시세처럼 매일 움직여요. 지금은 1솔 = %@."
+          }
+        }
+      }
+    },
+    "이 우리의 알 먼저 쓰기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use this pen's eggs first"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 우리의 알 먼저 쓰기"
+          }
+        }
+      }
+    },
+    "이루고 싶은 것": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Things to achieve"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이루고 싶은 것"
+          }
+        }
+      }
+    },
+    "이루고 싶은 것과 거기에 필요한 돈을 직접 정해요. 다음 시즌에도 남아요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You decide what you want and how much it takes. It stays for the next season too."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이루고 싶은 것과 거기에 필요한 돈을 직접 정해요. 다음 시즌에도 남아요."
+          }
+        }
+      }
+    },
+    "이루기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do it"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이루기"
+          }
+        }
+      }
+    },
+    "이루려면 우물에 %@이 더 있어야 해요. 자산을 팔아 우물을 채우면 돼요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You need %@ more in the well. Sell some assets to fill it."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이루려면 우물에 %@이 더 있어야 해요. 자산을 팔아 우물을 채우면 돼요."
+          }
+        }
+      }
+    },
+    "이미 닿아 있어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already there"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 닿아 있어요"
+          }
+        }
+      }
+    },
+    "이번 시즌 흐른 시간": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time this season"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이번 시즌 흐른 시간"
+          }
+        }
+      }
+    },
+    "이번 시즌을 끝낼까요?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End this season?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이번 시즌을 끝낼까요?"
+          }
+        }
+      }
+    },
+    "이번 시즌의 꿈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dream for this season"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이번 시즌의 꿈"
+          }
+        }
+      }
+    },
+    "이익": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gain"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이익"
+          }
+        }
+      }
+    },
+    "일 년 쉬어 가기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A year off"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일 년 쉬어 가기"
+          }
+        }
+      }
+    },
+    "일본 닛케이 지수는 1989년 말 38,915로 정점을 찍은 뒤 무너졌고, 그 기록을 다시 넘은 건 34년 뒤인 2024년이었어요. 모든 하락이 금방 회복되지는 않아요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japan's Nikkei peaked at 38,915 at the end of 1989 and then collapsed. It did not pass that mark again until 2024, 34 years later. Not every fall is followed by a quick recovery."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일본 닛케이 지수는 1989년 말 38,915로 정점을 찍은 뒤 무너졌고, 그 기록을 다시 넘은 건 34년 뒤인 2024년이었어요. 모든 하락이 금방 회복되지는 않아요."
+          }
+        }
+      }
+    },
+    "잔잔": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calm"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잔잔"
+          }
+        }
+      }
+    },
+    "적립한 돈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Money added"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "적립한 돈"
+          }
+        }
+      }
+    },
+    "전염병으로 세상이 멈췄어요. 시장이 한 달 만에 급락해요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pandemic has stopped the world. The market plunges within a month"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전염병으로 세상이 멈췄어요. 시장이 한 달 만에 급락해요"
+          }
+        }
+      }
+    },
+    "전체": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체"
+          }
+        }
+      }
+    },
+    "정보": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정보"
+          }
+        }
+      }
+    },
+    "정해진 이자를 꼬박꼬박 알로 낳아요. 만기가 되면 닭이 은퇴하고 원금이 우물로 돌아와요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It lays steady interest as eggs. When the bond matures, the hen retires and your money returns to the well."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정해진 이자를 꼬박꼬박 알로 낳아요. 만기가 되면 닭이 은퇴하고 원금이 우물로 돌아와요."
+          }
+        }
+      }
+    },
+    "종목은 모두 지어낸 것이고, 시세는 매일 난수로 만들어져요. 종목마다 평균 성장과 출렁임 크기가 달라요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every stock is made up, and prices are drawn at random each day. Each one has its own average growth and swing."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종목은 모두 지어낸 것이고, 시세는 매일 난수로 만들어져요. 종목마다 평균 성장과 출렁임 크기가 달라요."
+          }
+        }
+      }
+    },
+    "지금": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금"
+          }
+        }
+      }
+    },
+    "지금 목장 가치": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farm value now"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 목장 가치"
+          }
+        }
+      }
+    },
+    "지금 성적이 지난 시즌 기록으로 남고, 시드를 다시 골라 새 시즌을 시작해요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your result joins your past seasons, and you pick new seed money to start again."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 성적이 지난 시즌 기록으로 남고, 시드를 다시 골라 새 시즌을 시작해요."
+          }
+        }
+      }
+    },
+    "지금 시즌": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current season"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 시즌"
+          }
+        }
+      }
+    },
+    "지금까지 받은 알": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eggs received so far"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금까지 받은 알"
+          }
+        }
+      }
+    },
+    "지금은 폭풍이에요. 폭풍 때 팔면 떨어진 값이 손실로 굳어요. 성적표에 ‘폭풍 때 판 횟수’로 남아요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is storming. Selling now turns the drop into a real loss, and your report card will count it under “Sold in a storm”."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금은 폭풍이에요. 폭풍 때 팔면 떨어진 값이 손실로 굳어요. 성적표에 ‘폭풍 때 판 횟수’로 남아요."
+          }
+        }
+      }
+    },
+    "지급": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pays"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지급"
+          }
+        }
+      }
+    },
+    "지난 시즌": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past seasons"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지난 시즌"
+          }
+        }
+      }
+    },
+    "지우기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지우기"
+          }
+        }
+      }
+    },
+    "직접 입력": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "직접 입력"
+          }
+        }
+      }
+    },
+    "집": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "집"
+          }
+        }
+      }
+    },
+    "집 · 꿈과 규칙": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home · Dreams & Rules"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "집 · 꿈과 규칙"
+          }
+        }
+      }
+    },
+    "차트, 최저 %@, 최고 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chart, lowest %1$@, highest %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "차트, 최저 %1$@, 최고 %2$@"
+          }
+        }
+      }
+    },
+    "채권 · 이자": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bonds · Interest"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "채권 · 이자"
+          }
+        }
+      }
+    },
+    "처음 시드": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seed money"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음 시드"
+          }
+        }
+      }
+    },
+    "총 %@, 수익 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total %1$@, profit %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "총 %1$@, 수익 %2$@"
+          }
+        }
+      }
+    },
+    "총 가치": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total value"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "총 가치"
+          }
+        }
+      }
+    },
+    "최근 1년 최고": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1-year high"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 1년 최고"
+          }
+        }
+      }
+    },
+    "최근 1년 최저": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1-year low"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 1년 최저"
+          }
+        }
+      }
+    },
+    "최대": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최대"
+          }
+        }
+      }
+    },
+    "출렁": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wild"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출렁"
+          }
+        }
+      }
+    },
+    "출렁임 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swing: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출렁임 %@"
+          }
+        }
+      }
+    },
+    "취소": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취소"
+          }
+        }
+      }
+    },
+    "캔들 차트 %lld개, 최저 %@, 최고 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Candle chart with %1$lld candles, lowest %2$@, highest %3$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캔들 차트 %1$lld개, 최저 %2$@, 최고 %3$@"
+          }
+        }
+      }
+    },
+    "켬": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "켬"
+          }
+        }
+      }
+    },
+    "코로나 이후 각국이 금리를 내리고 돈을 풀자, S&P 500은 2020년 3월 저점에서 2021년 말까지 2배 넘게 올랐어요. 이듬해 금리가 오르며 그 일부를 돌려줬어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After COVID-19, countries cut rates and handed out money. The S&P 500 more than doubled from its March 2020 low to the end of 2021. The next year, rising rates took part of it back."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코로나 이후 각국이 금리를 내리고 돈을 풀자, S&P 500은 2020년 3월 저점에서 2021년 말까지 2배 넘게 올랐어요. 이듬해 금리가 오르며 그 일부를 돌려줬어요."
+          }
+        }
+      }
+    },
+    "콩": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "beans"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "콩"
+          }
+        }
+      }
+    },
+    "콩이라는 돈과 이 세계의 종목으로 하는 투자 게임이에요. 시세판에서 골라 사고팔고, 시간을 빨리 흘려 몇 년을 몇 분 만에 겪어 봐요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An investing game with its own money, called beans, and its own stocks. Buy and sell at the market, let time fly, and live through years in minutes."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "콩이라는 돈과 이 세계의 종목으로 하는 투자 게임이에요. 시세판에서 골라 사고팔고, 시간을 빨리 흘려 몇 년을 몇 분 만에 겪어 봐요."
+          }
+        }
+      }
+    },
+    "콩이라는 돈과 이 세계의 종목으로 하는 투자 게임이에요. 실제 돈과 실제 종목은 하나도 없고, 투자를 권하지도 않아요. 모든 기록은 이 기기에만 저장돼요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An investing game with its own money, called beans, and its own stocks. There is no real money and no real stock in it, and it does not give investment advice. Everything is saved only on this device."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "콩이라는 돈과 이 세계의 종목으로 하는 투자 게임이에요. 실제 돈과 실제 종목은 하나도 없고, 투자를 권하지도 않아요. 모든 기록은 이 기기에만 저장돼요."
+          }
+        }
+      }
+    },
+    "큰 은행이 무너졌어요. 금융과 부동산부터 시장 전체가 급락해요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A big bank has collapsed. The whole market plunges, starting with finance and property"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "큰 은행이 무너졌어요. 금융과 부동산부터 시장 전체가 급락해요"
+          }
+        }
+      }
+    },
+    "투자 없이 모으기만 하면": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By saving alone"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "투자 없이 모으기만 하면"
+          }
+        }
+      }
+    },
+    "판 돈은 우물(현금)로 들어가요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The money goes into the well as cash."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "판 돈은 우물(현금)로 들어가요."
+          }
+        }
+      }
+    },
+    "팔기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sell"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팔기"
+          }
+        }
+      }
+    },
+    "평가 손익": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gain or loss"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "평가 손익"
+          }
+        }
+      }
+    },
+    "평가액": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worth now"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "평가액"
+          }
+        }
+      }
+    },
+    "평균 매수가": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average cost"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "평균 매수가"
+          }
+        }
+      }
+    },
+    "폭풍": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storm"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폭풍"
+          }
+        }
+      }
+    },
+    "폭풍 경보! 다음 몇 달 시장 전체가 흔들릴 거예요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storm warning! The whole market will shake for the next few months"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폭풍 경보! 다음 몇 달 시장 전체가 흔들릴 거예요"
+          }
+        }
+      }
+    },
+    "폭풍 때 판 횟수": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sold in a storm"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폭풍 때 판 횟수"
+          }
+        }
+      }
+    },
+    "폭풍 때 팔면 떨어진 값이 손실로 굳고, 폭풍 뒤 회복도 놓치기 쉬워요. 다음 폭풍엔 버텨 보는 것도 방법이에요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selling in a storm locks in the loss and often misses the recovery. Next time, you could try holding on."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폭풍 때 팔면 떨어진 값이 손실로 굳고, 폭풍 뒤 회복도 놓치기 쉬워요. 다음 폭풍엔 버텨 보는 것도 방법이에요."
+          }
+        }
+      }
+    },
+    "폭풍을 버텼어요. 동물은 줄지 않았고, 알은 계속 나왔어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You held on through the storm. No animal was lost, and the eggs kept coming."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폭풍을 버텼어요. 동물은 줄지 않았고, 알은 계속 나왔어요."
+          }
+        }
+      }
+    },
+    "폭풍이 온 달": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stormy months"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폭풍이 온 달"
+          }
+        }
+      }
+    },
+    "품삯 (고정 수입)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wages (fixed income)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "품삯 (고정 수입)"
+          }
+        }
+      }
+    },
+    "필요한 돈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cost"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "필요한 돈"
+          }
+        }
+      }
+    },
+    "필요한 자산": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assets needed"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "필요한 자산"
+          }
+        }
+      }
+    },
+    "하룻밤 새 솟았다가 사라져요. 알이 없고 가장 크게 출렁여요. 잃어도 괜찮은 만큼만 심어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up overnight, gone overnight. It lays no eggs and swings the most. Plant only what you can afford to lose."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하룻밤 새 솟았다가 사라져요. 알이 없고 가장 크게 출렁여요. 잃어도 괜찮은 만큼만 심어요."
+          }
+        }
+      }
+    },
+    "한 해 변화 (적립 제외)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change this year (without savings)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 해 변화 (적립 제외)"
+          }
+        }
+      }
+    },
+    "한 해 운영비": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farm costs for a year"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 해 운영비"
+          }
+        }
+      }
+    },
+    "한 해 지출": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All costs for a year"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 해 지출"
+          }
+        }
+      }
+    },
+    "현금": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cash"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현금"
+          }
+        }
+      }
+    },
+    "화면을 누른 채 끌면 걸어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold and drag to walk"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면을 누른 채 끌면 걸어요"
+          }
+        }
+      }
+    },
+    "황금밀 원자재": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden Wheat"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "황금밀 원자재"
+          }
+        }
+      }
+    },
+    "효과음": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound effects"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "효과음"
+          }
+        }
+      }
+    },
+    "흐른 시간": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time passed"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "흐른 시간"
+          }
+        }
+      }
+    },
+    "🌤️ 폭풍이 지나갔어요. 시장이 천천히 회복할 거예요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌤️ The storm has passed. The market should slowly recover"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌤️ 폭풍이 지나갔어요. 시장이 천천히 회복할 거예요"
+          }
+        }
+      }
+    },
+    "🌤️ 폭풍이 지나갔어요. 하지만 이번에는 다 회복되지 않을 수 있어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌤️ The storm has passed, but this time it may not all come back"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌤️ 폭풍이 지나갔어요. 하지만 이번에는 다 회복되지 않을 수 있어요"
+          }
+        }
+      }
+    },
+    "🌩️ 가끔 폭풍(하락장)이 와요. 버틸지 팔지는 직접 정해요. 해마다 성적표가 나와요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌩️ Sometimes a storm (a falling market) arrives. Hold or sell, it is up to you. A report card comes every year."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌩️ 가끔 폭풍(하락장)이 와요. 버틸지 팔지는 직접 정해요. 해마다 성적표가 나와요."
+          }
+        }
+      }
+    },
+    "🌩️ 폭풍이 지나가는 중이에요. 시장 전체가 출렁여요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌩️ A storm is passing through. The whole market is shaking."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌩️ 폭풍이 지나가는 중이에요. 시장 전체가 출렁여요."
+          }
+        }
+      }
+    },
+    "🌱 %lld번째 시즌 시작! 시드 %@, 매달 품삯 %@ · 지출 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌱 Season %1$lld begins! Seed %2$@, monthly wages %3$@ · costs %4$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌱 %1$lld번째 시즌 시작! 시드 %2$@, 매달 품삯 %3$@ · 지출 %4$@"
+          }
+        }
+      }
+    },
+    "🌱 이 조건으로 시작하기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌱 Start with these settings"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌱 이 조건으로 시작하기"
+          }
+        }
+      }
+    },
+    "🌳 나무(성장주)는 알이 없고 값만 크게 오르내려요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌳 Trees (growth stocks) lay no eggs. Only their price moves, and it moves a lot."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌳 나무(성장주)는 알이 없고 값만 크게 오르내려요."
+          }
+        }
+      }
+    },
+    "🌾 밀밭(원자재)은 풍년과 흉년처럼 출렁이고, 물가가 뛸 때 올라요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌾 Wheat fields (commodities) swing like good and bad harvests and climb when prices jump."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌾 밀밭(원자재)은 풍년과 흉년처럼 출렁이고, 물가가 뛸 때 올라요."
+          }
+        }
+      }
+    },
+    "🍄 버섯(암호화폐)은 하룻밤 새 솟았다가 사라져요. 가장 크게 출렁여요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🍄 Mushrooms (crypto) are up overnight and gone overnight. They swing the most."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🍄 버섯(암호화폐)은 하룻밤 새 솟았다가 사라져요. 가장 크게 출렁여요."
+          }
+        }
+      }
+    },
+    "🍯 벌통(금)은 알이 없지만 꿀처럼 썩지 않아요. 폭풍 때 버티거나 오히려 올라요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🍯 Beehives (gold) lay no eggs, but honey never spoils. They hold up in a storm, or even rise."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🍯 벌통(금)은 알이 없지만 꿀처럼 썩지 않아요. 폭풍 때 버티거나 오히려 올라요."
+          }
+        }
+      }
+    },
+    "🎉 %@ 꿈을 이뤘어요! %@을 썼어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 “%1$@” came true! You spent %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 %1$@ 꿈을 이뤘어요! %2$@을 썼어요"
+          }
+        }
+      }
+    },
+    "🎉 %lld년차 성적표": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 Year %lld Report Card"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 %lld년차 성적표"
+          }
+        }
+      }
+    },
+    "🎉 우물 돈으로 꿈 이루기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 Pay from the well"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎉 우물 돈으로 꿈 이루기"
+          }
+        }
+      }
+    },
+    "🎯 %@ · %lld%% · %@째": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 %1$@ · %2$lld%% · %3$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 %1$@ · %2$lld%% · %3$@째"
+          }
+        }
+      }
+    },
+    "🎯 %@ · 도달! %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 %1$@ · Reached in %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 %1$@ · 도달! %2$@"
+          }
+        }
+      }
+    },
+    "🎯 %@ 도달! %@ 걸렸어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 %1$@ reached! It took %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 %1$@ 도달! %2$@ 걸렸어요"
+          }
+        }
+      }
+    },
+    "🎯 꿈 목록": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 Dream list"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 꿈 목록"
+          }
+        }
+      }
+    },
+    "🎯 꿈마다 필요한 자산이 있어요. 목장 가치(우물 + 자산 + 알)가 거기에 닿으면 도달이고, 시즌 시작부터 걸린 시간이 기록으로 남아요. 더 짧은 시간에 닿는 게 목표예요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 Each dream needs a certain amount of assets. When the farm (well + assets + eggs) is worth that much, you have reached it, and the time since the season began becomes your record. Shorter is better."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 꿈마다 필요한 자산이 있어요. 목장 가치(우물 + 자산 + 알)가 거기에 닿으면 도달이고, 시즌 시작부터 걸린 시간이 기록으로 남아요. 더 짧은 시간에 닿는 게 목표예요."
+          }
+        }
+      }
+    },
+    "🎯 이 꿈 좇기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 Chase this dream"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 이 꿈 좇기"
+          }
+        }
+      }
+    },
+    "🎯 지금 좇는 꿈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 The dream you are chasing"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎯 지금 좇는 꿈"
+          }
+        }
+      }
+    },
+    "🏁 %@ 만기! 원금 %@이 우물로": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏁 %1$@ matured! %2$@ went back to the well"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏁 %1$@ 만기! 원금 %2$@이 우물로"
+          }
+        }
+      }
+    },
+    "🏁 이번 시즌 끝내기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏁 End this season"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏁 이번 시즌 끝내기"
+          }
+        }
+      }
+    },
+    "🏆 내 최고 기록": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏆 Your best time"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏆 내 최고 기록"
+          }
+        }
+      }
+    },
+    "🏆 최고 기록": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏆 Best time"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏆 최고 기록"
+          }
+        }
+      }
+    },
+    "🐔 닭(채권)은 정해진 이자를 낳고, 만기가 되면 원금이 우물로 돌아와요. 값이 잘 흔들리지 않아요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🐔 Hens (bonds) lay steady interest, and your money returns to the well at maturity. Their price hardly moves."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🐔 닭(채권)은 정해진 이자를 낳고, 만기가 되면 원금이 우물로 돌아와요. 값이 잘 흔들리지 않아요."
+          }
+        }
+      }
+    },
+    "🐣 %@ %@주 부화": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🐣 Hatched %2$@ sh of %1$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🐣 %1$@ %2$@주 부화"
+          }
+        }
+      }
+    },
+    "🐣 들이기·부화": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🐣 Buy or hatch"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🐣 들이기·부화"
+          }
+        }
+      }
+    },
+    "🐣 알로 같은 종목을 다시 사면 부화(재투자)예요. 무리가 커질수록 알이 더 많이 나와요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🐣 Buying more of the same stock with eggs is hatching (reinvesting). A bigger flock lays more eggs."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🐣 알로 같은 종목을 다시 사면 부화(재투자)예요. 무리가 커질수록 알이 더 많이 나와요."
+          }
+        }
+      }
+    },
+    "🐣 알로 부화": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🐣 Hatch with eggs"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🐣 알로 부화"
+          }
+        }
+      }
+    },
+    "💰 월급날! 우물에 %@ 적립": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "💰 Payday! %@ added to the well"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "💰 월급날! 우물에 %@ 적립"
+          }
+        }
+      }
+    },
+    "💰 품삯 +%@ · 운영비 −%@ · 생활비 −%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "💰 Wages +%1$@ · farm −%2$@ · living −%3$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "💰 품삯 +%1$@ · 운영비 −%2$@ · 생활비 −%3$@"
+          }
+        }
+      }
+    },
+    "💸 우물이 말라서 %@ %@주를 급하게 팔았어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "💸 The well ran dry, so %2$@ sh of %1$@ were sold in a hurry"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "💸 우물이 말라서 %1$@ %2$@주를 급하게 팔았어요"
+          }
+        }
+      }
+    },
+    "📈 새해예요. 품삯이 3% 오르고, 물가도 2.5% 올랐어요. 아직 못 이룬 꿈의 값도 올라요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📈 Happy New Year. Wages rose 3% and prices 2.5%. Dreams you have not reached cost more too"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📈 새해예요. 품삯이 3% 오르고, 물가도 2.5% 올랐어요. 아직 못 이룬 꿈의 값도 올라요"
+          }
+        }
+      }
+    },
+    "📈 시세·차트": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📈 Price & chart"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📈 시세·차트"
+          }
+        }
+      }
+    },
+    "📈 시세판": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📈 Quotes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📈 시세판"
+          }
+        }
+      }
+    },
+    "📈 시세판 보기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📈 See quotes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📈 시세판 보기"
+          }
+        }
+      }
+    },
+    "📉 %@ 배당을 %@ 줄인다고 발표했어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📉 %1$@ announced a %2$@ dividend cut"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📉 %1$@ 배당을 %2$@ 줄인다고 발표했어요"
+          }
+        }
+      }
+    },
+    "📉 배당 줄었음": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📉 Dividend cut"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📉 배당 줄었음"
+          }
+        }
+      }
+    },
+    "📉 이번 폭풍 때 배당을 줄였어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📉 It cut its dividend in this storm."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📉 이번 폭풍 때 배당을 줄였어요."
+          }
+        }
+      }
+    },
+    "📊 성적표 보기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📊 See report card"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📊 성적표 보기"
+          }
+        }
+      }
+    },
+    "📖 규칙 · 살림": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📖 Rules & budget"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📖 규칙 · 살림"
+          }
+        }
+      }
+    },
+    "📚 %@ 같은 일이 진행 중": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📚 Now playing: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📚 %@ 같은 일이 진행 중"
+          }
+        }
+      }
+    },
+    "📚 실제로 있었던 일 · %@\n%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📚 What really happened · %1$@\n%2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📚 실제로 있었던 일 · %1$@\n%2$@"
+          }
+        }
+      }
+    },
+    "📰 %@ 같은 흐름이 끝났어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📰 The %@ phase is over"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📰 %@ 같은 흐름이 끝났어요"
+          }
+        }
+      }
+    },
+    "😢 돈이 모자라 이번 달 지출을 다 내지 못했어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "😢 Money ran out, and this month's costs were not fully paid"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "😢 돈이 모자라 이번 달 지출을 다 내지 못했어요"
+          }
+        }
+      }
+    },
+    "🛒 %@ %@주 들임 @%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🛒 Bought %2$@ sh of %1$@ @%3$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🛒 %1$@ %2$@주 들임 @%3$@"
+          }
+        }
+      }
+    },
+    "🥚 %@ 알 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🥚 %1$@ laid eggs: %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🥚 %1$@ 알 %2$@"
+          }
+        }
+      }
+    },
+    "🥚 알 모두 우물로 걷기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🥚 Put all eggs in the well"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🥚 알 모두 우물로 걷기"
+          }
+        }
+      }
+    },
+    "🥚 우물이 말라서 알 %@을 생활비로 썼어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🥚 The well ran dry, so eggs worth %@ paid the bills"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🥚 우물이 말라서 알 %@을 생활비로 썼어요"
+          }
+        }
+      }
+    },
+    "🦆 오리(배당주)는 정해진 달마다 알(세후 배당)을 낳아요. 폭풍 때 배당을 줄일 수 있어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🦆 Ducks (dividend stocks) lay eggs, after-tax dividends, in set months. They may lay fewer after a storm."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🦆 오리(배당주)는 정해진 달마다 알(세후 배당)을 낳아요. 폭풍 때 배당을 줄일 수 있어요."
+          }
+        }
+      }
+    },
+    "🧺 %@ %@주 팔고 %@ 받음": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧺 Sold %2$@ sh of %1$@ for %3$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧺 %1$@ %2$@주 팔고 %3$@ 받음"
+          }
+        }
+      }
+    },
+    "🧺 건초 더미(솔, 외국 돈)는 평소엔 잔잔하다가 위기가 오면 값이 뛰어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧺 Haystacks (sol, foreign money) are calm most days and jump in a crisis."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧺 건초 더미(솔, 외국 돈)는 평소엔 잔잔하다가 위기가 오면 값이 뛰어요."
+          }
+        }
+      }
+    },
+    "🧺 시장으로 출발!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧺 Off to market!"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧺 시장으로 출발!"
+          }
+        }
+      }
+    },
+    "🧺 팔기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧺 Sell"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧺 팔기"
+          }
+        }
+      }
+    },
+    "🪣 알 %@을 우물에 부음": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🪣 Poured eggs worth %@ into the well"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🪣 알 %@을 우물에 부음"
+          }
+        }
+      }
+    },
+    "🪣 우물은 현금이에요. 품삯에서 남은 돈도, 판 돈도, 걷은 알도 여기로 와요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🪣 The well is your cash. Leftover wages, money from sales and collected eggs all go here."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🪣 우물은 현금이에요. 품삯에서 남은 돈도, 판 돈도, 걷은 알도 여기로 와요."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
