@@ -4642,23 +4642,6 @@
         }
       }
     },
-    "콩이라는 돈과 이 세계의 종목으로 하는 투자 게임이에요. 실제 돈과 실제 종목은 하나도 없고, 투자를 권하지도 않아요. 모든 기록은 이 기기에만 저장돼요.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "An investing game with its own money, called beans, and its own stocks. There is no real money and no real stock in it, and it does not give investment advice. Everything is saved only on this device."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "콩이라는 돈과 이 세계의 종목으로 하는 투자 게임이에요. 실제 돈과 실제 종목은 하나도 없고, 투자를 권하지도 않아요. 모든 기록은 이 기기에만 저장돼요."
-          }
-        }
-      }
-    },
     "큰 은행이 무너졌어요. 금융과 부동산부터 시장 전체가 급락해요": {
       "extractionState": "manual",
       "localizations": {
@@ -6032,6 +6015,125 @@
           "stringUnit": {
             "state": "translated",
             "value": "🪣 우물은 현금이에요. 품삯에서 남은 돈도, 판 돈도, 걷은 알도 여기로 와요."
+          }
+        }
+      }
+    },
+    "콩이라는 돈과 이 세계의 종목으로 하는 투자 게임이에요. 실제 돈과 실제 종목은 하나도 없고, 투자를 권하지도 않아요. 목장 기록은 개발자에게 보내지 않아요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An investing game with its own money, called beans, and its own stocks. There is no real money and no real stock in it, and it does not give investment advice. Your farm is never sent to the developer."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "콩이라는 돈과 이 세계의 종목으로 하는 투자 게임이에요. 실제 돈과 실제 종목은 하나도 없고, 투자를 권하지도 않아요. 목장 기록은 개발자에게 보내지 않아요."
+          }
+        }
+      }
+    },
+    "의견과 지원": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feedback & Support"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "의견과 지원"
+          }
+        }
+      }
+    },
+    "개발자에게": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To the Developer"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개발자에게"
+          }
+        }
+      }
+    },
+    "내 목장 가치": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Farm’s Value"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 목장 가치"
+          }
+        }
+      }
+    },
+    "우물과 자산, 알을 더한 지금 목장의 가치를 알려 줍니다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells what your farm is worth now: the well, the assets and the eggs."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우물과 자산, 알을 더한 지금 목장의 가치를 알려 줍니다."
+          }
+        }
+      }
+    },
+    "아직 목장을 시작하지 않았어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have not started a farm yet."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 목장을 시작하지 않았어요."
+          }
+        }
+      }
+    },
+    "지금 목장 가치는 %@이에요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your farm is worth %@ now."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 목장 가치는 %@이에요."
           }
         }
       }

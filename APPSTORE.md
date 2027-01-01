@@ -52,7 +52,7 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 알아 두세요
 실제 돈을 쓰지 않으며, 종목은 모두 지어낸 것입니다. 시세는 무작위로 만들어지고, 투자를 권하거나 종목을 추천하지 않습니다.
 
-계정과 광고, 결제가 없고, 개인정보를 수집하지 않습니다. 인터넷 없이도 할 수 있습니다.
+계정과 광고, 결제가 없습니다. 인터넷 없이도 할 수 있습니다.
 
 ### 지원 URL
 
@@ -116,7 +116,7 @@ On iPad, a keyboard or a game controller works too
 Good to know
 No real money is used and every stock is made up. Prices are random. The game does not recommend stocks or give investment advice.
 
-No account, no ads, no purchases and no personal data collected. It works offline.
+No account, no ads and no purchases. It works offline.
 
 ### 지원 URL
 

@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 import SpriteKit
 import Combine
@@ -124,6 +125,7 @@ struct PracticeGameView: View {
         if !didRunClock { withAnimation { didRunClock = true } }
         let wasStorm = store.isStorm
         let result = store.advance(days: days)
+        if result.monthEnded { LeeoAnalyticsCenter.track(.coreAction("month")) }
         if result.monthEnded || wasStorm != store.isStorm { pushToScene() }
         if result.paidDividends { FarmAudio.shared.play(.egg) }
         if !result.eventStarted.isEmpty {
@@ -138,6 +140,7 @@ struct PracticeGameView: View {
             // A dream came within reach: stop the clock and say how long it took.
             autoPlay = false
             FarmAudio.shared.play(.hatch)
+            LeeoEngagement.shared.registerSignificantEvent()
             showBanner(result.goalReached, seconds: 8)
         }
         if let report = result.report {

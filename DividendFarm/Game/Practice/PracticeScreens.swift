@@ -552,6 +552,7 @@ struct PracticeHelpView: View {
     @AppStorage(AppKeys.musicOn) private var musicOn = true
     @AppStorage(AppKeys.effectsOn) private var effectsOn = true
     @State private var confirmEnd = false
+    @State private var showsSupport = false
     @State private var fixedCost = 0.0
     @State private var livingCost = 0.0
     @State private var budgetLoaded = false
@@ -565,7 +566,7 @@ struct PracticeHelpView: View {
     var body: some View {
         PixelScreen(title: String(localized: "규칙과 설정"), trailing: PixelBarButton(title: String(localized: "닫기")) { dismiss() }) {
             PixelSection(title: String(localized: "배당목장은")) {
-                Text("콩이라는 돈과 이 세계의 종목으로 하는 투자 게임이에요. 실제 돈과 실제 종목은 하나도 없고, 투자를 권하지도 않아요. 모든 기록은 이 기기에만 저장돼요.")
+                Text("콩이라는 돈과 이 세계의 종목으로 하는 투자 게임이에요. 실제 돈과 실제 종목은 하나도 없고, 투자를 권하지도 않아요. 목장 기록은 개발자에게 보내지 않아요.")
                 Text("시간은 저절로 흐르지 않아요. 날짜 옆 ▶︎ 흐르기를 누르면 하루씩 지나가고, ⏸ 멈춤을 누르면 멈춰요. +1주와 +1달은 그만큼 한 번에 건너뛰어요. 한 달은 거래일 21일이에요.")
             }
             PixelSection(title: String(localized: "살림 (매달)"),
@@ -616,6 +617,11 @@ struct PracticeHelpView: View {
             }
             .onChange(of: musicOn) { _, _ in FarmAudio.shared.updateMusic() }
             .onChange(of: effectsOn) { _, on in if on { FarmAudio.shared.play(.egg) } }
+            PixelSection(title: String(localized: "개발자에게")) {
+                Button("의견과 지원") { showsSupport = true }
+                    .buttonStyle(PixelButtonStyle())
+            }
+            .sheet(isPresented: $showsSupport) { SupportView() }
             PixelSection(title: String(localized: "시즌"), footer: String(localized: "끝낸 시즌은 기록으로 남고, 새 시드와 적립금으로 다시 시작해요.")) {
                 PixelRow(label: String(localized: "지금 시즌"), value: String(localized: "\(store.state.season)시즌"))
                 Button("🏁 이번 시즌 끝내기") { confirmEnd = true }
