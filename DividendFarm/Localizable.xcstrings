@@ -6137,6 +6137,57 @@
           }
         }
       }
+    },
+    "가장 잘 키운 시즌": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your best season"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가장 잘 키운 시즌"
+          }
+        }
+      }
+    },
+    "지난 시즌 맨 위에 가장 많이 불린 시즌을 보여 줍니다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the season that grew the most above your past seasons."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지난 시즌 맨 위에 가장 많이 불린 시즌을 보여 줍니다."
+          }
+        }
+      }
+    },
+    "🏆 가장 잘 키운 %lld시즌": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏆 Best: season %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏆 가장 잘 키운 %lld시즌"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

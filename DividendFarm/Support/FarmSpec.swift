@@ -26,4 +26,12 @@ enum FarmSpec: LeeoAppSpec {
         implemented: [.crashReporting, .analytics, .feedbackChannel, .policyLinks, .supportPage, .automatedTests],
         notApplicable: [.accountDeletion: "계정이 없다."]
     )
+
+    /// 앞으로 만들 기능. id 는 바꾸지 않는다.
+    static var roadmap: [LeeoRoadmapItem] {[
+        .init(id: "season.best", status: .building,
+              title: String(localized: "가장 잘 키운 시즌"),
+              detail: String(localized: "지난 시즌 맨 위에 가장 많이 불린 시즌을 보여 줍니다."),
+              preview: true),
+    ]}
 }

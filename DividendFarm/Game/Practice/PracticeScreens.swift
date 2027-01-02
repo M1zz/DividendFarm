@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 
 /// (asset id, buying, hatched)
@@ -26,6 +27,29 @@ struct PixelChoiceGrid<T: Hashable>: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+    }
+}
+
+/// Every finished season, latest first.
+private struct PastSeasons: View {
+    let seasons: [PracticeSeason]
+    /// 미리 써 보기: 가장 잘 키운 시즌. 정식으로 낼 때 스위치를 지운다.
+    @AppStorage(LeeoPreview.key("season.best")) private var showsBest = false
+
+    var body: some View {
+        if !seasons.isEmpty {
+            PixelSection(title: String(localized: "지난 시즌")) {
+                if showsBest, let best = PracticeSeason.best(of: seasons) {
+                    PixelRow(label: String(localized: "🏆 가장 잘 키운 \(best.number)시즌"),
+                             value: MarketColor.signed(best.gain), valueColor: MarketColor.of(best.gain))
+                    PixelDivider()
+                }
+                ForEach(seasons.reversed()) { s in
+                    PixelRow(label: String(localized: "\(s.number)시즌 · \(s.months / 12)년 \(s.months % 12)개월"),
+                             value: MarketColor.signed(s.gain), valueColor: MarketColor.of(s.gain))
+                }
             }
         }
     }
@@ -100,14 +124,7 @@ struct PracticeSetupView: View {
                 }
             }
 
-            if !store.state.seasons.isEmpty {
-                PixelSection(title: String(localized: "지난 시즌")) {
-                    ForEach(store.state.seasons.reversed()) { s in
-                        PixelRow(label: String(localized: "\(s.number)시즌 · \(s.months / 12)년 \(s.months % 12)개월"),
-                                 value: MarketColor.signed(s.gain), valueColor: MarketColor.of(s.gain))
-                    }
-                }
-            }
+            PastSeasons(seasons: store.state.seasons)
 
             Button("🌱 이 조건으로 시작하기") { start() }
                 .buttonStyle(PixelButtonStyle())
@@ -486,14 +503,7 @@ struct PracticeReportView: View {
                 PixelSection(title: String(localized: "\(r.year)년차")) { reportRows(r) }
             }
 
-            if !s.seasons.isEmpty {
-                PixelSection(title: String(localized: "지난 시즌")) {
-                    ForEach(s.seasons.reversed()) { season in
-                        PixelRow(label: String(localized: "\(season.number)시즌 · \(season.months / 12)년 \(season.months % 12)개월"),
-                                 value: MarketColor.signed(season.gain), valueColor: MarketColor.of(season.gain))
-                    }
-                }
-            }
+            PastSeasons(seasons: s.seasons)
 
             if !s.news.isEmpty {
                 PixelSection(title: String(localized: "목장 일지")) {

@@ -41,6 +41,17 @@ final class TradeTests: XCTestCase {
     }
 }
 
+final class SeasonTests: XCTestCase {
+    func testBestSeasonIsTheOneThatGrewMostNotTheRichest() {
+        func season(_ number: Int, _ principal: Double, _ value: Double) -> PracticeSeason {
+            PracticeSeason(number: number, months: 12, seed: principal, deposit: 0, principal: principal, finalValue: value, stormSells: 0)
+        }
+        let small = season(1, 10, 20), rich = season(2, 1_000, 1_100)
+        XCTAssertEqual(PracticeSeason.best(of: [small, rich]), small)
+        XCTAssertNil(PracticeSeason.best(of: [small]))
+    }
+}
+
 final class TimeTests: XCTestCase {
     func testPaydayAddsWhatIsLeftOfTheWages() {
         let store = newFarm()

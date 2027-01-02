@@ -96,6 +96,11 @@ struct PracticeSeason: Codable, Identifiable, Equatable {
     var stormSells: Int
     var id: Int { number }
     var gain: Double { principal > 0 ? finalValue / principal - 1 : 0 }
+
+    /// The season that grew the most. Nothing to compare until there are two.
+    static func best(of seasons: [PracticeSeason]) -> PracticeSeason? {
+        seasons.count > 1 ? seasons.max { $0.gain < $1.gain } : nil
+    }
 }
 
 struct PracticeState: Codable, Equatable {
